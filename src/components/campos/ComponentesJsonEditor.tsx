@@ -247,7 +247,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     }
 
     if (invalidJsonLabel !== null) {
-      setFormError(`JSON invalido en "${invalidJsonLabel}": corrigelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
+      setFormError(`JSON inválido en "${invalidJsonLabel}": corrígelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
       return;
     }
 
