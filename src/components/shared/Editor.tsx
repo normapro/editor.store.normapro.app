@@ -342,19 +342,24 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
           }
         })();
 
+        const bloqueado = Boolean(campo.soloAlCrear) && idEdicion !== null;
+
         return (
           <div key={String(campo.name)} className="flex flex-col gap-1">
             <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
+            {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
             {campo.type === 'textarea' ? (
               <textarea
                 className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               />
             ) : campo.type === 'select' ? (
               <select
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               >
                 <option value="">Selecciona una opción</option>
@@ -404,8 +409,9 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
             ) : (
               <input
                 type={campo.type}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               />
             )}

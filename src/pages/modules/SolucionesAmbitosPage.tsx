@@ -10,8 +10,8 @@ import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const SOLUCIONAMBITO_FIELDS: CampoEsquema<Solucion>[] = [
-  { name: "id_solucion", label: "Solución", type: "select", options: [] },
-  { name: "id_ambito", label: "Ambito", type: "select", options: [] },
+  { name: "id_solucion", label: "Solución", type: "select", options: [], soloAlCrear: true },
+  { name: "id_ambito", label: "Ambito", type: "select", options: [], soloAlCrear: true },
   { name: "description", label: "Nombre", type: "text" },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
