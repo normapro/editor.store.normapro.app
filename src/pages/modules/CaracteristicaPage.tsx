@@ -75,8 +75,8 @@ export default function ProblemasPage() {
   return (
     <>
       <Header
-        title="Característica"
-        subtitle={modo === "listado" ? "Gestión de característica" : "Editor de característica"}
+        title="Características"
+        subtitle={modo === "listado" ? "Gestión de características" : "Editor de característica"}
       />
 
       <main className="p-8">
@@ -103,7 +103,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Packs relacionados"
                     description="Selecciona los packs que quieras asociar a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con packs."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con packs."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.PACKS_EDITOR_READ}`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/packs`}
@@ -118,7 +118,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos asociadas"
                     description="Selecciona las soluciones por ámbito que aplican a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos`}
@@ -146,7 +146,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos-Sectores asociadas"
                     description="Selecciona las soluciones por ámbito y sector que aplican a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos-sectores."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos-sectores."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos-sectores`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos-sectores`}

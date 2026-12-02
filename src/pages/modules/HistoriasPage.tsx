@@ -111,7 +111,7 @@ export default function HistoriasClientesPage() {
   return (
     <>
       <Header 
-        title="Historia con Clientes" 
+        title="Historias" 
         subtitle={modo === "listado" ? "Gestión de historias con clientes" : "Editor de historia con cliente"}
       />
       

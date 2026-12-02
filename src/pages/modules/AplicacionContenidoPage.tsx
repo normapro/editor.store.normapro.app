@@ -10,7 +10,7 @@ export default function AplicacionContenidoPage() {
       id={id ?? null}
       title="Editor de contenido"
       subtitle="Edición visual de bloques de la aplicación"
-      itemLabel="Aplicacion"
+      itemLabel="Aplicación"
       backTo="/aplicaciones"
       backLabel="Volver a aplicaciones"
       endpoint={API_ENDPOINTS.APLICACIONES}
