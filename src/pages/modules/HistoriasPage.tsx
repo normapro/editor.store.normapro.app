@@ -131,6 +131,7 @@ export default function HistoriasClientesPage() {
               endpoint={API_ENDPOINTS.HISTORIAS}
               saveEndpoint={API_ENDPOINTS.HISTORIAS_EDITOR}
               fields={HISTORIACLIENTE_FIELDS_OPTIONS}
+              preserveFields={["componentes"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}

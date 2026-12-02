@@ -99,6 +99,7 @@ export default function ConsultoriasPage() {
               endpoint={API_ENDPOINTS.CONSULTORIA_EDITOR_READ}
               saveEndpoint={API_ENDPOINTS.CONSULTORIA_EDITOR}
               fields={CONSULTORIA_FIELDS}
+              preserveFields={["contenidos"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}

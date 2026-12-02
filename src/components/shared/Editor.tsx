@@ -16,9 +16,12 @@ interface EditorProps<T extends object> {
   onCerrar: () => void;
   onGuardado?: () => void;
   extraBeforeActions?: ReactNode;
+  // Claves leidas en el GET que no estan en el formulario pero se reenvian en el PUT
+  // porque la API hace un UPDATE completo y, si faltan, las pone a null (p. ej. contenidos/componentes).
+  preserveFields?: string[];
 }
 
-export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions }: EditorProps<T>) {
+export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields }: EditorProps<T>) {
   const [formData, setFormData] = useState<Partial<T>>({});
   const [hasError, setHasError] = useState(false);
 
@@ -184,6 +187,16 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       acc[String(campo.name)] = getFieldValue(campo.name);
       return acc;
     }, {});
+
+    // Al editar, reenviar las claves indicadas tal como llegaron en el GET para que el UPDATE completo no las vacie.
+    if (idEdicion !== null && preserveFields) {
+      const loaded = formData as Record<string, unknown>;
+      for (const key of preserveFields) {
+        if (!(key in cleanedFormData) && Object.prototype.hasOwnProperty.call(loaded, key)) {
+          cleanedFormData[key] = loaded[key];
+        }
+      }
+    }
 
     const hasFechaField = fields.some((campo) => String(campo.name) === 'fecha');
     const hasHoraField = fields.some((campo) => String(campo.name) === 'hora');

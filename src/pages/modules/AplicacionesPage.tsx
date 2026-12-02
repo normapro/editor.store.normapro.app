@@ -99,6 +99,7 @@ export default function AplicacionesPage() {
               endpoint={API_ENDPOINTS.APLICACIONES}
               saveEndpoint={API_ENDPOINTS.APLICACIONES_EDITOR}
               fields={APLICACION_FIELDS}
+              preserveFields={["contenidos"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}
