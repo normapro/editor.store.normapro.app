@@ -57,7 +57,7 @@ export default function AmbitosPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar el ambito"));
+        window.alert(await describeApiError(res, "No se pudo eliminar el ámbito"));
         return;
       }
 

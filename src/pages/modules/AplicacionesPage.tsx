@@ -68,7 +68,7 @@ export default function AplicacionesPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar la aplicacion"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la aplicación"));
         return;
       }
 

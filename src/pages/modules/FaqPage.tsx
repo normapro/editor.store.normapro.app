@@ -64,7 +64,7 @@ export default function FaqPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar la faq"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la FAQ"));
         return;
       }
 
