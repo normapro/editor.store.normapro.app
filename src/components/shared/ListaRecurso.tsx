@@ -179,7 +179,7 @@ export function ListaRecurso<T extends object>({
             ) : (
               <tr>
                 <td colSpan={3} className="px-6 py-10 text-center text-sm text-text-muted">
-                  {searchTerm.trim() ? `No se encontraron resultados para "${searchTerm}"` : 'No hay registros.'}
+                  {searchTerm.trim() ? `No se encontraron resultados para "${searchTerm}".` : 'No hay registros.'}
                 </td>
               </tr>
             )}
