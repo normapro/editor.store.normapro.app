@@ -7,6 +7,7 @@ import { ContenidoInforme } from '../campos/ContenidoInforme';
 import { IndiceInformeEditor } from '../campos/IndiceInformeEditor';
 import { AutoresInformeEditor } from '../campos/AutoresInformeEditor';
 import { ComponentesJsonEditor } from '../campos/ComponentesJsonEditor';
+import { describeApiError } from './apiError';
 
 interface EditorProps<T extends object> {
   endpoint: string;
@@ -28,6 +29,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
+  const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
 
   const extractDateFromValue = (value: unknown): string | null => {
     if (value === null || value === undefined) {
@@ -244,14 +246,15 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       });
 
       if (!res.ok) {
-        const errorMsg = await res.text();
-        console.error("ERROR DEL BACKEND:", errorMsg);
-        throw new Error('save_failed');
+        setSaveErrorMsg(await describeApiError(res, 'Error al guardar'));
+        setHasError(true);
+        return;
       }
 
       onGuardado?.();
       onCerrar();
     } catch {
+      setSaveErrorMsg(null);
       setHasError(true);
     } finally {
       savingRef.current = false;
@@ -264,7 +267,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
       {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
-      {hasError && <div className="text-danger">Error al guardar.</div>}
+      {hasError && <div className="text-danger">{saveErrorMsg ?? 'Error al guardar.'}</div>}
 
       {fields.map((campo) => {
         const valorActual = getFieldValue(campo.name);

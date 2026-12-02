@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { HistoriaCliente } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const HISTORIACLIENTE_FIELDS: CampoEsquema<HistoriaCliente>[] = [
@@ -99,7 +100,8 @@ export default function HistoriasClientesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la historia"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);

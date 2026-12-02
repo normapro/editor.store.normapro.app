@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Consultoria } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const CONSULTORIA_FIELDS: CampoEsquema<Consultoria>[] = [
@@ -67,7 +68,8 @@ export default function ConsultoriasPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la consultoria"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);

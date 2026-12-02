@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Evento } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const EVENTO_FIELDS: CampoEsquema<Evento>[] = [
@@ -56,7 +57,8 @@ export default function EventosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el evento"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);

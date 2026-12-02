@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Solucion } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
@@ -137,7 +138,10 @@ export default function SolucionesPage() {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        window.alert(await describeApiError(res, "No se pudo eliminar"));
+        return;
+      }
       setReloadKey((prev) => prev + 1);
     } catch {
       window.alert("No se pudo eliminar.");

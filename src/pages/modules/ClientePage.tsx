@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import API_ENDPOINTS from "../../config/api";
 import { getEditorToken } from "../../auth/session";
 import type { Cliente } from "../../types/cliente";
@@ -59,7 +60,8 @@ export default function ClientesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el cliente"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);

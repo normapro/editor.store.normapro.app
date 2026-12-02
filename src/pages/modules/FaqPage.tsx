@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Faq } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
@@ -63,7 +64,8 @@ export default function FaqPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la faq"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);

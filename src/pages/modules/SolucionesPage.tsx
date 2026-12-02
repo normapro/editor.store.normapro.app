@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Solucion } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 import { getEditorToken } from "../../auth/session";
 
@@ -84,7 +85,8 @@ export default function SolucionesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la solución"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
