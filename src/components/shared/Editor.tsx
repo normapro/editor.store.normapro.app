@@ -31,6 +31,15 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   const savingRef = useRef(false);
   const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
 
+  // Fecha en hora local (como la hora, que se lee con getHours): si se cortara la cadena UTC,
+  // una fecha guardada a primera hora se mostraria (y se volveria a guardar) con un dia menos.
+  const toLocalDateString = (date: Date): string => {
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   const extractDateFromValue = (value: unknown): string | null => {
     if (value === null || value === undefined) {
       return null;
@@ -38,6 +47,16 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
     if (typeof value === 'string') {
       const trimmed = value.trim();
+
+      // Fecha con hora y zona (p. ej. "2026-05-09T22:00:00.000Z"): se pasa a la fecha local.
+      if (/\d{2}:\d{2}/.test(trimmed) && /(Z|[+-]\d{2}:?\d{2})$/i.test(trimmed)) {
+        const parsedWithZone = new Date(trimmed);
+        if (!Number.isNaN(parsedWithZone.getTime())) {
+          return toLocalDateString(parsedWithZone);
+        }
+      }
+
+      // Sin zona ("2026-05-10" o "2026-05-10 10:00:00"): ya es la fecha local, se toma tal cual.
       const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
       if (isoLike) {
         return isoLike[1];
@@ -45,14 +64,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
       const parsed = new Date(trimmed);
       if (!Number.isNaN(parsed.getTime())) {
-        return parsed.toISOString().slice(0, 10);
+        return toLocalDateString(parsed);
       }
 
       return null;
     }
 
     if (value instanceof Date && !Number.isNaN(value.getTime())) {
-      return value.toISOString().slice(0, 10);
+      return toLocalDateString(value);
     }
 
     return null;
@@ -282,26 +301,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
           }
 
           if (campo.type === 'date') {
-            if (typeof valorActual === 'string') {
-              const trimmed = valorActual.trim();
-              const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
-              if (isoLike) {
-                return isoLike[1];
-              }
-
-              const parsed = new Date(trimmed);
-              if (!Number.isNaN(parsed.getTime())) {
-                return parsed.toISOString().slice(0, 10);
-              }
-
-              return '';
-            }
-
-            if (valorActual instanceof Date && !Number.isNaN(valorActual.getTime())) {
-              return valorActual.toISOString().slice(0, 10);
-            }
-
-            return '';
+            return extractDateFromValue(valorActual) ?? '';
           }
 
           if (campo.type === 'time') {
