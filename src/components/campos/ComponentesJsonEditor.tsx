@@ -221,14 +221,38 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     if (!selected) return;
 
     const data: Record<string, unknown> = {};
+    let invalidJsonLabel: string | null = null;
 
     for (const field of nextFields) {
       const safeKey = field.key.trim();
       if (!safeKey) continue;
+
+      // Un campo json con texto que no es JSON valido no se guarda como texto: se avisa y no se confirma nada.
+      // (Si es el valor ya guardado sin tocar, se deja como estaba.)
+      if (
+        field.type === "json" &&
+        typeof field.value === "string" &&
+        field.value.trim() !== "" &&
+        field.value !== selected.data[safeKey]
+      ) {
+        try {
+          data[safeKey] = JSON.parse(field.value);
+        } catch {
+          invalidJsonLabel = field.label;
+        }
+        continue;
+      }
+
       data[safeKey] = normalizeFieldValue(field.type, field.value);
     }
 
-    updateBloque(selectedIndex, { data });
+    if (invalidJsonLabel !== null) {
+      setFormError(`JSON invalido en "${invalidJsonLabel}": corrigelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
+      return;
+    }
+
+    // Con esquema fijo se conservan las claves de data que no estan en el esquema.
+    updateBloque(selectedIndex, { data: hasFixedSchema ? { ...selected.data, ...data } : data });
   };
 
   const addFromLibrary = (item: ComponentLibraryItem) => {
@@ -298,9 +322,10 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
         return;
       }
 
+      // Con esquema se normalizan sus campos, pero se conservan las demas claves escritas en el JSON.
       const safeData =
         hasFixedSchema && selectedSchema
-          ? pickDataBySchema(selectedSchema, parsed as Record<string, unknown>)
+          ? { ...(parsed as Record<string, unknown>), ...pickDataBySchema(selectedSchema, parsed as Record<string, unknown>) }
           : (parsed as Record<string, unknown>);
 
       updateBloque(selectedIndex, { data: safeData });
