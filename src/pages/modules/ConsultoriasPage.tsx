@@ -68,7 +68,7 @@ export default function ConsultoriasPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar la consultoria"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la consultoría"));
         return;
       }
 

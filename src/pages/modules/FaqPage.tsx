@@ -64,13 +64,13 @@ export default function FaqPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar la faq"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la FAQ"));
         return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la faq.");
+      window.alert("No se pudo eliminar la FAQ.");
     }
   };
 

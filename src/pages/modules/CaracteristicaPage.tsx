@@ -64,7 +64,7 @@ export default function ProblemasPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar el caracteristica"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la característica"));
         return;
       }
 
