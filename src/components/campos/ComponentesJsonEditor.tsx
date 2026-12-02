@@ -247,7 +247,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     }
 
     if (invalidJsonLabel !== null) {
-      setFormError(`JSON invalido en "${invalidJsonLabel}": corrigelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
+      setFormError(`JSON inválido en "${invalidJsonLabel}": corrígelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
       return;
     }
 
@@ -408,7 +408,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
                         type="button"
                         className="mb-2 block w-full cursor-zoom-in"
                         onClick={() => setPreviewItem(item)}
-                        aria-label={`Ver previsualizacion ampliada de ${item.label}`}
+                        aria-label={`Ver previsualización ampliada de ${item.label}`}
                       >
                         <img
                           src={item.image}
@@ -520,7 +520,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
             </p>
           ) : (
             <p className="text-xs text-text-muted">
-              Este componente aun no tiene esquema fijo. Recomendado: definir propsSchema en componentLibraries.
+              Este componente aún no tiene esquema fijo. Recomendado: definir propsSchema en componentLibraries.
             </p>
           )}
 
@@ -573,7 +573,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
                           setFields(next);
                           commitFieldsToSelected(next);
                         }}
-                        placeholder="Un valor por linea"
+                        placeholder="Un valor por línea"
                       />
                     ) : field.type === "json" ? (
                       selected?.tipo === "DesgraneSection" && field.key === "list" ? (
