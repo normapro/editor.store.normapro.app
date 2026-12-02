@@ -81,7 +81,7 @@ export default function ClientesPage() {
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
           {modo === "listado" ? (
             <ListaRecurso<Cliente>
-              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=50`}
+              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
               titleField="description"
               onAdd={abrirCrear}
               onEdit={abrirEditar}

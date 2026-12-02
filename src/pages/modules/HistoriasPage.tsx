@@ -30,7 +30,7 @@ export default function HistoriasClientesPage() {
 
     const cargarPacks = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 
@@ -121,7 +121,7 @@ export default function HistoriasClientesPage() {
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
           {modo === "listado" ? (
             <ListaRecurso<HistoriaCliente>
-              endpoint={API_ENDPOINTS.HISTORIAS}
+              endpoint={`${API_ENDPOINTS.HISTORIAS}?maxItems=1000`}
               titleField="nombre"
               onAdd={abrirCrear}
               onEdit={abrirEditar}

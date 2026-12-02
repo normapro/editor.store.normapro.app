@@ -30,7 +30,7 @@ export default function ActualidadPage() {
 
     const cargarPacks = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 

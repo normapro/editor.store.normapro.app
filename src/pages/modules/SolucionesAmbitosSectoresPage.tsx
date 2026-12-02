@@ -226,7 +226,7 @@ export default function SolucionesPage() {
                     description="Selecciona los clientes asociados a esta solución por ámbito y sector."
                     createModeMessage="Guarda la solución-ámbito-sector primero para poder relacionarla con clientes."
                     entityId={idSolucionAmbitoSectorActual}
-                    catalogEndpoint={API_ENDPOINTS.CLIENTES}
+                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
                     relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/soluciones-ambitos-sectores/relaciones/clientes`}
                     token={getEditorToken()}
                     optionIdField="id_cliente"

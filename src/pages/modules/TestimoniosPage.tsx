@@ -26,7 +26,7 @@ export default function TestimoniosPage() {
 
     const cargarClientes = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 
@@ -108,7 +108,7 @@ export default function TestimoniosPage() {
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
           {modo === "listado" ? (
             <ListaRecurso<Testimonio>
-              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=50`}
+              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=1000`}
               titleField="persona"
               onAdd={abrirCrear}
               onEdit={abrirEditar}

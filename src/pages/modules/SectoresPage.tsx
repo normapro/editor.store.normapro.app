@@ -119,7 +119,7 @@ export default function SectoresPage() {
                     description="Selecciona los clientes relacionados con este sector."
                     createModeMessage="Guarda el sector primero para poder relacionarlo con clientes."
                     entityId={idSectorActual}
-                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=100`}
+                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
                     relationEndpointBase={`${API_ENDPOINTS.SECTORES_EDITOR}/clientes`}
                     token={getEditorToken()}
                     optionIdField="id_cliente"
