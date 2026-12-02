@@ -75,7 +75,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
           </div>
 
           <div className="grid gap-2">
-            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por linea)</label>
+            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por línea)</label>
             <textarea
               className="min-h-24 rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
               value={item.ul.join('\n')}

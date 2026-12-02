@@ -45,7 +45,7 @@ export default function FaqPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este faq. Esta acción no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta FAQ. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -68,15 +68,15 @@ export default function FaqPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la faq.");
+      window.alert("No se pudo eliminar la FAQ.");
     }
   };
 
   return (
     <>
       <Header 
-        title="Faq" 
-        subtitle={modo === "listado" ? "Gestión de faq" : "Editor de faq"}
+        title="FAQ" 
+        subtitle={modo === "listado" ? "Gestión de FAQ" : "Editor de FAQ"}
       />
       
       <main className="p-8">
@@ -102,8 +102,8 @@ export default function FaqPage() {
                 <div className="space-y-4">
                   <RemoteRelationMultiSelector
                     title="Packs relacionados"
-                    description="Selecciona los packs que quieras asociar a esta faq."
-                    createModeMessage="Guarda la faq primero para poder relacionarlo con packs."
+                    description="Selecciona los packs que quieras asociar a esta FAQ."
+                    createModeMessage="Guarda la FAQ primero para poder relacionarla con packs."
                     entityId={idFaqActual}
                     catalogEndpoint={`${API_ENDPOINTS.PACKS_EDITOR_READ}`}
                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/packs`}
@@ -117,8 +117,8 @@ export default function FaqPage() {
 
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos asociadas"
-                    description="Selecciona las soluciones por ámbito que aplican a esta faq."
-                    createModeMessage="Guarda la faq primero para poder relacionarlo con soluciones-ámbitos."
+                    description="Selecciona las soluciones por ámbito que aplican a esta FAQ."
+                    createModeMessage="Guarda la FAQ primero para poder relacionarla con soluciones-ámbitos."
                     entityId={idFaqActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos`}
                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/soluciones-ambitos`}
@@ -145,8 +145,8 @@ export default function FaqPage() {
 
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos-Sectores asociadas"
-                    description="Selecciona las soluciones por ámbito y sector que aplican a esta faq."
-                    createModeMessage="Guarda la faq primero para poder relacionarlo con soluciones-ámbitos-sectores."
+                    description="Selecciona las soluciones por ámbito y sector que aplican a esta FAQ."
+                    createModeMessage="Guarda la FAQ primero para poder relacionarla con soluciones-ámbitos-sectores."
                     entityId={idFaqActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos-sectores`}
                     relationEndpointBase={`${API_ENDPOINTS.FAQ_EDITOR}/soluciones-ambitos-sectores`}

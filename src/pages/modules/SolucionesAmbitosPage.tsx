@@ -10,7 +10,7 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
 
 const SOLUCIONAMBITO_FIELDS: CampoEsquema<Solucion>[] = [
   { name: "id_solucion", label: "Solución", type: "select", options: [] },
-  { name: "id_ambito", label: "Ambito", type: "select", options: [] },
+  { name: "id_ambito", label: "Ámbito", type: "select", options: [] },
   { name: "description", label: "Nombre", type: "text" },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
