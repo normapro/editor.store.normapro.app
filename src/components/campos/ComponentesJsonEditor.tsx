@@ -493,7 +493,11 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
             <button
               type="button"
               className="rounded-md border border-border px-3 py-1.5 text-sm text-danger hover:bg-danger/10"
-              onClick={() => removeBloque(selectedIndex)}
+              onClick={() => {
+                if (window.confirm(`Vas a eliminar el bloque "${selected.tipo || "Sin tipo"}". ¿Continuar?`)) {
+                  removeBloque(selectedIndex);
+                }
+              }}
             >
               Eliminar
             </button>
