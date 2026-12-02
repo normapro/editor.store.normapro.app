@@ -10,7 +10,7 @@ import type { CampoEsquema } from "../../types/editor";
 
 const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
   { name: "title", label: "Título", type: "text" },
-  { name: "slug", label: "Slug", type: "text" },
+  { name: "slug", label: "Slug", type: "text", soloAlCrear: true }, // La API no cambia el slug al editar
   { name: "fecha", label: "Fecha", type: "date" },
   { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
   { name: "id_pack", label: "Pack", type: "select" },
