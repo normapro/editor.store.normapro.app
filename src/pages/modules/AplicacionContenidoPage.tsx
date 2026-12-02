@@ -9,7 +9,7 @@ export default function AplicacionContenidoPage() {
     <LandingContenidoEditor
       id={id ?? null}
       title="Editor de contenido"
-      subtitle="Edicion visual de bloques de la aplicacion"
+      subtitle="Edición visual de bloques de la aplicación"
       itemLabel="Aplicacion"
       backTo="/aplicaciones"
       backLabel="Volver a aplicaciones"

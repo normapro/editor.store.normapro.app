@@ -321,7 +321,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
                 value={safeString}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               >
-                <option value="">Selecciona una opcion</option>
+                <option value="">Selecciona una opción</option>
                 {(campo.options ?? []).map((option: any, index: number) => {
                   const valor = typeof option === 'object' ? option.value : option;
                   const etiqueta = typeof option === 'object' ? option.label : option;

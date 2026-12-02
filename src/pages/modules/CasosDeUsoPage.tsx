@@ -44,7 +44,7 @@ export default function CasosDeUsoPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este caso de uso. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este caso de uso. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -75,7 +75,7 @@ export default function CasosDeUsoPage() {
     <>
       <Header 
         title="Casos de usos" 
-        subtitle={modo === "listado" ? "Gestion de casos de uso" : "Editor de caso de uso"}
+        subtitle={modo === "listado" ? "Gestión de casos de uso" : "Editor de caso de uso"}
       />
       
       <main className="p-8">

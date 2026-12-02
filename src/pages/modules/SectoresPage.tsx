@@ -43,7 +43,7 @@ export default function SectoresPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este sector. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -74,7 +74,7 @@ export default function SectoresPage() {
     <>
       <Header 
         title="Sectores" 
-        subtitle={modo === "listado" ? "Gestion de sectores" : "Editor de sector"}
+        subtitle={modo === "listado" ? "Gestión de sectores" : "Editor de sector"}
       />
       
       <main className="p-8">

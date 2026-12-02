@@ -41,7 +41,7 @@ export default function AplicacionesPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la aplicacion. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la aplicación. Luego podrás editar su contenido.");
       return;
     }
 
@@ -49,7 +49,7 @@ export default function AplicacionesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta aplicacion. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta aplicación. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -72,7 +72,7 @@ export default function AplicacionesPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la aplicacion.");
+      window.alert("No se pudo eliminar la aplicación.");
     }
   };
 
@@ -80,7 +80,7 @@ export default function AplicacionesPage() {
     <>
       <Header 
         title="Aplicaciones" 
-        subtitle={modo === "listado" ? "Gestion de aplicaciones" : "Editor de aplicación"}
+        subtitle={modo === "listado" ? "Gestión de aplicaciones" : "Editor de aplicación"}
       />
       
       <main className="p-8">

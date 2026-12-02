@@ -41,7 +41,7 @@ export default function ClientesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este cliente. Esta accion no se puede deshacer y afectara a los recursos relacionados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este cliente. Esta acción no se puede deshacer y afectará a los recursos relacionados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -72,7 +72,7 @@ export default function ClientesPage() {
     <>
       <Header 
         title="Clientes" 
-        subtitle={modo === "listado" ? "Gestion de clientes" : "Editor de cliente"}
+        subtitle={modo === "listado" ? "Gestión de clientes" : "Editor de cliente"}
       />
       
       <main className="p-8">

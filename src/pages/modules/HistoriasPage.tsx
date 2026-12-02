@@ -73,7 +73,7 @@ export default function HistoriasClientesPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la historia. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la historia. Luego podrás editar su contenido.");
       return;
     }
 
@@ -81,7 +81,7 @@ export default function HistoriasClientesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta historia. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta historia. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -112,7 +112,7 @@ export default function HistoriasClientesPage() {
     <>
       <Header 
         title="Historia con Clientes" 
-        subtitle={modo === "listado" ? "Gestion de historias con clientes" : "Editor de historia con cliente"}
+        subtitle={modo === "listado" ? "Gestión de historias con clientes" : "Editor de historia con cliente"}
       />
       
       <main className="p-8">

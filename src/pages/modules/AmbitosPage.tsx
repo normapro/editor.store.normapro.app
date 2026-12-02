@@ -38,7 +38,7 @@ export default function AmbitosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este ambito. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -61,15 +61,15 @@ export default function AmbitosPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el ambito.");
+      window.alert("No se pudo eliminar el ámbito.");
     }
   };
 
   return (
     <>
       <Header 
-        title="Ambitos" 
-        subtitle={modo === "listado" ? "Gestion de ambitos" : "Editor de ambito"}
+        title="Ámbitos" 
+        subtitle={modo === "listado" ? "Gestión de ámbitos" : "Editor de ámbito"}
       />
       
       <main className="p-8">

@@ -127,7 +127,7 @@ export default function SolucionesPage() {
     if (!item) return;
 
     const compositeId = `${item.id_solucion}-${item.id_ambito}-${item.id_sector}`;
-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) return;
 
     const token = getEditorToken();
@@ -147,8 +147,8 @@ export default function SolucionesPage() {
   return (
     <>
       <Header
-        title="Soluciones-Ambitos-Sectores"
-        subtitle={modo === "listado" ? "Gestion de soluciones-ambitos-sectores" : "Editor de solución-ambito-sector"}
+        title="Soluciones-Ámbitos-Sectores"
+        subtitle={modo === "listado" ? "Gestión de soluciones-ámbitos-sectores" : "Editor de solución-ámbito-sector"}
       />
 
       <main className="p-8">

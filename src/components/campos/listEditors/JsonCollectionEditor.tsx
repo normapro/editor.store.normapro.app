@@ -77,7 +77,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
     return (
       <div className="space-y-3">
         {objectItems.length === 0 ? (
-          <p className="text-xs text-text-muted">No hay elementos todavia. Pulsa "Anadir elemento".</p>
+          <p className="text-xs text-text-muted">No hay elementos todavía. Pulsa "Añadir elemento".</p>
         ) : (
           objectItems.map((item, itemIndex) => (
             <div key={`json-obj-item-${itemIndex}`} className="rounded-md border border-border bg-surface p-3">
@@ -212,7 +212,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
           className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
           onClick={addObjectItem}
         >
-          Anadir elemento
+          Añadir elemento
         </button>
       </div>
     );
@@ -223,7 +223,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
   return (
     <div className="space-y-3">
       {primitiveList.length === 0 ? (
-        <p className="text-xs text-text-muted">No hay valores todavia. Pulsa "Anadir valor".</p>
+        <p className="text-xs text-text-muted">No hay valores todavía. Pulsa "Añadir valor".</p>
       ) : (
         primitiveList.map((item, itemIndex) => (
           <div key={`json-primitive-item-${itemIndex}`} className="flex items-center gap-2">
@@ -264,7 +264,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
         className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
         onClick={addPrimitiveItem}
       >
-        Anadir valor
+        Añadir valor
       </button>
     </div>
   );

@@ -44,7 +44,7 @@ export default function ProblemasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este problema. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este problema. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -75,7 +75,7 @@ export default function ProblemasPage() {
     <>
       <Header 
         title="Problemas" 
-        subtitle={modo === "listado" ? "Gestion de problemas" : "Editor de problema"}
+        subtitle={modo === "listado" ? "Gestión de problemas" : "Editor de problema"}
       />
       
       <main className="p-8">

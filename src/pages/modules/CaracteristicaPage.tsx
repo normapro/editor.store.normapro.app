@@ -9,7 +9,7 @@ import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const CARACTERISTICA_FIELDS: CampoEsquema<Caracteristica>[] = [
-  { name: "description", label: "Caracteristica", type: "textarea" },
+  { name: "description", label: "Característica", type: "textarea" },
 ];
 
 export default function ProblemasPage() {
@@ -45,7 +45,7 @@ export default function ProblemasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta caracteristica. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta característica. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -68,15 +68,15 @@ export default function ProblemasPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el caracteristica.");
+      window.alert("No se pudo eliminar la característica.");
     }
   };
 
   return (
     <>
       <Header
-        title="Caracteristica"
-        subtitle={modo === "listado" ? "Gestion de caracteristica" : "Editor de caracteristica"}
+        title="Característica"
+        subtitle={modo === "listado" ? "Gestión de característica" : "Editor de característica"}
       />
 
       <main className="p-8">

@@ -99,7 +99,7 @@ export function AutoresInformeEditor({ value, onChange }: AutoresInformeEditorPr
         className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover"
         onClick={addItem}
       >
-        Anadir autor
+        Añadir autor
       </button>
     </div>
   );

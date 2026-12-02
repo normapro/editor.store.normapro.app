@@ -38,7 +38,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
   return (
     <div className="space-y-3">
       {list.length === 0 ? (
-        <p className="text-xs text-text-muted">No hay elementos todavia. Pulsa "Anadir elemento".</p>
+        <p className="text-xs text-text-muted">No hay elementos todavía. Pulsa "Añadir elemento".</p>
       ) : (
         list.map((item, itemIndex) => (
           <div key={`desgrane-item-${itemIndex}`} className="rounded-md border border-border bg-surface p-3">
@@ -110,7 +110,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
           onChange(nextList);
         }}
       >
-        Anadir elemento
+        Añadir elemento
       </button>
     </div>
   );

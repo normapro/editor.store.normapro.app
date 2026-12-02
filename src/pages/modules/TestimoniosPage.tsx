@@ -68,7 +68,7 @@ export default function TestimoniosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -99,7 +99,7 @@ export default function TestimoniosPage() {
     <>
       <Header 
         title="Testimonios" 
-        subtitle={modo === "listado" ? "Gestion de testimonios" : "Editor de testimonio"}
+        subtitle={modo === "listado" ? "Gestión de testimonios" : "Editor de testimonio"}
       />
       
       <main className="p-8">

@@ -46,7 +46,7 @@ export default function BeneficiosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -69,7 +69,7 @@ export default function BeneficiosPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el ambito.");
+      window.alert("No se pudo eliminar el ámbito.");
     }
   };
 
@@ -77,7 +77,7 @@ export default function BeneficiosPage() {
     <>
       <Header
         title="Beneficios"
-        subtitle={modo === "listado" ? "Gestion de beneficios" : "Editor de beneficio"}
+        subtitle={modo === "listado" ? "Gestión de beneficios" : "Editor de beneficio"}
       />
 
       <main className="p-8">

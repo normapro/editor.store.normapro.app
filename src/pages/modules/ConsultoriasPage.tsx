@@ -41,7 +41,7 @@ export default function ConsultoriasPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la consultoria. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la consultoría. Luego podrás editar su contenido.");
       return;
     }
 
@@ -49,7 +49,7 @@ export default function ConsultoriasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta consultoria. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta consultoría. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -72,15 +72,15 @@ export default function ConsultoriasPage() {
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la consultoria.");
+      window.alert("No se pudo eliminar la consultoría.");
     }
   };
 
   return (
     <>
       <Header 
-        title="Consultoria" 
-        subtitle={modo === "listado" ? "Gestion de consultorias" : "Editor de consultoria"}
+        title="Consultoría" 
+        subtitle={modo === "listado" ? "Gestión de consultorías" : "Editor de consultoría"}
       />
       
       <main className="p-8">

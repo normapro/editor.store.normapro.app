@@ -112,7 +112,7 @@ export default function PacksPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este pack. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este pack. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -143,7 +143,7 @@ export default function PacksPage() {
     <>
       <Header
         title="Packs"
-        subtitle={modo === "listado" ? "Gestion de packs" : "Editor de pack"}
+        subtitle={modo === "listado" ? "Gestión de packs" : "Editor de pack"}
       />
       <main className="p-8">
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">

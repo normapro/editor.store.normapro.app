@@ -45,7 +45,7 @@ export default function FaqPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este faq. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este faq. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -76,7 +76,7 @@ export default function FaqPage() {
     <>
       <Header 
         title="Faq" 
-        subtitle={modo === "listado" ? "Gestion de faq" : "Editor de faq"}
+        subtitle={modo === "listado" ? "Gestión de faq" : "Editor de faq"}
       />
       
       <main className="p-8">

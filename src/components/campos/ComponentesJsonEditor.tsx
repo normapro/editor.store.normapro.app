@@ -311,7 +311,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
       );
       setFormError(null);
     } catch {
-      setFormError("JSON invalido. Revisa llaves, comas y comillas.");
+      setFormError("JSON inválido. Revisa llaves, comas y comillas.");
     }
   };
 
@@ -326,7 +326,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
 
           <div className="h-[36rem] space-y-2 overflow-auto rounded-md border border-border bg-surface-alt p-2">
             {bloques.length === 0 ? (
-              <p className="px-2 py-3 text-sm text-text-muted">No hay componentes anadidos aun.</p>
+              <p className="px-2 py-3 text-sm text-text-muted">No hay componentes añadidos aún.</p>
             ) : (
               bloques.map((bloque, index) => (
                 <div
@@ -372,7 +372,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
           <div className="max-h-[36rem] overflow-auto pr-1">
             {filteredLibrary.length === 0 ? (
               <p className="rounded-md border border-border bg-surface-alt px-3 py-4 text-sm text-text-muted">
-                No hay componentes que coincidan con tu busqueda.
+                No hay componentes que coincidan con tu búsqueda.
               </p>
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -406,7 +406,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
                       className="mt-2 w-full rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90"
                       onClick={() => addFromLibrary(item)}
                     >
-                      Anadir
+                      Añadir
                     </button>
                   </div>
                 ))}
@@ -498,7 +498,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
           {!advancedMode ? (
             <div className="space-y-3">
               {fields.length === 0 ? (
-                <p className="text-sm text-text-muted">Este componente no tiene campos todavia.</p>
+                <p className="text-sm text-text-muted">Este componente no tiene campos todavía.</p>
               ) : (
                 fields.map((field, fieldIndex) => {
                   const listEditorKey = `${selected?.tipo}.${field.key}`;
@@ -586,7 +586,7 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
                               updateField(fieldIndex, parsed, true);
                               setFormError(null);
                             } catch {
-                              setFormError("JSON invalido. Revisa llaves, comas y comillas.");
+                              setFormError("JSON inválido. Revisa llaves, comas y comillas.");
                             }
                           }}
                         />
@@ -598,9 +598,9 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
   "id_data": 3,
   "title": "Biblioteca de componentes",
   "icon": "fa-grid-2-plus",
-  "mainTitle": "Acelera la creacion de flujos utilizando componentes predefinidos",
+  "mainTitle": "Acelera la creación de flujos utilizando componentes predefinidos",
   "subtitle": "Biblioteca de componentes",
-  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creacion de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rapidamente nuevas iniciativas.",
+  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creación de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rápidamente nuevas iniciativas.",
   "img": "bibliotecacomponentes.png"
 }`}
                           </p>

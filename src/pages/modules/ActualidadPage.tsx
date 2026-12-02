@@ -8,10 +8,10 @@ import type { Actualidad } from "../../types/actualidad";
 import type { CampoEsquema } from "../../types/editor";
 
 const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
-  { name: "title", label: "Titulo", type: "text" },
+  { name: "title", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
   { name: "fecha", label: "Fecha", type: "date" },
-  { name: "categoria", label: "Categoria", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
+  { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
   { name: "id_pack", label: "Pack", type: "select" },
   { name: "id_soluciones", label: "Id soluciones", type: "text" },
   { name: "imagen", label: "Imagen", type: "text" },
@@ -72,7 +72,7 @@ export default function ActualidadPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -103,7 +103,7 @@ export default function ActualidadPage() {
     <>
       <Header 
         title="Actualidad" 
-        subtitle={modo === "listado" ? "Gestion de noticias" : "Editor de noticia"}
+        subtitle={modo === "listado" ? "Gestión de noticias" : "Editor de noticia"}
       />
       
       <main className="p-8">
