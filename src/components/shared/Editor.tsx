@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { CampoEsquema } from '../../types/editor';
 import { authHeaders, getEditorToken } from '../../auth/session';
 import { ParagraphsEditor } from '../campos/ParagraphsEditor';
@@ -28,7 +28,6 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const savingRef = useRef(false);
   const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
 
   // Fecha en hora local (como la hora, que se lee con getHours): si se cortara la cadena UTC,
@@ -201,8 +200,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Evita el doble envio (doble clic crearia dos registros en el alta).
-    if (loading || loadError || savingRef.current) return;
-    savingRef.current = true;
+    if (loading || loadError || saving) return;
     setSaving(true);
     setHasError(false);
 
@@ -276,7 +274,6 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       setSaveErrorMsg(null);
       setHasError(true);
     } finally {
-      savingRef.current = false;
       setSaving(false);
     }
   };
@@ -422,7 +419,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       {extraBeforeActions}
 
       <div className="flex gap-2">
-        <button type="submit" disabled={loading || loadError || saving} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Guardando…' : 'Guardar'}</button>
+        <button type="submit" disabled={loading || loadError || saving} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
         <button type="button" onClick={onCerrar} className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover">Cancelar</button>
       </div>
     </form>

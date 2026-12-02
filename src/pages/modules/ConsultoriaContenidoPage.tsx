@@ -10,7 +10,7 @@ export default function ConsultoriaContenidoPage() {
       id={id ?? null}
       title="Editor de contenido"
       subtitle="Edición visual de bloques de la consultoría"
-      itemLabel="Consultoria"
+      itemLabel="Consultoría"
       backTo="/consultorias"
       backLabel="Volver a consultorías"
       endpoint={API_ENDPOINTS.CONSULTORIA_EDITOR_READ}

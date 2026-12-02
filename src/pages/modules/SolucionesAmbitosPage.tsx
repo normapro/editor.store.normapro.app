@@ -11,7 +11,7 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
 
 const SOLUCIONAMBITO_FIELDS: CampoEsquema<Solucion>[] = [
   { name: "id_solucion", label: "Solución", type: "select", options: [], soloAlCrear: true },
-  { name: "id_ambito", label: "Ambito", type: "select", options: [], soloAlCrear: true },
+  { name: "id_ambito", label: "Ámbito", type: "select", options: [], soloAlCrear: true },
   { name: "description", label: "Nombre", type: "text" },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
@@ -115,7 +115,7 @@ export default function SolucionesPage() {
     if (!item) return;
 
     const compositeId = `${item.id_solucion}-${item.id_ambito}`;
-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta solución-ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) return;
 
     const token = getEditorToken();
@@ -126,12 +126,12 @@ export default function SolucionesPage() {
       });
 
       if (!res.ok) {
-        window.alert(await describeApiError(res, "No se pudo eliminar"));
+        window.alert(await describeApiError(res, "No se pudo eliminar la solución-ámbito"));
         return;
       }
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar.");
+      window.alert("No se pudo eliminar la solución-ámbito.");
     }
   };
 

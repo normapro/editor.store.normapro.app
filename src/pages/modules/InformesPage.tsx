@@ -75,7 +75,7 @@ export default function InformesPage() {
   return (
     <>
       <Header 
-        title="Informe" 
+        title="Informes" 
         subtitle={modo === "listado" ? "Gestión de informes" : "Editor de informe"}
       />
       
