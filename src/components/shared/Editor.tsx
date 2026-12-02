@@ -164,6 +164,8 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     return undefined;
   };
 
+  // Los espacios duros (&nbsp;) que mete el editor impiden que el texto del prologo haga saltos de linea en la web:
+  // se cambian por espacios normales. No se colapsan el resto de espacios ni saltos para no alterar el HTML.
   const cleanContenidoInforme = (data: any) => {
     if (!Array.isArray(data)) return data;
 
@@ -172,7 +174,6 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       content: item.content
         ?.replace(/&nbsp;/g, ' ')
         .replace(/\u00A0/g, ' ')
-        .replace(/\s+/g, ' ')
     }));
   };
 
