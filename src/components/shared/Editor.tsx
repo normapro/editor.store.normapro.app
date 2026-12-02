@@ -236,6 +236,19 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     const hasFechaField = fields.some((campo) => String(campo.name) === 'fecha');
     const hasHoraField = fields.some((campo) => String(campo.name) === 'hora');
 
+    // Las fechas sin hora se envian como YYYY-MM-DD en hora local, no con la zona en la que llegaron del GET.
+    for (const campo of fields) {
+      const key = String(campo.name);
+      if (campo.type !== 'date' || (key === 'fecha' && hasHoraField)) {
+        continue;
+      }
+
+      const normalizedDate = extractDateFromValue(cleanedFormData[key]);
+      if (normalizedDate) {
+        cleanedFormData[key] = normalizedDate;
+      }
+    }
+
     if (hasFechaField && hasHoraField) {
       const fechaRaw = cleanedFormData.fecha;
       const horaRaw = cleanedFormData.hora;
@@ -347,7 +360,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
             {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
             {campo.type === 'textarea' ? (
               <textarea
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
                 disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
