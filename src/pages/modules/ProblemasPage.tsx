@@ -100,7 +100,7 @@ export default function ProblemasPage() {
               extraBeforeActions={(
                 <div className="space-y-4">
                   <RemoteRelationMultiSelector
-                  title="Soluciones relacionados"
+                  title="Soluciones relacionadas"
                   description="Selecciona las soluciones que quieras asociar a este problema."
                   createModeMessage="Guarda el problema primero para poder relacionarlo con soluciones."
                   entityId={idProblemaActual}

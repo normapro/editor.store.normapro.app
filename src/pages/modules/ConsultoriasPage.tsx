@@ -79,7 +79,7 @@ export default function ConsultoriasPage() {
   return (
     <>
       <Header 
-        title="Consultoría" 
+        title="Consultorías" 
         subtitle={modo === "listado" ? "Gestión de consultorías" : "Editor de consultoría"}
       />
       

@@ -75,8 +75,8 @@ export default function ProblemasPage() {
   return (
     <>
       <Header
-        title="Característica"
-        subtitle={modo === "listado" ? "Gestión de característica" : "Editor de característica"}
+        title="Características"
+        subtitle={modo === "listado" ? "Gestión de características" : "Editor de característica"}
       />
 
       <main className="p-8">

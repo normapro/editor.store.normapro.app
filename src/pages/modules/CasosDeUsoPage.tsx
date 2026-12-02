@@ -74,7 +74,7 @@ export default function CasosDeUsoPage() {
   return (
     <>
       <Header 
-        title="Casos de usos" 
+        title="Casos de uso" 
         subtitle={modo === "listado" ? "Gestión de casos de uso" : "Editor de caso de uso"}
       />
       
