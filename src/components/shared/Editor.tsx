@@ -24,6 +24,8 @@ interface EditorProps<T extends object> {
 export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields }: EditorProps<T>) {
   const [formData, setFormData] = useState<Partial<T>>({});
   const [hasError, setHasError] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const extractDateFromValue = (value: unknown): string | null => {
     if (value === null || value === undefined) {
@@ -87,10 +89,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     if (idEdicion === null) {
       setFormData({});
       setHasError(false);
+      setLoadError(false);
+      setLoading(false);
       return;
     }
 
     setHasError(false);
+    setLoadError(false);
+    setLoading(true);
 
     fetch(`${endpoint}/${idEdicion}`, { headers: authHeaders() })
       .then((res) => {
@@ -119,9 +125,12 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
         }
 
         setFormData(normalizedData as Partial<T>);
+        setLoading(false);
       })
       .catch(() => {
-        setHasError(true);
+        // Sin datos cargados no se puede guardar: un PUT con el formulario vacio vaciaria el registro.
+        setLoadError(true);
+        setLoading(false);
       });
   }, [endpoint, idEdicion]);
 
@@ -167,6 +176,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading || loadError) return;
     setHasError(false);
 
     const metodo = idEdicion !== null ? 'PUT' : 'POST';
@@ -244,6 +254,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
+      {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
       {hasError && <div className="text-danger">Error al guardar.</div>}
 
       {fields.map((campo) => {
@@ -393,7 +404,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       {extraBeforeActions}
 
       <div className="flex gap-2">
-        <button type="submit" className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90">Guardar</button>
+        <button type="submit" disabled={loading || loadError} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Guardar</button>
         <button type="button" onClick={onCerrar} className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover">Cancelar</button>
       </div>
     </form>
