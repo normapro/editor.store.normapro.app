@@ -47,6 +47,7 @@ const API_ENDPOINTS = {
   CARACTERISTICAS_EDITOR: `${API_BASE_URL}/v1/editor/store/caracteristicas`,
   FAQ: `${API_BASE_URL}/v1/store/faq`,
   FAQ_EDITOR: `${API_BASE_URL}/v1/editor/store/faq`,
+  LEADS_EDITOR_READ: `${API_BASE_URL}/v1/editor/store/leads`,
   EDITOR_LOGIN: `${API_BASE_URL}/v1/editor-auth/login`,
 };
 

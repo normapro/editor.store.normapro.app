@@ -2,10 +2,16 @@ import {
   Users, BookOpen, MessageSquareQuote, Newspaper, Calendar, 
   FileText, AppWindow, Briefcase, Lightbulb, Package, 
   Layers, LayoutGrid, ShieldCheck, AlertCircle, Zap, 
-  ListChecks, HelpCircle 
+  ListChecks, HelpCircle, Inbox
 } from "lucide-react";
 
 export const menu = [
+  {
+    category: "Contactos",
+    items: [
+      { label: "Contactos web", icon: Inbox, to: "/contactos-web", color: "bg-rose-500" },
+    ],
+  },
   {
     category: "Clientes",
     items: [

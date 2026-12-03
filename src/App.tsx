@@ -27,6 +27,7 @@ import ProblemasPage from "./pages/modules/ProblemasPage";
 import CasosDeUsoPage from "./pages/modules/CasosDeUsoPage";
 import CaracteristicaPage from "./pages/modules/CaracteristicaPage";
 import FaqPage from "./pages/modules/FaqPage";
+import ContactosWebPage from "./pages/modules/ContactosWebPage";
 
 function App() {
   return (
@@ -58,6 +59,7 @@ function App() {
           <Route path="/casos-de-uso" element={<CasosDeUsoPage />} />
           <Route path="/caracteristicas" element={<CaracteristicaPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/contactos-web" element={<ContactosWebPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
