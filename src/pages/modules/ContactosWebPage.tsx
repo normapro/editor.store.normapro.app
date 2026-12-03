@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Header from "../../components/layout/Header";
 import API_ENDPOINTS from "../../config/api";
-import type { Lead, LeadsPagina } from "../../types";
+import type { Lead, LeadsPagina } from "../../types/lead";
 import { authHeaders } from "../../auth/session";
 import { describeApiError } from "../../components/shared/apiError";
 

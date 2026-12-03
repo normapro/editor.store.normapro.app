@@ -4,6 +4,7 @@ import RequireEditorAuth from "./components/auth/RequireEditorAuth";
 import WelcomePage from "./pages/WelcomePage";
 import InicioSesionPage from "./pages/InicioSesionPage";
 import Dashboard from "./pages/Dashboard";
+import ContactosWebPage from "./pages/modules/ContactosWebPage";
 import ActualidadPage from "./pages/modules/ActualidadPage";
 import AplicacionesPage from "./pages/modules/AplicacionesPage";
 import AplicacionContenidoPage from "./pages/modules/AplicacionContenidoPage";
@@ -27,7 +28,6 @@ import ProblemasPage from "./pages/modules/ProblemasPage";
 import CasosDeUsoPage from "./pages/modules/CasosDeUsoPage";
 import CaracteristicaPage from "./pages/modules/CaracteristicaPage";
 import FaqPage from "./pages/modules/FaqPage";
-import ContactosWebPage from "./pages/modules/ContactosWebPage";
 
 function App() {
   return (
@@ -37,6 +37,7 @@ function App() {
       <Route element={<RequireEditorAuth />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/contactos-web" element={<ContactosWebPage />} />
           <Route path="/actualidad" element={<ActualidadPage />} />
           <Route path="/aplicaciones" element={<AplicacionesPage />} />
           <Route path="/aplicaciones/:id/contenido" element={<AplicacionContenidoPage />} />
@@ -59,7 +60,6 @@ function App() {
           <Route path="/casos-de-uso" element={<CasosDeUsoPage />} />
           <Route path="/caracteristicas" element={<CaracteristicaPage />} />
           <Route path="/faq" element={<FaqPage />} />
-          <Route path="/contactos-web" element={<ContactosWebPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

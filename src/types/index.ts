@@ -11,4 +11,3 @@ export type { Actualidad } from "./actualidad";
 export type { Evento } from "./evento";
 export type { HistoriaCliente } from "./historiaCliente";
 export type { Informe } from "./informe";
-export type { Lead, LeadsPagina } from "./lead";

@@ -1,8 +1,8 @@
 import { 
-  Users, BookOpen, MessageSquareQuote, Newspaper, Calendar, 
+  Inbox, Users, BookOpen, MessageSquareQuote, Newspaper, Calendar, 
   FileText, AppWindow, Briefcase, Lightbulb, Package, 
   Layers, LayoutGrid, ShieldCheck, AlertCircle, Zap, 
-  ListChecks, HelpCircle, Inbox
+  ListChecks, HelpCircle 
 } from "lucide-react";
 
 export const menu = [
