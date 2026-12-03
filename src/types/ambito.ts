@@ -5,4 +5,5 @@ export interface Ambito {
   prefijo: string;
   slug: string;
   total_soluciones?: number;
+  orden?: number | null;
 }

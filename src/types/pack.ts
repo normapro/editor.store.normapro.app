@@ -37,4 +37,5 @@ export interface Pack extends ItemListPack {
   descriptionForHighLight?: string;
   titleweb?: string;
   id_ambito?: number;
+  orden?: number | null;
 }

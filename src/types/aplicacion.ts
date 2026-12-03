@@ -5,4 +5,5 @@ export interface Aplicacion {
   shortDescription: string;
   slug: string;
   contenidos: unknown[] | string | null;
+  orden?: number | null;
 }
