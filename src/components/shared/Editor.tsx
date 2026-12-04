@@ -7,6 +7,9 @@ import { ContenidoInforme } from '../campos/ContenidoInforme';
 import { IndiceInformeEditor } from '../campos/IndiceInformeEditor';
 import { AutoresInformeEditor } from '../campos/AutoresInformeEditor';
 import { ComponentesJsonEditor } from '../campos/ComponentesJsonEditor';
+import { HtmlEditor } from '../campos/HtmlEditor';
+import { GaleriaEditor } from '../campos/GaleriaEditor';
+import { EventoEditor } from '../campos/EventoEditor';
 
 interface EditorProps<T extends object> {
   endpoint: string;
@@ -21,6 +24,8 @@ interface EditorProps<T extends object> {
 export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions }: EditorProps<T>) {
   const [formData, setFormData] = useState<Partial<T>>({});
   const [hasError, setHasError] = useState(false);
+  // Mensaje que devuelve la API al rechazar un campo (p. ej. «video_url debe ser un vídeo de YouTube»)
+  const [errorApi, setErrorApi] = useState<string | null>(null);
 
   const extractDateFromValue = (value: unknown): string | null => {
     if (value === null || value === undefined) {
@@ -165,6 +170,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setHasError(false);
+    setErrorApi(null);
 
     const metodo = idEdicion !== null ? 'PUT' : 'POST';
     const inferredWriteBase = endpoint.includes('/v1/store/')
@@ -217,6 +223,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       if (!res.ok) {
         const errorMsg = await res.text();
         console.error("ERROR DEL BACKEND:", errorMsg);
+        if (res.status === 400) {
+          try {
+            const mensaje = (JSON.parse(errorMsg) as { message?: unknown }).message;
+            if (typeof mensaje === 'string') setErrorApi(mensaje);
+          } catch {
+            // Respuesta sin JSON: se queda el aviso general
+          }
+        }
         throw new Error('save_failed');
       }
 
@@ -231,7 +245,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
-      {hasError && <div className="text-danger">Error al guardar.</div>}
+      {hasError && <div className="text-danger">Error al guardar.{errorApi ? ` ${errorApi}` : ''}</div>}
 
       {fields.map((campo) => {
         const valorActual = getFieldValue(campo.name);
@@ -309,6 +323,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
         return (
           <div key={String(campo.name)} className="flex flex-col gap-1">
             <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
+            {campo.ayuda && <p className="text-xs text-text-secondary">{campo.ayuda}</p>}
             {campo.type === 'textarea' ? (
               <textarea
                 className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
@@ -356,6 +371,21 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
               />
             ) : campo.type === 'autores_informe' ? (
               <AutoresInformeEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'html' ? (
+              <HtmlEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'galeria' ? (
+              <GaleriaEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'evento' ? (
+              <EventoEditor
                 value={valorActual}
                 onChange={(newValue) => handleChange(campo.name, newValue)}
               />

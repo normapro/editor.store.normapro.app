@@ -15,7 +15,18 @@ const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
   { name: "id_pack", label: "Pack", type: "select" },
   { name: "id_soluciones", label: "Id soluciones", type: "text" },
   { name: "imagen", label: "Imagen", type: "text" },
-  { name: "content", label: "Contenido", type: "paragraphs" },
+  { name: "content", label: "Contenido", type: "paragraphs", ayuda: "Párrafos de texto. En el modelo artículo, usa mejor «Texto con formato»." },
+  { name: "tipo", label: "Modelo de entrada", type: "select", options: ["noticia", "video", "articulo"], ayuda: "noticia: con foto (el de siempre) · video: el vídeo va arriba · articulo: texto con formato. Vacío = noticia." },
+  { name: "entradilla", label: "Entradilla", type: "textarea", ayuda: "Frase que resume la entrada, bajo el título. Máximo 400 caracteres." },
+  { name: "pie_foto", label: "Pie de foto", type: "text" },
+  { name: "url_original", label: "Publicación original", type: "text", ayuda: "Dirección https del post en LinkedIn u otra red. Sale como botón." },
+  { name: "evento", label: "Ficha del evento", type: "evento", ayuda: "Solo si la noticia es de un evento. Vacío = no sale." },
+  { name: "video_url", label: "Vídeo de YouTube", type: "text", ayuda: "Obligatorio en el modelo video. Sale detrás del aviso de cookies." },
+  { name: "galeria", label: "Galería de fotos", type: "galeria", ayuda: "Opcional. Hasta 12 fotos debajo del texto." },
+  { name: "cuerpo_html", label: "Texto con formato", type: "html", ayuda: "Modelo artículo: subtítulos, listas, enlaces y citas." },
+  { name: "puntos_clave", label: "Lo que debes saber", type: "paragraphs", ayuda: "Modelo artículo: hasta 6 frases cortas en una caja." },
+  { name: "cita", label: "Frase destacada", type: "textarea" },
+  { name: "cita_autor", label: "Autor de la frase destacada", type: "text" },
 ];
 
 export default function ActualidadPage() {
