@@ -335,6 +335,9 @@ const DESCARGA_INFORME_SCHEMA: ComponentPropDefinition[] = [
   { key: "title", label: "Title", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Claim", type: "text", required: true, defaultValue: "" },
   { key: "buttonText", label: "Button text", type: "text", required: true, defaultValue: "" },
+  // Opcionales: si hay enlace (https), la API manda el informe por correo a quien rellena el formulario.
+  { key: "informeUrl", label: "Report link (https, sent by email)", type: "text", defaultValue: "" },
+  { key: "informeTitulo", label: "Report title (optional)", type: "text", defaultValue: "" },
 ];
 
 const COMPONENT_SCHEMAS: Record<string, ComponentPropDefinition[]> = {
