@@ -8,6 +8,9 @@ import { IndiceInformeEditor } from '../campos/IndiceInformeEditor';
 import { AutoresInformeEditor } from '../campos/AutoresInformeEditor';
 import { ComponentesJsonEditor } from '../campos/ComponentesJsonEditor';
 import { describeApiError } from './apiError';
+import { HtmlEditor } from '../campos/HtmlEditor';
+import { GaleriaEditor } from '../campos/GaleriaEditor';
+import { EventoEditor } from '../campos/EventoEditor';
 
 interface EditorProps<T extends object> {
   endpoint: string;
@@ -358,6 +361,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
           <div key={String(campo.name)} className="flex flex-col gap-1">
             <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
             {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
+            {campo.ayuda && <p className="text-xs text-text-secondary">{campo.ayuda}</p>}
             {campo.type === 'textarea' ? (
               <textarea
                 className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
@@ -407,6 +411,21 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
               />
             ) : campo.type === 'autores_informe' ? (
               <AutoresInformeEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'html' ? (
+              <HtmlEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'galeria' ? (
+              <GaleriaEditor
+                value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'evento' ? (
+              <EventoEditor
                 value={valorActual}
                 onChange={(newValue) => handleChange(campo.name, newValue)}
               />
