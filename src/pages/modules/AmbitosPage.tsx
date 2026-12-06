@@ -13,6 +13,7 @@ const AMBITO_FIELDS: CampoEsquema<Ambito>[] = [
   { name: "textoweb", label: "Texto Web", type: "textarea" },
   { name: "prefijo", label: "Prefijo", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
+  { name: "orden", label: "Orden", type: "number" },
 ];
 
 export default function AmbitosPage() {

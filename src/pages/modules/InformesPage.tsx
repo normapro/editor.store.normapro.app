@@ -12,6 +12,7 @@ const INFORME_FIELDS: CampoEsquema<Informe>[] = [
   { name: "titulo", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
   { name: "categoria", label: "Categoría", type: "text" },
+  { name: "fecha", label: "Fecha", type: "date" },
   { name: "textoDescarga", label: "Texto descarga", type: "text" },
   { name: "imgPortada", label: "Imagen portada", type: "text" },
   { name: "imgInforme", label: "Imagen informe", type: "text" },

@@ -14,6 +14,7 @@ const APLICACION_FIELDS: CampoEsquema<Aplicacion>[] = [
   { name: "slug", label: "Slug", type: "text" },
   { name: "uriIcon", label: "Icono", type: "text" },
   { name: "shortDescription", label: "Descripción", type: "text" },
+  { name: "orden", label: "Orden", type: "number" },
 ];
 
 export default function AplicacionesPage() {

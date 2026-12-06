@@ -39,6 +39,7 @@ const PACK_FIELDS: CampoEsquema<Pack>[] = [
   { name: "consultoriaDescription", label: "Descripción consultoría", type: "textarea" },
   { name: "fraseCierre", label: "Frase cierre", type: "textarea" },
   { name: "id_ambito", label: "ID ámbito", type: "select", options: [] },
+  { name: "orden", label: "Orden", type: "number" },
 ];
 
 export default function PacksPage() {
