@@ -23,6 +23,7 @@ export interface CampoEsquema<T> {
   type: "text" | "textarea" | "number" | "date" | "time" | "select" | "multiselect" | "paragraphs" | "contenido_informe" | "indice_informe" | "autores_informe" | "componentes_json";
   options?: string[]; // Solo para selects y multiselects
   componentLibrary?: ComponentLibraryItem[];
+  soloAlCrear?: boolean; // Editable solo en el alta; al editar se muestra deshabilitado
 }
 
 export interface RecursoConfig<T> {

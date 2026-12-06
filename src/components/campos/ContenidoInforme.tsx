@@ -29,7 +29,8 @@ export function ContenidoInforme({ value, onChange }: ContenidoInformeProps) {
   const displayHtml = isHtmlMode ? rawHtml.replace(/&nbsp;/g, ' ') : rawHtml;
 
   const handleContentChange = (content: string) => {
-    const updatedArray = [{ ...data[0], content: content }];
+    // Solo se edita el primer bloque; el resto se conserva tal cual.
+    const updatedArray = [{ ...data[0], content: content }, ...(Array.isArray(data) ? data.slice(1) : [])];
     onChange(updatedArray);
   };
 

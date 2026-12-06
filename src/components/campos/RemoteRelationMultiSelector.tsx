@@ -294,7 +294,7 @@ export function RemoteRelationMultiSelector({
       console.error("Error guardando relaciones:", message);
 
       if (message.includes("(401)") || message.includes("(403)")) {
-        setError("No se pudieron guardar las relaciones: sesion expirada o sin permisos.");
+        setError("No se pudieron guardar las relaciones: sesión expirada o sin permisos.");
       } else {
         setError("No se pudieron guardar las relaciones.");
       }

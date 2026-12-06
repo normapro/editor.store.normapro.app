@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Pack } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
@@ -112,7 +113,7 @@ export default function PacksPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este pack. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este pack. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -130,7 +131,8 @@ export default function PacksPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el pack"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -143,7 +145,7 @@ export default function PacksPage() {
     <>
       <Header
         title="Packs"
-        subtitle={modo === "listado" ? "Gestion de packs" : "Editor de pack"}
+        subtitle={modo === "listado" ? "Gestión de packs" : "Editor de pack"}
       />
       <main className="p-8">
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">

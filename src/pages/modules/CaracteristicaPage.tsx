@@ -5,11 +5,12 @@ import API_ENDPOINTS from "../../config/api";
 import type { Caracteristica } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const CARACTERISTICA_FIELDS: CampoEsquema<Caracteristica>[] = [
-  { name: "description", label: "Caracteristica", type: "textarea" },
+  { name: "description", label: "Característica", type: "textarea" },
 ];
 
 export default function ProblemasPage() {
@@ -45,7 +46,7 @@ export default function ProblemasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta caracteristica. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta característica. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -63,20 +64,21 @@ export default function ProblemasPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la característica"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el caracteristica.");
+      window.alert("No se pudo eliminar la característica.");
     }
   };
 
   return (
     <>
       <Header
-        title="Caracteristica"
-        subtitle={modo === "listado" ? "Gestion de caracteristica" : "Editor de caracteristica"}
+        title="Características"
+        subtitle={modo === "listado" ? "Gestión de características" : "Editor de característica"}
       />
 
       <main className="p-8">
@@ -103,7 +105,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Packs relacionados"
                     description="Selecciona los packs que quieras asociar a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con packs."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con packs."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.PACKS_EDITOR_READ}`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/packs`}
@@ -118,7 +120,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos asociadas"
                     description="Selecciona las soluciones por ámbito que aplican a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos`}
@@ -146,7 +148,7 @@ export default function ProblemasPage() {
                   <RemoteRelationMultiSelector
                     title="Soluciones-Ámbitos-Sectores asociadas"
                     description="Selecciona las soluciones por ámbito y sector que aplican a esta característica."
-                    createModeMessage="Guarda la característica primero para poder relacionarlo con soluciones-ámbitos-sectores."
+                    createModeMessage="Guarda la característica primero para poder relacionarla con soluciones-ámbitos-sectores."
                     entityId={idCaracteristicaActual}
                     catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones-ambitos-sectores`}
                     relationEndpointBase={`${API_ENDPOINTS.CARACTERISTICAS_EDITOR}/soluciones-ambitos-sectores`}

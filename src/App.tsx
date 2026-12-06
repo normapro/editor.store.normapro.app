@@ -4,6 +4,7 @@ import RequireEditorAuth from "./components/auth/RequireEditorAuth";
 import WelcomePage from "./pages/WelcomePage";
 import InicioSesionPage from "./pages/InicioSesionPage";
 import Dashboard from "./pages/Dashboard";
+import ContactosWebPage from "./pages/modules/ContactosWebPage";
 import ActualidadPage from "./pages/modules/ActualidadPage";
 import AplicacionesPage from "./pages/modules/AplicacionesPage";
 import AplicacionContenidoPage from "./pages/modules/AplicacionContenidoPage";
@@ -36,6 +37,7 @@ function App() {
       <Route element={<RequireEditorAuth />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/contactos-web" element={<ContactosWebPage />} />
           <Route path="/actualidad" element={<ActualidadPage />} />
           <Route path="/aplicaciones" element={<AplicacionesPage />} />
           <Route path="/aplicaciones/:id/contenido" element={<AplicacionContenidoPage />} />

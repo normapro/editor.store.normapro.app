@@ -9,7 +9,7 @@ export default function HistoriaContenidoPage() {
     <LandingContenidoEditor
       id={id ?? null}
       title="Editor de contenido"
-      subtitle="Edicion visual de bloques de la historia"
+      subtitle="Edición visual de bloques de la historia"
       itemLabel="Historia"
       backTo="/historias"
       backLabel="Volver a historias"

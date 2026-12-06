@@ -7,6 +7,7 @@ import { ContenidoInforme } from '../campos/ContenidoInforme';
 import { IndiceInformeEditor } from '../campos/IndiceInformeEditor';
 import { AutoresInformeEditor } from '../campos/AutoresInformeEditor';
 import { ComponentesJsonEditor } from '../campos/ComponentesJsonEditor';
+import { describeApiError } from './apiError';
 
 interface EditorProps<T extends object> {
   endpoint: string;
@@ -16,11 +17,27 @@ interface EditorProps<T extends object> {
   onCerrar: () => void;
   onGuardado?: () => void;
   extraBeforeActions?: ReactNode;
+  // Claves leidas en el GET que no estan en el formulario pero se reenvian en el PUT
+  // porque la API hace un UPDATE completo y, si faltan, las pone a null (p. ej. contenidos/componentes).
+  preserveFields?: string[];
 }
 
-export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions }: EditorProps<T>) {
+export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields }: EditorProps<T>) {
   const [formData, setFormData] = useState<Partial<T>>({});
   const [hasError, setHasError] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
+
+  // Fecha en hora local (como la hora, que se lee con getHours): si se cortara la cadena UTC,
+  // una fecha guardada a primera hora se mostraria (y se volveria a guardar) con un dia menos.
+  const toLocalDateString = (date: Date): string => {
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
 
   const extractDateFromValue = (value: unknown): string | null => {
     if (value === null || value === undefined) {
@@ -29,6 +46,16 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
     if (typeof value === 'string') {
       const trimmed = value.trim();
+
+      // Fecha con hora y zona (p. ej. "2026-05-09T22:00:00.000Z"): se pasa a la fecha local.
+      if (/\d{2}:\d{2}/.test(trimmed) && /(Z|[+-]\d{2}:?\d{2})$/i.test(trimmed)) {
+        const parsedWithZone = new Date(trimmed);
+        if (!Number.isNaN(parsedWithZone.getTime())) {
+          return toLocalDateString(parsedWithZone);
+        }
+      }
+
+      // Sin zona ("2026-05-10" o "2026-05-10 10:00:00"): ya es la fecha local, se toma tal cual.
       const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
       if (isoLike) {
         return isoLike[1];
@@ -36,14 +63,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
       const parsed = new Date(trimmed);
       if (!Number.isNaN(parsed.getTime())) {
-        return parsed.toISOString().slice(0, 10);
+        return toLocalDateString(parsed);
       }
 
       return null;
     }
 
     if (value instanceof Date && !Number.isNaN(value.getTime())) {
-      return value.toISOString().slice(0, 10);
+      return toLocalDateString(value);
     }
 
     return null;
@@ -84,10 +111,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     if (idEdicion === null) {
       setFormData({});
       setHasError(false);
+      setLoadError(false);
+      setLoading(false);
       return;
     }
 
     setHasError(false);
+    setLoadError(false);
+    setLoading(true);
 
     fetch(`${endpoint}/${idEdicion}`, { headers: authHeaders() })
       .then((res) => {
@@ -116,9 +147,12 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
         }
 
         setFormData(normalizedData as Partial<T>);
+        setLoading(false);
       })
       .catch(() => {
-        setHasError(true);
+        // Sin datos cargados no se puede guardar: un PUT con el formulario vacio vaciaria el registro.
+        setLoadError(true);
+        setLoading(false);
       });
   }, [endpoint, idEdicion]);
 
@@ -150,6 +184,8 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     return undefined;
   };
 
+  // Los espacios duros (&nbsp;) que mete el editor impiden que el texto del prologo haga saltos de linea en la web:
+  // se cambian por espacios normales. No se colapsan el resto de espacios ni saltos para no alterar el HTML.
   const cleanContenidoInforme = (data: any) => {
     if (!Array.isArray(data)) return data;
 
@@ -158,12 +194,14 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       content: item.content
         ?.replace(/&nbsp;/g, ' ')
         .replace(/\u00A0/g, ' ')
-        .replace(/\s+/g, ' ')
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Evita el doble envio (doble clic crearia dos registros en el alta).
+    if (loading || loadError || saving) return;
+    setSaving(true);
     setHasError(false);
 
     const metodo = idEdicion !== null ? 'PUT' : 'POST';
@@ -185,8 +223,31 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       return acc;
     }, {});
 
+    // Al editar, reenviar las claves indicadas tal como llegaron en el GET para que el UPDATE completo no las vacie.
+    if (idEdicion !== null && preserveFields) {
+      const loaded = formData as Record<string, unknown>;
+      for (const key of preserveFields) {
+        if (!(key in cleanedFormData) && Object.prototype.hasOwnProperty.call(loaded, key)) {
+          cleanedFormData[key] = loaded[key];
+        }
+      }
+    }
+
     const hasFechaField = fields.some((campo) => String(campo.name) === 'fecha');
     const hasHoraField = fields.some((campo) => String(campo.name) === 'hora');
+
+    // Las fechas sin hora se envian como YYYY-MM-DD en hora local, no con la zona en la que llegaron del GET.
+    for (const campo of fields) {
+      const key = String(campo.name);
+      if (campo.type !== 'date' || (key === 'fecha' && hasHoraField)) {
+        continue;
+      }
+
+      const normalizedDate = extractDateFromValue(cleanedFormData[key]);
+      if (normalizedDate) {
+        cleanedFormData[key] = normalizedDate;
+      }
+    }
 
     if (hasFechaField && hasHoraField) {
       const fechaRaw = cleanedFormData.fecha;
@@ -215,15 +276,18 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       });
 
       if (!res.ok) {
-        const errorMsg = await res.text();
-        console.error("ERROR DEL BACKEND:", errorMsg);
-        throw new Error('save_failed');
+        setSaveErrorMsg(await describeApiError(res, 'Error al guardar'));
+        setHasError(true);
+        return;
       }
 
       onGuardado?.();
       onCerrar();
     } catch {
+      setSaveErrorMsg(null);
       setHasError(true);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -231,7 +295,8 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
       <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
-      {hasError && <div className="text-danger">Error al guardar.</div>}
+      {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
+      {hasError && <div className="text-danger">{saveErrorMsg ?? 'Error al guardar.'}</div>}
 
       {fields.map((campo) => {
         const valorActual = getFieldValue(campo.name);
@@ -246,26 +311,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
           }
 
           if (campo.type === 'date') {
-            if (typeof valorActual === 'string') {
-              const trimmed = valorActual.trim();
-              const isoLike = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
-              if (isoLike) {
-                return isoLike[1];
-              }
-
-              const parsed = new Date(trimmed);
-              if (!Number.isNaN(parsed.getTime())) {
-                return parsed.toISOString().slice(0, 10);
-              }
-
-              return '';
-            }
-
-            if (valorActual instanceof Date && !Number.isNaN(valorActual.getTime())) {
-              return valorActual.toISOString().slice(0, 10);
-            }
-
-            return '';
+            return extractDateFromValue(valorActual) ?? '';
           }
 
           if (campo.type === 'time') {
@@ -306,22 +352,27 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
           }
         })();
 
+        const bloqueado = Boolean(campo.soloAlCrear) && idEdicion !== null;
+
         return (
           <div key={String(campo.name)} className="flex flex-col gap-1">
             <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
+            {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
             {campo.type === 'textarea' ? (
               <textarea
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               />
             ) : campo.type === 'select' ? (
               <select
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               >
-                <option value="">Selecciona una opcion</option>
+                <option value="">Selecciona una opción</option>
                 {(campo.options ?? []).map((option: any, index: number) => {
                   const valor = typeof option === 'object' ? option.value : option;
                   const etiqueta = typeof option === 'object' ? option.label : option;
@@ -368,8 +419,9 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
             ) : (
               <input
                 type={campo.type}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
                 value={safeString}
+                disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               />
             )}
@@ -380,7 +432,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       {extraBeforeActions}
 
       <div className="flex gap-2">
-        <button type="submit" className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90">Guardar</button>
+        <button type="submit" disabled={loading || loadError || saving} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
         <button type="button" onClick={onCerrar} className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover">Cancelar</button>
       </div>
     </form>

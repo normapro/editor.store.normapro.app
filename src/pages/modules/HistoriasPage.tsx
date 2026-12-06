@@ -6,6 +6,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { HistoriaCliente } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const HISTORIACLIENTE_FIELDS: CampoEsquema<HistoriaCliente>[] = [
@@ -29,7 +30,7 @@ export default function HistoriasClientesPage() {
 
     const cargarPacks = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 
@@ -73,7 +74,7 @@ export default function HistoriasClientesPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la historia. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la historia. Luego podrás editar su contenido.");
       return;
     }
 
@@ -81,7 +82,7 @@ export default function HistoriasClientesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta historia. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta historia. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -99,7 +100,8 @@ export default function HistoriasClientesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la historia"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -111,15 +113,15 @@ export default function HistoriasClientesPage() {
   return (
     <>
       <Header 
-        title="Historia con Clientes" 
-        subtitle={modo === "listado" ? "Gestion de historias con clientes" : "Editor de historia con cliente"}
+        title="Historias" 
+        subtitle={modo === "listado" ? "Gestión de historias con clientes" : "Editor de historia con cliente"}
       />
       
       <main className="p-8">
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
           {modo === "listado" ? (
             <ListaRecurso<HistoriaCliente>
-              endpoint={API_ENDPOINTS.HISTORIAS}
+              endpoint={`${API_ENDPOINTS.HISTORIAS}?maxItems=1000`}
               titleField="nombre"
               onAdd={abrirCrear}
               onEdit={abrirEditar}
@@ -131,6 +133,7 @@ export default function HistoriasClientesPage() {
               endpoint={API_ENDPOINTS.HISTORIAS}
               saveEndpoint={API_ENDPOINTS.HISTORIAS_EDITOR}
               fields={HISTORIACLIENTE_FIELDS_OPTIONS}
+              preserveFields={["componentes"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}

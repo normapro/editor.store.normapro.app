@@ -5,17 +5,18 @@ import API_ENDPOINTS from "../../config/api";
 import type { Informe } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const INFORME_FIELDS: CampoEsquema<Informe>[] = [
-  { name: "titulo", label: "Titulo", type: "text" },
+  { name: "titulo", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "categoria", label: "Categoria", type: "text" },
+  { name: "categoria", label: "Categoría", type: "text" },
   { name: "textoDescarga", label: "Texto descarga", type: "text" },
   { name: "imgPortada", label: "Imagen portada", type: "text" },
   { name: "imgInforme", label: "Imagen informe", type: "text" },
   { name: "prologo", label: "Contenido del informe", type: "contenido_informe" },
-  { name: "indice", label: "Indice", type: "indice_informe" },
+  { name: "indice", label: "Índice", type: "indice_informe" },
   { name: "responsables", label: "Autores", type: "autores_informe" },
 ];
 
@@ -43,7 +44,7 @@ export default function InformesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este informe. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este informe. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -61,7 +62,8 @@ export default function InformesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el informe"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -73,8 +75,8 @@ export default function InformesPage() {
   return (
     <>
       <Header 
-        title="Informe" 
-        subtitle={modo === "listado" ? "Gestion de informes" : "Editor de informe"}
+        title="Informes" 
+        subtitle={modo === "listado" ? "Gestión de informes" : "Editor de informe"}
       />
       
       <main className="p-8">

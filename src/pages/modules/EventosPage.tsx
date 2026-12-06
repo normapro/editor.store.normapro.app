@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Evento } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const EVENTO_FIELDS: CampoEsquema<Evento>[] = [
@@ -38,7 +39,7 @@ export default function EventosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este evento. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este evento. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -56,7 +57,8 @@ export default function EventosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el evento"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -69,7 +71,7 @@ export default function EventosPage() {
     <>
       <Header 
         title="Eventos" 
-        subtitle={modo === "listado" ? "Gestion de eventos" : "Editor de evento"}
+        subtitle={modo === "listado" ? "Gestión de eventos" : "Editor de evento"}
       />
       
       <main className="p-8">

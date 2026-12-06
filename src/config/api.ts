@@ -37,6 +37,7 @@ const API_ENDPOINTS = {
   SOLUCIONES_EDITOR: `${API_BASE_URL}/v1/editor/store/soluciones`,
   CLIENTES_EDITOR: `${API_BASE_URL}/v1/editor/store/clientes`,
   TESTIMONIOS_EDITOR: `${API_BASE_URL}/v1/editor/store/testimonios`,
+  LEADS_EDITOR_READ: `${API_BASE_URL}/v1/editor/store/leads`,
   BENEFICIOS: `${API_BASE_URL}/v1/store/beneficios`,
   BENEFICIOS_EDITOR: `${API_BASE_URL}/v1/editor/store/beneficios`,
   PROBLEMAS: `${API_BASE_URL}/v1/store/problemas`,

@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Sector } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
@@ -43,7 +44,7 @@ export default function SectoresPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este sector. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -61,7 +62,8 @@ export default function SectoresPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el sector"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -74,7 +76,7 @@ export default function SectoresPage() {
     <>
       <Header 
         title="Sectores" 
-        subtitle={modo === "listado" ? "Gestion de sectores" : "Editor de sector"}
+        subtitle={modo === "listado" ? "Gestión de sectores" : "Editor de sector"}
       />
       
       <main className="p-8">
@@ -117,7 +119,7 @@ export default function SectoresPage() {
                     description="Selecciona los clientes relacionados con este sector."
                     createModeMessage="Guarda el sector primero para poder relacionarlo con clientes."
                     entityId={idSectorActual}
-                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=100`}
+                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
                     relationEndpointBase={`${API_ENDPOINTS.SECTORES_EDITOR}/clientes`}
                     token={getEditorToken()}
                     optionIdField="id_cliente"

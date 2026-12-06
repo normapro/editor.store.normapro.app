@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Problema } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
@@ -44,7 +45,7 @@ export default function ProblemasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este problema. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este problema. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -62,7 +63,8 @@ export default function ProblemasPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el problema"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -75,7 +77,7 @@ export default function ProblemasPage() {
     <>
       <Header 
         title="Problemas" 
-        subtitle={modo === "listado" ? "Gestion de problemas" : "Editor de problema"}
+        subtitle={modo === "listado" ? "Gestión de problemas" : "Editor de problema"}
       />
       
       <main className="p-8">
@@ -100,7 +102,7 @@ export default function ProblemasPage() {
               extraBeforeActions={(
                 <div className="space-y-4">
                   <RemoteRelationMultiSelector
-                  title="Soluciones relacionados"
+                  title="Soluciones relacionadas"
                   description="Selecciona las soluciones que quieras asociar a este problema."
                   createModeMessage="Guarda el problema primero para poder relacionarlo con soluciones."
                   entityId={idProblemaActual}

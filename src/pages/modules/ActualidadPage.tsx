@@ -2,16 +2,17 @@ import { useEffect, useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import API_ENDPOINTS from "../../config/api";
 import { getEditorToken } from "../../auth/session";
 import type { Actualidad } from "../../types/actualidad";
 import type { CampoEsquema } from "../../types/editor";
 
 const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
-  { name: "title", label: "Titulo", type: "text" },
-  { name: "slug", label: "Slug", type: "text" },
+  { name: "title", label: "Título", type: "text" },
+  { name: "slug", label: "Slug", type: "text", soloAlCrear: true }, // La API no cambia el slug al editar
   { name: "fecha", label: "Fecha", type: "date" },
-  { name: "categoria", label: "Categoria", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Mediambiente', 'Digitalizacion', 'Formación', 'Industria', 'Seguridad alimentaria'] },
+  { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Medioambiente', 'Digitalización', 'Formación', 'Industria', 'Seguridad alimentaria'] },
   { name: "id_pack", label: "Pack", type: "select" },
   { name: "id_soluciones", label: "Id soluciones", type: "text" },
   { name: "imagen", label: "Imagen", type: "text" },
@@ -29,7 +30,7 @@ export default function ActualidadPage() {
 
     const cargarPacks = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.LISTPACKS}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 
@@ -72,7 +73,7 @@ export default function ActualidadPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta noticia. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -90,7 +91,8 @@ export default function ActualidadPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la noticia"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -103,7 +105,7 @@ export default function ActualidadPage() {
     <>
       <Header 
         title="Actualidad" 
-        subtitle={modo === "listado" ? "Gestion de noticias" : "Editor de noticia"}
+        subtitle={modo === "listado" ? "Gestión de noticias" : "Editor de noticia"}
       />
       
       <main className="p-8">

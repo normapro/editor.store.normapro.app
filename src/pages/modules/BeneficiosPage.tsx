@@ -5,6 +5,7 @@ import API_ENDPOINTS from "../../config/api";
 import type { Beneficio } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 import { getEditorToken } from "../../auth/session";
 
@@ -46,7 +47,7 @@ export default function BeneficiosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este beneficio. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -64,12 +65,13 @@ export default function BeneficiosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el beneficio"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el ambito.");
+      window.alert("No se pudo eliminar el beneficio.");
     }
   };
 
@@ -77,7 +79,7 @@ export default function BeneficiosPage() {
     <>
       <Header
         title="Beneficios"
-        subtitle={modo === "listado" ? "Gestion de beneficios" : "Editor de beneficio"}
+        subtitle={modo === "listado" ? "Gestión de beneficios" : "Editor de beneficio"}
       />
 
       <main className="p-8">

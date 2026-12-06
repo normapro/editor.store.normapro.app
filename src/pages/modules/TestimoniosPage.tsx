@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import API_ENDPOINTS from "../../config/api";
 import { getEditorToken } from "../../auth/session";
 import type { CampoEsquema } from "../../types/editor";
@@ -25,7 +26,7 @@ export default function TestimoniosPage() {
 
     const cargarClientes = async () => {
       try {
-        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=50`);
+        const res = await fetch(`${API_ENDPOINTS.CLIENTES}?maxItems=1000`);
         if (!res.ok) throw new Error("Error en red");
         const packs = await res.json();
 
@@ -68,7 +69,7 @@ export default function TestimoniosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este testimonio. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -86,7 +87,8 @@ export default function TestimoniosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el testimonio"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -99,14 +101,14 @@ export default function TestimoniosPage() {
     <>
       <Header 
         title="Testimonios" 
-        subtitle={modo === "listado" ? "Gestion de testimonios" : "Editor de testimonio"}
+        subtitle={modo === "listado" ? "Gestión de testimonios" : "Editor de testimonio"}
       />
       
       <main className="p-8">
         <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
           {modo === "listado" ? (
             <ListaRecurso<Testimonio>
-              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=50`}
+              endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=1000`}
               titleField="persona"
               onAdd={abrirCrear}
               onEdit={abrirEditar}

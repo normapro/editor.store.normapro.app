@@ -5,13 +5,14 @@ import API_ENDPOINTS from "../../config/api";
 import type { Solucion } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const SOLUCIONAMBITOSECTOR_FIELDS: CampoEsquema<Solucion>[] = [
-  { name: "id_solucion", label: "Solución", type: "select", options: [] },
-  { name: "id_ambito", label: "Ambito", type: "select", options: [] },
-  { name: "id_sector", label: "Sector", type: "select", options: [] },
+  { name: "id_solucion", label: "Solución", type: "select", options: [], soloAlCrear: true },
+  { name: "id_ambito", label: "Ámbito", type: "select", options: [], soloAlCrear: true },
+  { name: "id_sector", label: "Sector", type: "select", options: [], soloAlCrear: true },
   { name: "description", label: "Nombre", type: "text" },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
@@ -127,7 +128,7 @@ export default function SolucionesPage() {
     if (!item) return;
 
     const compositeId = `${item.id_solucion}-${item.id_ambito}-${item.id_sector}`;
-    const confirmar = window.confirm("Vas a eliminar esta solución. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta solución-ámbito-sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) return;
 
     const token = getEditorToken();
@@ -137,18 +138,21 @@ export default function SolucionesPage() {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        window.alert(await describeApiError(res, "No se pudo eliminar la solución-ámbito-sector"));
+        return;
+      }
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar.");
+      window.alert("No se pudo eliminar la solución-ámbito-sector.");
     }
   };
 
   return (
     <>
       <Header
-        title="Soluciones-Ambitos-Sectores"
-        subtitle={modo === "listado" ? "Gestion de soluciones-ambitos-sectores" : "Editor de solución-ambito-sector"}
+        title="Soluciones-Ámbitos-Sectores"
+        subtitle={modo === "listado" ? "Gestión de soluciones-ámbitos-sectores" : "Editor de solución-ámbito-sector"}
       />
 
       <main className="p-8">
@@ -222,7 +226,7 @@ export default function SolucionesPage() {
                     description="Selecciona los clientes asociados a esta solución por ámbito y sector."
                     createModeMessage="Guarda la solución-ámbito-sector primero para poder relacionarla con clientes."
                     entityId={idSolucionAmbitoSectorActual}
-                    catalogEndpoint={API_ENDPOINTS.CLIENTES}
+                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
                     relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/soluciones-ambitos-sectores/relaciones/clientes`}
                     token={getEditorToken()}
                     optionIdField="id_cliente"
