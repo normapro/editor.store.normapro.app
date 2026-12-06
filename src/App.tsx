@@ -28,6 +28,7 @@ import ProblemasPage from "./pages/modules/ProblemasPage";
 import CasosDeUsoPage from "./pages/modules/CasosDeUsoPage";
 import CaracteristicaPage from "./pages/modules/CaracteristicaPage";
 import FaqPage from "./pages/modules/FaqPage";
+import PrensaPage from "./pages/modules/PrensaPage";
 
 function App() {
   return (
@@ -47,6 +48,7 @@ function App() {
           <Route path="/historias" element={<HistoriasPage />} />
           <Route path="/historias/:id/contenido" element={<HistoriaContenidoPage />} />
           <Route path="/informes" element={<InformesPage />} />
+          <Route path="/prensa" element={<PrensaPage />} />
           <Route path="/packs" element={<PacksPage />} />
           <Route path="/soluciones" element={<SolucionesPage />} />
           <Route path="/testimonios" element={<TestimoniosPage />} />
