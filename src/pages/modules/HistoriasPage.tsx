@@ -11,7 +11,7 @@ import { getEditorToken } from "../../auth/session";
 
 const HISTORIACLIENTE_FIELDS: CampoEsquema<HistoriaCliente>[] = [
   { name: "id_cliente", label: "Empresa", type: "select", options: [] },
-  { name: "nombre", label: "Nombre empresa", type: "text" },
+  { name: "nombre", label: "Nombre de la empresa", type: "text", ayuda: "Escríbelo igual que la empresa elegida arriba. Si «Slug» se deja vacío, el enlace de la historia sale de este nombre." },
   { name: "slug", label: "Slug", type: "text" },
   { name: "descripcion", label: "Descripción", type: "text" },
   { name: "imagen", label: "Imagen", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante. La web lo busca en public/historiasclientes/." },

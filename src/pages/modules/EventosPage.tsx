@@ -10,7 +10,7 @@ import { getEditorToken } from "../../auth/session";
 
 const EVENTO_FIELDS: CampoEsquema<Evento>[] = [
   { name: "title", label: "Título", type: "text" },
-  { name: "description", label: "Descripción", type: "text" },
+  { name: "description", label: "Descripción", type: "textarea" },
   { name: "fecha", label: "Fecha", type: "date" },
   { name: "hora", label: "Hora", type: "time" },
 ];

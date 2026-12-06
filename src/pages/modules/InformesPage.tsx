@@ -11,7 +11,7 @@ import { getEditorToken } from "../../auth/session";
 const INFORME_FIELDS: CampoEsquema<Informe>[] = [
   { name: "titulo", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "categoria", label: "Categoría", type: "text" },
+  { name: "categoria", label: "Categoría", type: "text", ayuda: "Escríbela siempre igual, con mayúsculas y tildes: la web la pinta tal cual." },
   { name: "fecha", label: "Fecha", type: "date" },
   { name: "textoDescarga", label: "Texto descarga", type: "text" },
   { name: "imgPortada", label: "Imagen de portada", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante. La web lo busca en public/informes/." },

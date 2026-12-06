@@ -10,7 +10,7 @@ import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const PROBLEMA_FIELDS: CampoEsquema<Problema>[] = [
-  { name: "description", label: "Problema", type: "textarea" },
+  { name: "description", label: "Problema", type: "textarea", ayuda: "Hoy la ficha de solución de la web no pinta esta lista." },
 ];
 
 export default function ProblemasPage() {
