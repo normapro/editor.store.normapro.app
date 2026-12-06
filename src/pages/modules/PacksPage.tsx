@@ -14,7 +14,7 @@ const PACK_FIELDS: CampoEsquema<Pack>[] = [
   { name: "categoria", label: "Categoría", type: "select", options: ['Sistemas de Gestión ISO', 'Cumplimiento legal normativo', 'Prevención y seguridad operativa', 'Sectores específicos', 'Gestión de stakeholders'] },
   { name: "shortDescription", label: "Descripción corta", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "uriIcon", label: "Icono", type: "text" },
+  { name: "uriIcon", label: "Icono", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante (p. ej. Grupo1234@2x.png). El fichero tiene que estar en public/ y en public/main/ de la web: la portada lo busca en main/ y el menú en la raíz. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
   { name: "titleweb", label: "Título web", type: "text" },

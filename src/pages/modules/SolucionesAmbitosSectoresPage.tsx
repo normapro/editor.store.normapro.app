@@ -16,7 +16,7 @@ const SOLUCIONAMBITOSECTOR_FIELDS: CampoEsquema<Solucion>[] = [
   { name: "description", label: "Nombre", type: "text" },
   { name: "title", label: "Título", type: "text" },
   { name: "subtitle", label: "Subtítulo", type: "text" },
-  { name: "icon", label: "Ícono", type: "text" },
+  { name: "icon", label: "Ícono", type: "text", ayuda: "No es una imagen: clase de Font Awesome de dos palabras (p. ej. fas fa-shield-halved). Vacía o mal escrita, la web pinta «?»." },
   { name: "slug", label: "Slug", type: "text" },
   { name: "titleweb", label: "Título web", type: "text" },
   { name: "multimediaUri", label: "Dirección del vídeo o la imagen", type: "text", ayuda: "Vídeo: dirección de YouTube con watch?v= o embed/ (los enlaces youtu.be y shorts no se ven). Imagen: la dirección tal cual (https://… o /carpeta/fichero)." },

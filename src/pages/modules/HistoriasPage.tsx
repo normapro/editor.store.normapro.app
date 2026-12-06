@@ -14,7 +14,7 @@ const HISTORIACLIENTE_FIELDS: CampoEsquema<HistoriaCliente>[] = [
   { name: "nombre", label: "Nombre empresa", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
   { name: "descripcion", label: "Descripción", type: "text" },
-  { name: "imagen", label: "Imagen", type: "text" },
+  { name: "imagen", label: "Imagen", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante. La web lo busca en public/historiasclientes/." },
 ];
 
 export default function HistoriasClientesPage() {

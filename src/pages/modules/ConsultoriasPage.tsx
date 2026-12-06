@@ -12,7 +12,7 @@ import { getEditorToken } from "../../auth/session";
 const CONSULTORIA_FIELDS: CampoEsquema<Consultoria>[] = [
   { name: "description", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "uriIcon", label: "Icono", type: "text" },
+  { name: "uriIcon", label: "Icono", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante. La web lo busca en public/main/. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
   { name: "shortDescription", label: "Descripción", type: "text" },
 ];
 

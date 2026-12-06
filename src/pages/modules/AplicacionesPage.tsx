@@ -12,7 +12,7 @@ import { getEditorToken } from "../../auth/session";
 const APLICACION_FIELDS: CampoEsquema<Aplicacion>[] = [
   { name: "description", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "uriIcon", label: "Icono", type: "text" },
+  { name: "uriIcon", label: "Icono", type: "text", ayuda: "Nombre del fichero dentro de public/ de la web, sin barra delante (o una ruta que empiece por /). No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
   { name: "shortDescription", label: "Descripción", type: "text" },
   { name: "orden", label: "Orden", type: "number" },
 ];
