@@ -58,7 +58,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
 
             <div className="space-y-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-text-secondary">Image</label>
+                <label className="mb-1 block text-xs font-semibold text-text-secondary">Imagen</label>
                 <input
                   type="text"
                   className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
@@ -72,7 +72,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-text-secondary">Title</label>
+                <label className="mb-1 block text-xs font-semibold text-text-secondary">Título</label>
                 <input
                   type="text"
                   className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
@@ -86,7 +86,7 @@ export function DesgraneListEditor({ value, onChange }: DesgraneListEditorProps)
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-text-secondary">Claim</label>
+                <label className="mb-1 block text-xs font-semibold text-text-secondary">Frase principal (claim)</label>
                 <textarea
                   className="min-h-20 w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
                   value={item.claim}
