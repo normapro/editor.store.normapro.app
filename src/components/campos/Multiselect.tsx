@@ -2,7 +2,7 @@ import React from 'react';
 
 interface Props {
   value: string | string[];
-  options: string[];
+  options: Array<string | { label: string; value: string | number }>;
   onChange: (newValue: string[]) => void;
 }
 
