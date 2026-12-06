@@ -35,7 +35,7 @@ const SOLUCIONAMBITOSECTOR_FIELDS: CampoEsquema<Solucion>[] = [
   { name: "firstCtaPragma", label: "Texto bajo el título del primer CTA", type: "textarea" },
   { name: "secondCtaTitle", label: "Título del segundo CTA", type: "text" },
   { name: "secondCtaPragma", label: "Texto bajo el título del segundo CTA", type: "textarea" },
-  { name: "fraseCierre", label: "Frase de cierre", type: "text" },
+  { name: "fraseCierre", label: "Frase de cierre", type: "text", ayuda: "Hoy la web no la muestra." },
   { name: "thread_id", label: "Identificador del chatbot (técnico, no tocar)", type: "text" },
 ];
 

@@ -11,11 +11,11 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
 
 const SECTOR_FIELDS: CampoEsquema<Sector>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "textoweb", label: "Texto Web", type: "textarea" },
-  { name: "prefijo", label: "Prefijo", type: "text" },
+  { name: "textoweb", label: "Texto web", type: "textarea", ayuda: "Hoy la web no lo muestra." },
+  { name: "prefijo", label: "Prefijo", type: "text", ayuda: "Sale en el título «Productos para <prefijo> <título web>» de la página del sector." },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "descriptionweb", label: "Descripción Web", type: "textarea" },
-  { name: "titleweb", label: "Título Web", type: "text" },
+  { name: "descriptionweb", label: "Descripción web", type: "textarea" },
+  { name: "titleweb", label: "Título web", type: "text" },
   { name: "backgroundImage", label: "Imagen de fondo", type: "text", ayuda: "Nombre del fichero dentro de public/ de la web, sin barra delante. Vacía, el sector se queda sin fondo." },
 ];
 

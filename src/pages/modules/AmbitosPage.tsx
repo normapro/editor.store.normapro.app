@@ -10,8 +10,8 @@ import { getEditorToken } from "../../auth/session";
 
 const AMBITO_FIELDS: CampoEsquema<Ambito>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "textoweb", label: "Texto Web", type: "textarea" },
-  { name: "prefijo", label: "Prefijo", type: "text" },
+  { name: "textoweb", label: "Texto web", type: "textarea", ayuda: "No sale en la página: va a Google como descripción del ámbito, salvo que el ámbito tenga una fijada en el código de la web." },
+  { name: "prefijo", label: "Prefijo", type: "text", ayuda: "Hoy la web no lo muestra." },
   { name: "slug", label: "Slug", type: "text" },
   { name: "orden", label: "Orden", type: "number" },
 ];
