@@ -16,3 +16,4 @@ export type { RolEditor, UsuarioEditor, UsuarioSesion } from "./usuarioEditor";
 export type { Fichero, TipoFichero } from "./fichero";
 export * from "./categoria";
 export * from "./cookie";
+export type { Curso, EstadoCurso } from "./curso";

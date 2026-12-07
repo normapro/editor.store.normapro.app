@@ -34,6 +34,7 @@ import ImagenesPage from "./pages/modules/ImagenesPage";
 import PortadaPage from "./pages/modules/PortadaPage";
 import CategoriasPage from "./pages/modules/CategoriasPage";
 import CookiesPage from "./pages/modules/CookiesPage";
+import CursosPage from "./pages/modules/CursosPage";
 import MiContrasenaPage from "./pages/MiContrasenaPage";
 
 function App() {
@@ -73,6 +74,7 @@ function App() {
           <Route path="/portada" element={<PortadaPage />} />
           <Route path="/categorías" element={<CategoriasPage />} />
           <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/cursos" element={<CursosPage />} />
           <Route path="/mi-contraseña" element={<MiContrasenaPage />} />
         </Route>
       </Route>

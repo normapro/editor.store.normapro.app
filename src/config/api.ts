@@ -17,6 +17,7 @@ const API_ENDPOINTS = {
   CATEGORIAS_INFORMES: `${API_BASE_URL}/v1/store/categorias-informes`,
   CATEGORIAS_INFORMES_EDITOR: `${API_BASE_URL}/v1/editor/store/categorias-informes`,
   COOKIES_EDITOR: `${API_BASE_URL}/v1/editor/store/cookies`,
+  CURSOS_EDITOR: `${API_BASE_URL}/v1/editor/store/cursos`,
   CLIENTES: `${API_BASE_URL}/v1/store/clientes`,
   LISTPACKS: `${API_BASE_URL}/v1/store/listpacks`,
   SECTOR_INFO: `${API_BASE_URL}/v1/store/sector`,
