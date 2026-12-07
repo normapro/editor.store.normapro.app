@@ -7,6 +7,7 @@ import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
 import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
+import PdfInformeEditor from "../../components/campos/PdfInformeEditor";
 
 const INFORME_FIELDS: CampoEsquema<Informe>[] = [
   { name: "titulo", label: "Título", type: "text" },
@@ -92,14 +93,18 @@ export default function InformesPage() {
               reloadKey={reloadKey}
             />
           ) : (
-            <Editor<Informe>
-              endpoint={API_ENDPOINTS.INFORMES}
-              saveEndpoint={API_ENDPOINTS.INFORMES_EDITOR}
-              fields={INFORME_FIELDS}
-              idEdicion={idEdicion}
-              onCerrar={cerrarEditor}
-              onGuardado={onGuardado}
-            />
+            <>
+              <Editor<Informe>
+                endpoint={API_ENDPOINTS.INFORMES}
+                saveEndpoint={API_ENDPOINTS.INFORMES_EDITOR}
+                fields={INFORME_FIELDS}
+                idEdicion={idEdicion}
+                onCerrar={cerrarEditor}
+                onGuardado={onGuardado}
+              />
+              {/* El PDF va aparte: solo cuando el informe ya existe. */}
+              {idEdicion !== null && <PdfInformeEditor idInforme={idEdicion} />}
+            </>
           )}
         </div>
       </main>
