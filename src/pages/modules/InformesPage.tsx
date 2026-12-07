@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import API_ENDPOINTS from "../../config/api";
-import type { Informe } from "../../types";
+import type { CategoriaLista, Informe } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
 import { describeApiError } from "../../components/shared/apiError";
@@ -12,7 +12,7 @@ import PdfInformeEditor from "../../components/campos/PdfInformeEditor";
 const INFORME_FIELDS: CampoEsquema<Informe>[] = [
   { name: "titulo", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "categoria", label: "Categoría", type: "text", ayuda: "Escríbela siempre igual, con mayúsculas y tildes: la web la pinta tal cual." },
+  { name: "categoria", label: "Categoría", type: "select", options: [], ayuda: "La lista se cambia en «Categorías»." },
   { name: "fecha", label: "Fecha", type: "date" },
   { name: "textoDescarga", label: "Texto descarga", type: "text" },
   { name: "imgPortada", label: "Imagen de portada", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/informes/." },
@@ -26,6 +26,27 @@ export default function InformesPage() {
   const [modo, setModo] = useState<"listado" | "editor">("listado");
   const [idEdicion, setIdEdicion] = useState<number | string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [campos, setCampos] = useState(INFORME_FIELDS);
+
+  useEffect(() => {
+    // Evita setState cuando el componente se desmonta antes de acabar el fetch.
+    let cancelled = false;
+
+    fetch(API_ENDPOINTS.CATEGORIAS_INFORMES)
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Error cargando categorías");
+        const categorias = (await res.json()) as CategoriaLista[];
+        if (!cancelled) {
+          setCampos(INFORME_FIELDS.map((f) => (f.name === "categoria" ? { ...f, options: categorias.map((c) => c.description) } : f)));
+        }
+      })
+      .catch((err) => console.error("Error cargando categorías:", err));
+
+    // Limpieza del efecto.
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const abrirCrear = () => {
     setIdEdicion(null);
@@ -97,7 +118,7 @@ export default function InformesPage() {
               <Editor<Informe>
                 endpoint={API_ENDPOINTS.INFORMES}
                 saveEndpoint={API_ENDPOINTS.INFORMES_EDITOR}
-                fields={INFORME_FIELDS}
+                fields={campos}
                 idEdicion={idEdicion}
                 onCerrar={cerrarEditor}
                 onGuardado={onGuardado}

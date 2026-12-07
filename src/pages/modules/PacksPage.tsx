@@ -10,10 +10,11 @@ import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 import { FichaApartados, type Apartado } from "../../components/shared/FichaApartados";
 import type { ContextoCampos } from "../../types/editor";
+import type { CategoriaLista } from "../../types";
 
 const PACK_FIELDS: CampoEsquema<Pack>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "categoria", label: "Categoría", type: "select", options: ['Sistemas de Gestión ISO', 'Cumplimiento legal normativo', 'Prevención y seguridad operativa', 'Sectores específicos', 'Gestión de stakeholders'] },
+  { name: "id_categoria", label: "Categoría", type: "select", options: [], ayuda: "La pestaña de la portada en la que sale. Las categorías se cambian en «Categorías»." },
   { name: "shortDescription", label: "Descripción corta", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
   { name: "uriIcon", label: "Icono", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano (p. ej. Grupo1234@2x.png) tiene que estar en public/ y en public/main/ de la web. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
@@ -64,23 +65,29 @@ export default function PacksPage() {
 
     const cargarOpcionesEditor = async () => {
       try {
-        const [resAmbitos] = await Promise.all([
-          fetch(`${API_ENDPOINTS.AMBITOS}`)
+        const [resAmbitos, resCategorias] = await Promise.all([
+          fetch(`${API_ENDPOINTS.AMBITOS}`),
+          fetch(API_ENDPOINTS.CATEGORIAS_PACKS)
         ]);
 
-        if (!resAmbitos.ok) throw new Error("Error cargando opciones");
+        if (!resAmbitos.ok || !resCategorias.ok) throw new Error("Error cargando opciones");
 
         const ambitosData = await resAmbitos.json();
+        const categoriasData = (await resCategorias.json()) as CategoriaLista[];
 
         if (isMounted) {
           const opcionesAmbitos = ambitosData.map((a: any) => ({
             label: a.description,
             value: a.id_ambito
           }));
+          const opcionesCategorias = categoriasData.map((c) => ({ label: c.description, value: c.id_categoria }));
 
           setFields(PACK_FIELDS.map(f => {
             if (f.name === "id_ambito") {
               return { ...f, options: opcionesAmbitos };
+            }
+            if (f.name === "id_categoria") {
+              return { ...f, options: opcionesCategorias };
             }
             return f;
           }));
@@ -306,7 +313,7 @@ function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number 
     <FichaApartados<Pack>
       ctx={ctx}
       apartados={apartados}
-      ajustes={["categoria", "id_ambito", "orden", "slug", "uriIcon", "shortDescription", "descriptionForHighLight", "title", "titleweb"]}
+      ajustes={["id_categoria", "id_ambito", "orden", "slug", "uriIcon", "shortDescription", "descriptionForHighLight", "title", "titleweb"]}
       extraAjustes={(
       <RemoteRelationMultiSelector
         title="Sectores relacionados"

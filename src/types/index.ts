@@ -14,3 +14,5 @@ export type { Informe } from "./informe";
 export type { AparicionPrensa } from "./prensa";
 export type { RolEditor, UsuarioEditor, UsuarioSesion } from "./usuarioEditor";
 export type { Fichero, TipoFichero } from "./fichero";
+export * from "./categoria";
+export * from "./cookie";

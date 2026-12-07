@@ -32,6 +32,8 @@ import PrensaPage from "./pages/modules/PrensaPage";
 import UsuariosPage from "./pages/modules/UsuariosPage";
 import ImagenesPage from "./pages/modules/ImagenesPage";
 import PortadaPage from "./pages/modules/PortadaPage";
+import CategoriasPage from "./pages/modules/CategoriasPage";
+import CookiesPage from "./pages/modules/CookiesPage";
 import MiContrasenaPage from "./pages/MiContrasenaPage";
 
 function App() {
@@ -69,6 +71,8 @@ function App() {
           <Route path="/usuarios" element={<UsuariosPage />} />
           <Route path="/imágenes" element={<ImagenesPage />} />
           <Route path="/portada" element={<PortadaPage />} />
+          <Route path="/categorías" element={<CategoriasPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
           <Route path="/mi-contraseña" element={<MiContrasenaPage />} />
         </Route>
       </Route>

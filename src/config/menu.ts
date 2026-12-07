@@ -2,7 +2,7 @@ import {
   Inbox, Users, BookOpen, MessageSquareQuote, Newspaper, Calendar, 
   FileText, AppWindow, Briefcase, Lightbulb, Package, 
   Layers, LayoutGrid, ShieldCheck, AlertCircle, Zap, 
-  ListChecks, HelpCircle, Megaphone, Images, LayoutDashboard
+  ListChecks, HelpCircle, Megaphone, Images, LayoutDashboard, Tags, Cookie
 } from "lucide-react";
 
 export const menu = [
@@ -51,6 +51,13 @@ export const menu = [
       { label: "Clientes", icon: Users, to: "/clientes", color: "bg-[#f5ecf8]" },
       { label: "Historias", icon: BookOpen, to: "/historias", color: "bg-[#e0f7f5]" },
       { label: "Testimonios", icon: MessageSquareQuote, to: "/testimonios", color: "bg-[#fce8ef]" },
+    ],
+  },
+  {
+    category: "Listas y legal",
+    items: [
+      { label: "Categorías", icon: Tags, to: "/categorías", color: "bg-[#f5ecf8]" },
+      { label: "Cookies", icon: Cookie, to: "/cookies", color: "bg-[#fce8ef]" },
     ],
   },
   {

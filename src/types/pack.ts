@@ -1,6 +1,7 @@
 export interface ItemListPack {
   id_pack: number;
   categoria?: string;
+  id_categoria?: number | null;
   description: string;
   shortDescription: string;
   uriIcon: string;
