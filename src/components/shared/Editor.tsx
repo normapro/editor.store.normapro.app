@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { CampoEsquema } from '../../types/editor';
+import type { CampoEsquema, ContextoCampos } from '../../types/editor';
 import { authHeaders, getEditorToken } from '../../auth/session';
 import { ParagraphsEditor } from '../campos/ParagraphsEditor';
 import { Multiselect } from '../campos/Multiselect';
@@ -23,9 +23,11 @@ interface EditorProps<T extends object> {
   // Claves leidas en el GET que no estan en el formulario pero se reenvian en el PUT
   // porque la API hace un UPDATE completo y, si faltan, las pone a null (p. ej. contenidos/componentes).
   preserveFields?: string[];
+  // Si se indica, la pantalla pinta sus propios campos en lugar de la lista genérica.
+  renderCampos?: (contexto: ContextoCampos<T>) => ReactNode;
 }
 
-export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields }: EditorProps<T>) {
+export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdicion, onCerrar, onGuardado, extraBeforeActions, preserveFields, renderCampos }: EditorProps<T>) {
   const [formData, setFormData] = useState<Partial<T>>({});
   const [hasError, setHasError] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -187,6 +189,61 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     return undefined;
   };
 
+  // Valor del campo como texto para un input (fechas y horas en hora local, listas separadas por comas).
+  const textoDeCampo = (campo: CampoEsquema<T>): string => {
+    const valorActual = getFieldValue(campo.name);
+
+    if (valorActual === null || valorActual === undefined) {
+      if (campo.type === 'time') {
+        const fallbackTime = extractTimeFromValue((formData as Record<string, unknown>).fecha);
+        return fallbackTime ?? '';
+      }
+
+      return '';
+    }
+
+    if (campo.type === 'date') {
+      return extractDateFromValue(valorActual) ?? '';
+    }
+
+    if (campo.type === 'time') {
+      const timePart = extractTimeFromValue(valorActual);
+      if (timePart) {
+        return timePart;
+      }
+
+      const fallbackTime = extractTimeFromValue((formData as Record<string, unknown>).fecha);
+      return fallbackTime ?? '';
+    }
+
+    if (typeof valorActual === 'string' || typeof valorActual === 'number') {
+      return String(valorActual);
+    }
+
+    if (Array.isArray(valorActual)) {
+      if (campo.type === 'textarea') {
+        try {
+          return JSON.stringify(valorActual, null, 2);
+        } catch {
+          return '';
+        }
+      }
+
+      return valorActual
+        .map((item) => String(item).trim())
+        .filter((item) => item.length > 0)
+        .join(',');
+    }
+
+    try {
+      return campo.type === 'textarea'
+        ? JSON.stringify(valorActual, null, 2)
+        : JSON.stringify(valorActual);
+    } catch {
+      return '';
+    }
+  };
+
   // Los espacios duros (&nbsp;) que mete el editor impiden que el texto del prologo haga saltos de linea en la web:
   // se cambian por espacios normales. No se colapsan el resto de espacios ni saltos para no alterar el HTML.
   const cleanContenidoInforme = (data: any) => {
@@ -294,68 +351,59 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
     }
   };
 
+  const esBloqueado = (name: keyof T): boolean =>
+    Boolean(fields.find((campo) => campo.name === name)?.soloAlCrear) && idEdicion !== null;
+
+  const contexto: ContextoCampos<T> = {
+    valor: getFieldValue,
+    texto: (name) => {
+      const campo = fields.find((item) => item.name === name);
+      return campo ? textoDeCampo(campo) : String(getFieldValue(name) ?? '');
+    },
+    cambiar: (name, value) => handleChange(name, value),
+    bloqueado: esBloqueado,
+    campo: (name) => fields.find((item) => item.name === name),
+    esNuevo: idEdicion === null,
+  };
+
+  const botones = (
+    <>
+      <button type="submit" disabled={loading || loadError || saving} className="h-[42px] rounded-[10px] bg-accent px-5 text-[14px] font-extrabold text-white hover:brightness-[1.18] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
+      <button type="button" onClick={onCerrar} className="h-[42px] rounded-[10px] border border-accent bg-surface px-5 text-[14px] font-extrabold text-text-primary hover:bg-surface-hover cursor-pointer">Cancelar</button>
+    </>
+  );
+
+  const avisos = (
+    <>
+      {loadError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">No se pudo cargar el registro.</div>}
+      {hasError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">{saveErrorMsg ?? 'Error al guardar.'}</div>}
+    </>
+  );
+
+  if (renderCampos) {
+    return (
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {avisos}
+        {loading ? <p className="text-[14px] text-text-muted">Cargando…</p> : renderCampos(contexto)}
+        {extraBeforeActions}
+        <div className="sticky bottom-0 z-10 flex gap-2 rounded-[10px] border border-border bg-surface px-6 py-4 shadow-[0_-4px_16px_rgba(1,13,61,0.06)]">
+          {botones}
+        </div>
+      </form>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5 rounded-[10px] bg-surface p-6 md:p-8 shadow-[0_4px_16px_rgba(1,13,61,0.06)]">
       <h3 className="text-[20px] font-extrabold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
-      {loadError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">No se pudo cargar el registro.</div>}
-      {hasError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">{saveErrorMsg ?? 'Error al guardar.'}</div>}
+      {avisos}
 
       {fields.map((campo) => {
         const valorActual = getFieldValue(campo.name);
-        const safeString = (() => {
-          if (valorActual === null || valorActual === undefined) {
-            if (campo.type === 'time') {
-              const fallbackTime = extractTimeFromValue((formData as Record<string, unknown>).fecha);
-              return fallbackTime ?? '';
-            }
+        const safeString = textoDeCampo(campo);
 
-            return '';
-          }
-
-          if (campo.type === 'date') {
-            return extractDateFromValue(valorActual) ?? '';
-          }
-
-          if (campo.type === 'time') {
-            const timePart = extractTimeFromValue(valorActual);
-            if (timePart) {
-              return timePart;
-            }
-
-            const fallbackTime = extractTimeFromValue((formData as Record<string, unknown>).fecha);
-            return fallbackTime ?? '';
-          }
-
-          if (typeof valorActual === 'string' || typeof valorActual === 'number') {
-            return String(valorActual);
-          }
-
-          if (Array.isArray(valorActual)) {
-            if (campo.type === 'textarea') {
-              try {
-                return JSON.stringify(valorActual, null, 2);
-              } catch {
-                return '';
-              }
-            }
-
-            return valorActual
-              .map((item) => String(item).trim())
-              .filter((item) => item.length > 0)
-              .join(',');
-          }
-
-          try {
-            return campo.type === 'textarea'
-              ? JSON.stringify(valorActual, null, 2)
-              : JSON.stringify(valorActual);
-          } catch {
-            return '';
-          }
-        })();
-
-        const bloqueado = Boolean(campo.soloAlCrear) && idEdicion !== null;
+        const bloqueado = esBloqueado(campo.name);
 
         return (
           <div key={String(campo.name)} className="flex flex-col gap-1.5">
@@ -451,8 +499,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
       {extraBeforeActions}
 
       <div className="sticky bottom-0 z-10 -mx-6 md:-mx-8 -mb-6 md:-mb-8 flex gap-2 rounded-b-[10px] border-t border-border bg-surface px-6 md:px-8 py-4">
-        <button type="submit" disabled={loading || loadError || saving} className="h-[42px] rounded-[10px] bg-accent px-5 text-[14px] font-extrabold text-white hover:brightness-[1.18] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
-        <button type="button" onClick={onCerrar} className="h-[42px] rounded-[10px] border border-accent bg-surface px-5 text-[14px] font-extrabold text-text-primary hover:bg-surface-hover cursor-pointer">Cancelar</button>
+        {botones}
       </div>
     </form>
   );

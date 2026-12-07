@@ -27,6 +27,17 @@ export interface CampoEsquema<T> {
   soloAlCrear?: boolean; // Editable solo en el alta; al editar se muestra deshabilitado
 }
 
+// Lo que recibe una pantalla que pinta sus propios campos dentro de Editor (p. ej. la noticia sobre la página).
+// La carga, el guardado y las fechas siguen en Editor.
+export interface ContextoCampos<T> {
+  valor: (name: keyof T) => unknown;
+  texto: (name: keyof T) => string;
+  cambiar: (name: keyof T, value: unknown) => void;
+  bloqueado: (name: keyof T) => boolean;
+  campo: (name: keyof T) => CampoEsquema<T> | undefined;
+  esNuevo: boolean;
+}
+
 export interface RecursoConfig<T> {
   key: string;
   endpoint: string;

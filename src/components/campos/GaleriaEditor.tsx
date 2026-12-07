@@ -29,18 +29,18 @@ export const GaleriaEditor: React.FC<Props> = ({ value, onChange }) => {
   };
 
   return (
-    <div className="space-y-3 p-3 border border-border rounded-lg">
+    <div className="space-y-2">
       {fotos.map((foto, index) => (
         <div key={index} className="flex gap-2 items-start">
           <div className="flex-1 grid grid-cols-1 gap-2 md:grid-cols-2">
             <input
-              className="p-2 border border-border rounded shadow-sm text-sm"
+              className="h-10 rounded-[7px] border border-border-dark bg-surface px-3 text-[14px]"
               value={foto.src}
               onChange={(e) => cambiar(index, 'src', e.target.value)}
               placeholder="Foto (ruta o dirección https)"
             />
             <input
-              className="p-2 border border-border rounded shadow-sm text-sm"
+              className="h-10 rounded-[7px] border border-border-dark bg-surface px-3 text-[14px]"
               value={foto.alt}
               onChange={(e) => cambiar(index, 'alt', e.target.value)}
               placeholder="Qué se ve en la foto"
@@ -50,7 +50,7 @@ export const GaleriaEditor: React.FC<Props> = ({ value, onChange }) => {
             type="button"
             aria-label={`Quitar foto ${index + 1}`}
             onClick={() => onChange(fotos.filter((_, i) => i !== index))}
-            className="text-red-500 hover:text-red-700 p-1"
+            className="h-9 w-9 shrink-0 grid place-items-center rounded-[7px] text-text-muted hover:bg-[#fce8ef] hover:text-text-primary cursor-pointer"
           >
             ✕
           </button>
@@ -60,7 +60,7 @@ export const GaleriaEditor: React.FC<Props> = ({ value, onChange }) => {
         <button
           type="button"
           onClick={() => onChange([...fotos, { src: '', alt: '' }])}
-          className="text-xs text-blue-600 px-3 py-1 rounded border border-blue-200 hover:bg-blue-100"
+          className="h-9 px-3 rounded-[10px] border border-dashed border-border-dark text-[13px] font-extrabold text-text-muted hover:text-text-primary hover:border-accent cursor-pointer"
         >
           + Añadir foto
         </button>

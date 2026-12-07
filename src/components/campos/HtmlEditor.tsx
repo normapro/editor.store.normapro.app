@@ -16,14 +16,14 @@ export function HtmlEditor({ value, onChange }: HtmlEditorProps) {
   const html = typeof value === 'string' ? value : '';
 
   return (
-    <div className="quill-container overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="quill-container overflow-hidden rounded-[10px] border border-border-dark bg-surface">
       <div className="flex justify-end border-b border-border p-2">
         <button
           type="button"
           onClick={() => setIsHtmlMode(!isHtmlMode)}
-          className={`flex items-center gap-2 rounded px-3 py-1 text-xs font-medium transition-colors ${isHtmlMode
+          className={`flex items-center gap-2 rounded-[7px] px-3 h-8 text-[12px] font-extrabold transition-colors cursor-pointer ${isHtmlMode
               ? 'bg-accent text-white'
-              : 'bg-accent border border-border text-text-secondary hover:opacity-90'
+              : 'border border-border-dark bg-surface text-text-primary hover:bg-surface-hover'
             }`}
         >
           {isHtmlMode ? 'Ver Editor' : 'Ver HTML'}

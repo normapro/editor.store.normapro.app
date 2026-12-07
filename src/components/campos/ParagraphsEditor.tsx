@@ -22,11 +22,11 @@ export const ParagraphsEditor: React.FC<Props> = ({ value = [], onChange }) => {
   };
 
   return (
-    <div className="space-y-3 p-3 border border-border rounded-lg">
+    <div className="space-y-2">
       {value.map((parrafo, index) => (
         <div key={index} className="flex gap-2 items-start">
           <textarea
-            className="flex-1 p-2 border border-border rounded shadow-sm text-sm"
+            className="flex-1 min-h-[80px] rounded-[7px] border border-border-dark bg-surface px-3 py-2 text-[15px] leading-relaxed"
             rows={3}
             value={parrafo}
             onChange={(e) => updateParagraph(index, e.target.value)}
@@ -35,7 +35,8 @@ export const ParagraphsEditor: React.FC<Props> = ({ value = [], onChange }) => {
           <button 
             type="button"
             onClick={() => removeParagraph(index)}
-            className="text-red-500 hover:text-red-700 p-1"
+            aria-label={`Quitar el párrafo ${index + 1}`}
+            className="h-9 w-9 shrink-0 grid place-items-center rounded-[7px] text-text-muted hover:bg-[#fce8ef] hover:text-text-primary cursor-pointer"
           >
             ✕
           </button>
@@ -44,7 +45,7 @@ export const ParagraphsEditor: React.FC<Props> = ({ value = [], onChange }) => {
       <button
         type="button"
         onClick={addParagraph}
-        className="text-xs text-blue-600 px-3 py-1 rounded border border-blue-200 hover:bg-blue-100"
+        className="h-9 px-3 rounded-[10px] border border-dashed border-border-dark text-[13px] font-extrabold text-text-muted hover:text-text-primary hover:border-accent cursor-pointer"
       >
         + Añadir otro párrafo
       </button>

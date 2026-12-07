@@ -7,6 +7,7 @@ import API_ENDPOINTS from "../../config/api";
 import { getEditorToken } from "../../auth/session";
 import type { Actualidad } from "../../types/actualidad";
 import type { CampoEsquema } from "../../types/editor";
+import { ActualidadNoticia } from "./ActualidadNoticia";
 
 const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
   { name: "title", label: "Título", type: "text" },
@@ -138,6 +139,7 @@ export default function ActualidadPage() {
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}
+              renderCampos={(ctx) => <ActualidadNoticia ctx={ctx} />}
             />
           )}
         </div>

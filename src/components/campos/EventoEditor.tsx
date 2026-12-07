@@ -31,11 +31,11 @@ export const EventoEditor: React.FC<Props> = ({ value, onChange }) => {
   const evento = leerEvento(value);
 
   return (
-    <div className="grid grid-cols-1 gap-2 p-3 border border-border rounded-lg md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
       {CAMPOS.map(({ key, placeholder }) => (
         <input
           key={key}
-          className="p-2 border border-border rounded shadow-sm text-sm"
+          className="h-10 rounded-[7px] border border-border-dark bg-surface px-3 text-[14px]"
           value={evento[key]}
           onChange={(e) => onChange({ ...evento, [key]: e.target.value })}
           placeholder={placeholder}
