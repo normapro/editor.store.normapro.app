@@ -163,14 +163,19 @@ function normalizeFieldValue(fieldType: ComponentPropType, rawValue: unknown): u
 function resumenBloque(data: Record<string, unknown>): string {
   const texto = (valor: unknown): string => {
     if (typeof valor === "string") return valor.trim();
-    if (Array.isArray(valor) && typeof valor[0] === "string") return valor[0].trim();
+    if (Array.isArray(valor)) {
+      const primero = valor.find((v) => typeof v === "string" && v.trim());
+      return typeof primero === "string" ? primero.trim() : "";
+    }
     return "";
   };
   for (const clave of ["title", "titulo", "mainTitle", "claim", "subtitle", "pragma", "description"]) {
     const valor = texto(data[clave]);
     if (valor) return valor;
   }
-  for (const valor of Object.values(data)) {
+  // Los campos de aspecto (fondo, tipo de imagen) no sirven para reconocer el bloque.
+  for (const [clave, valor] of Object.entries(data)) {
+    if (/^(background|img|image|imagen|video|url|theme|variant|align|layout)/i.test(clave)) continue;
     const t = texto(valor);
     if (t && !/^(https?:|\/)|\.(png|jpe?g|webp|svg|json)$/i.test(t)) return t;
   }

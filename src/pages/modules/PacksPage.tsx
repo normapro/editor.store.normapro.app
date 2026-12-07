@@ -188,8 +188,8 @@ function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number 
     { clave: "problema", nombre: "Problema", campos: [
       { name: "problemaTitle", estilo: "titulo", placeholder: "Título del problema" },
       { name: "problemaPragma", estilo: "texto", placeholder: "Qué le pasa al cliente antes de contratar el pack" },
-    ], nota: "Sin título, el apartado no sale en la web." },
-    { clave: "video", nombre: "Vídeo o imagen", campos: [], video: { uri: "multimediaUri", tipo: "multimediaTypeId" }, nota: "Sin dirección, el hueco no sale en la web." },
+    ], nota: "Si se deja sin título, el apartado no sale en la web." },
+    { clave: "video", nombre: "Vídeo o imagen", campos: [], video: { uri: "multimediaUri", tipo: "multimediaTypeId" }, nota: "Si se deja sin dirección, el hueco no sale en la web." },
     { clave: "solucion", nombre: "Solución", campos: [
       { name: "solucionTitle", estilo: "titulo", placeholder: "Título de la solución" },
       { name: "solucionPragma", estilo: "texto", placeholder: "Cómo lo resuelve el pack" },
@@ -250,7 +250,7 @@ function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number 
         createBodyField="relationId"
         openLabel="Seleccionar beneficios"
       />
-    ), nota: "Sin ningún beneficio, el apartado entero no sale en la web." },
+    ), nota: "Si no tiene ningún beneficio, el apartado entero no sale en la web." },
     { clave: "soluciones", nombre: "Soluciones incluidas", campos: [], extra: (
       <RemoteRelationMultiSelector
         title="Soluciones relacionadas"
@@ -270,7 +270,7 @@ function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number 
     { clave: "consultoria", nombre: "Consultoría", campos: [
       { name: "consultoriaTitle", estilo: "titulo", placeholder: "Título de la consultoría" },
       { name: "consultoriaDescription", estilo: "texto", placeholder: "Qué incluye la consultoría" },
-    ], nota: "Sin título, el apartado no sale en la web." },
+    ], nota: "Si se deja sin título, el apartado no sale en la web." },
     { clave: "contacto", nombre: "Caja de contacto", campos: [
       { name: "firstCtaPragma", estilo: "titulo", placeholder: "Frase de la caja, p. ej. ¿Hablamos?" },
       { name: "firstCtaTitle", estilo: "texto", etiqueta: "Texto del botón (vacío: «Solicita un diagnóstico gratuito»). También es el botón del final.", placeholder: "Solicita un diagnóstico gratuito", opcional: true },
@@ -290,7 +290,7 @@ function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number 
         createBodyField="relationId"
         openLabel="Seleccionar FAQ"
       />
-    ), nota: "Sin preguntas, el apartado no sale." },
+    ), nota: "Si no tiene preguntas, el apartado no sale." },
     { clave: "cierre", nombre: "Cierre de la página", oscuro: true, campos: [
       { name: "secondCtaTitle", estilo: "titulo", placeholder: "Título del cierre" },
       { name: "secondCtaPragma", estilo: "texto", placeholder: "Texto del cierre. El botón es el mismo de la caja de contacto." },
