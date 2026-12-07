@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Info } from "lucide-react";
 import type { CampoEsquema, ContextoCampos } from "../../types/editor";
+import CampoImagen from "../campos/CampoImagen";
 
 // Ficha de solución o de pack escrita por apartados, en el orden en que los pinta la web.
 // Los campos y lo que se guarda son los mismos del esquema de la pantalla; Editor sigue cargando y guardando.
@@ -74,6 +75,16 @@ export function FichaApartados<T>({ ctx, apartados, ajustes, google, donde, extr
     const campo = ctx.campo(name);
     if (!campo) return null;
     const bloqueado = ctx.bloqueado(name);
+    // Con botones dentro, la imagen no va en un <label>.
+    if (campo.type === "imagen") {
+      return (
+        <div key={String(name)} className="flex flex-col gap-1.5">
+          <span className="text-[13px] font-bold">{campo.label}</span>
+          <CampoImagen value={ctx.texto(name)} disabled={bloqueado} ariaLabel={campo.label} onChange={(valor) => ctx.cambiar(name, valor)} />
+          {campo.ayuda && <span className="text-[12px] leading-relaxed text-text-muted">{campo.ayuda}</span>}
+        </div>
+      );
+    }
     return (
       <label key={String(name)} className="flex flex-col gap-1.5">
         <span className="text-[13px] font-bold">{campo.label}</span>

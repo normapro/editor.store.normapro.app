@@ -11,6 +11,7 @@ import { describeApiError } from './apiError';
 import { HtmlEditor } from '../campos/HtmlEditor';
 import { GaleriaEditor } from '../campos/GaleriaEditor';
 import { EventoEditor } from '../campos/EventoEditor';
+import CampoImagen from '../campos/CampoImagen';
 
 interface EditorProps<T extends object> {
   endpoint: string;
@@ -475,6 +476,13 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
             ) : campo.type === 'evento' ? (
               <EventoEditor
                 value={valorActual}
+                onChange={(newValue) => handleChange(campo.name, newValue)}
+              />
+            ) : campo.type === 'imagen' ? (
+              <CampoImagen
+                value={safeString}
+                disabled={bloqueado}
+                ariaLabel={campo.label}
                 onChange={(newValue) => handleChange(campo.name, newValue)}
               />
             ) : campo.type === 'componentes_json' ? (

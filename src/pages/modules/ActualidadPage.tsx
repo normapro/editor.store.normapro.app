@@ -16,7 +16,7 @@ const ACTUALIDAD_FIELDS: CampoEsquema<Actualidad>[] = [
   { name: "categoria", label: "Categoría", type: "multiselect", options: ["Destacadas", "Tecnología", "Salud", 'Medioambiente', 'Digitalización', 'Formación', 'Industria', 'Seguridad alimentaria'] },
   { name: "id_pack", label: "Pack", type: "select" },
   { name: "id_soluciones", label: "Soluciones relacionadas (ids)", type: "text", ayuda: "Números de id de las soluciones, separados por comas (p. ej. 3,15). Un id que no exista no da error: esa solución simplemente no sale." },
-  { name: "imagen", label: "Imagen", type: "text", ayuda: "Ruta dentro de public/ de la web, sin barra delante: las fotos están en actualidad/, así que se escribe actualidad/<fichero>. También vale una dirección https." },
+  { name: "imagen", label: "Imagen", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Escrita a mano: actualidad/<fichero> (dentro de public/ de la web)." },
   { name: "content", label: "Contenido", type: "paragraphs", ayuda: "Párrafos de texto. En el modelo artículo, usa mejor «Texto con formato»." },
   { name: "tipo", label: "Modelo de entrada", type: "select", options: ["noticia", "video", "articulo"], ayuda: "noticia: con foto (el de siempre) · video: el vídeo va arriba · articulo: texto con formato. Vacío = noticia." },
   { name: "entradilla", label: "Entradilla", type: "textarea", ayuda: "Frase que resume la entrada, bajo el título. Máximo 400 caracteres." },

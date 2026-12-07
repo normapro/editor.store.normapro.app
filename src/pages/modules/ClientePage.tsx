@@ -12,7 +12,7 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
 const CLIENTE_FIELDS: CampoEsquema<Cliente>[] = [
   { name: "description", label: "Nombre", type: "text" },
   { name: "url", label: "URL", type: "text", ayuda: "Dirección completa de la web del cliente, empezando por https://. Vacía, el logo enlaza a la propia página." },
-  { name: "logo", label: "Logo", type: "text", ayuda: "Solo el nombre del fichero, sin barra delante. La web lo busca en public/logos/ y, sobre fondo oscuro, en public/logos/white/ (si no está, usa el de color)." },
+  { name: "logo", label: "Logo", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Sobre fondo oscuro se usa el mismo. Un nombre escrito a mano se busca en public/logos/ y, sobre fondo oscuro, en public/logos/white/." },
   { name: "permisoweb", label: "Permiso web", type: "number", ayuda: "Hoy la web no lo tiene en cuenta." },
   { name: "logoType", label: "Tipo de logo", type: "select", options: ["square", "wide", "ultrawide"] }
 ];

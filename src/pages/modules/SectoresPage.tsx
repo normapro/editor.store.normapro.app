@@ -16,7 +16,7 @@ const SECTOR_FIELDS: CampoEsquema<Sector>[] = [
   { name: "slug", label: "Slug", type: "text" },
   { name: "descriptionweb", label: "Descripción web", type: "textarea" },
   { name: "titleweb", label: "Título web", type: "text" },
-  { name: "backgroundImage", label: "Imagen de fondo", type: "text", ayuda: "Nombre del fichero dentro de public/ de la web, sin barra delante. Vacía, el sector se queda sin fondo." },
+  { name: "backgroundImage", label: "Imagen de fondo", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/ de la web." },
 ];
 
 export default function SectoresPage() {

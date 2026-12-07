@@ -7,6 +7,7 @@ import { ParagraphsEditor } from "../../components/campos/ParagraphsEditor";
 import { HtmlEditor } from "../../components/campos/HtmlEditor";
 import { GaleriaEditor } from "../../components/campos/GaleriaEditor";
 import { EventoEditor } from "../../components/campos/EventoEditor";
+import CampoImagen from "../../components/campos/CampoImagen";
 
 // Noticia escrita sobre la página: el orden y el aspecto siguen a la ficha de la web (store, NoticiaDetalle.tsx).
 // Los campos y lo que se guarda son los mismos de ACTUALIDAD_FIELDS; Editor sigue cargando y guardando.
@@ -155,7 +156,7 @@ export function ActualidadNoticia({ ctx }: { ctx: Ctx }) {
                 {imagen ? `Foto de la web: ${imagen}` : "Sin foto todavía"}
               </div>
             )}
-            <input aria-label="Ruta de la foto" value={imagen} onChange={(e) => ctx.cambiar("imagen", e.target.value)} placeholder="actualidad/nombre-de-la-foto.jpg o https://…" className={campo} />
+            <CampoImagen ariaLabel="Ruta de la foto" value={imagen} onChange={(valor) => ctx.cambiar("imagen", valor)} />
             <input aria-label="Pie de foto" value={ctx.texto("pie_foto")} onChange={(e) => ctx.cambiar("pie_foto", e.target.value)} placeholder="Pie de foto: qué se ve y quiénes salen" className={`${campo} mt-2`} />
           </Bloque>
         )}

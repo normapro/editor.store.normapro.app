@@ -20,7 +20,7 @@ export interface ComponentLibraryItem {
 export interface CampoEsquema<T> {
   name: keyof T;
   label: string;
-  type: "text" | "textarea" | "number" | "date" | "time" | "select" | "multiselect" | "paragraphs" | "contenido_informe" | "indice_informe" | "autores_informe" | "componentes_json" | "html" | "galeria" | "evento";
+  type: "text" | "textarea" | "number" | "date" | "time" | "select" | "multiselect" | "paragraphs" | "contenido_informe" | "indice_informe" | "autores_informe" | "componentes_json" | "html" | "galeria" | "evento" | "imagen";
   options?: Array<string | { label: string; value: string | number }>; // Solo para selects y multiselects
   ayuda?: string; // Texto corto bajo la etiqueta
   componentLibrary?: ComponentLibraryItem[];
