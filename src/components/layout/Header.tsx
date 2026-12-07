@@ -14,7 +14,8 @@ export default function Header({ title, subtitle }: HeaderProps) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const pathSegments = location.pathname.split("/").filter(Boolean);
+  // «dashboard» es la propia página de inicio: no se repite en las migas.
+  const pathSegments = location.pathname.split("/").filter((segment) => segment && segment !== "dashboard");
 
   const handleLogout = () => {
     setIsUserMenuOpen(false);
@@ -28,19 +29,19 @@ export default function Header({ title, subtitle }: HeaderProps) {
   }, [isDarkMode]);
 
   return (
-    <header className="h-20 bg-surface border-b border-border flex items-center justify-between pl-10 pr-8">
+    <header className="min-h-[76px] py-3 bg-surface border-b border-border flex items-center justify-between gap-4 px-4 md:px-8">
 
 
       <div className="flex flex-col gap-1  w-full ">
 
         {/* Titulo y subtitulo */}
         <div className="flex items-baseline gap-3">
-          <h1 className="text-[25px] font-bold">
+          <h1 className="text-[24px] font-extrabold tracking-[-0.01em]">
             {title}
           </h1>
 
           {subtitle && (
-            <p className="text-[13px] text-text-muted">
+            <p className="hidden sm:block text-[14px] text-text-muted">
               {subtitle}
             </p>
           )}
@@ -77,7 +78,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
       </div>
 
 
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {/* Modo oscuro */}
         <button
           type="button"
@@ -96,7 +97,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
         <div className="relative">
           <button
             onClick={() => setIsUserMenuOpen((prev) => !prev)}
-            className="w-9 h-9 rounded-full bg-accent flex items-center justify-center text-white text-[13px] font-semibold cursor-pointer"
+            className="w-9 h-9 rounded-full bg-accent flex items-center justify-center text-white text-[13px] font-extrabold cursor-pointer"
             title="Menú de usuario"
           >
             A
@@ -104,7 +105,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
 
           {/* Desplegable de perfil*/}
           {isUserMenuOpen && (
-            <div className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-surface shadow-lg p-1.5">
+            <div className="absolute right-0 mt-2 w-52 rounded-[10px] border border-border bg-surface shadow-[0_8px_24px_rgba(1,13,61,0.12)] p-1.5 z-20">
               <div className="px-3 py-2 text-[12px] text-text-muted border-b border-border mb-1">
                 Sesión actual
               </div>

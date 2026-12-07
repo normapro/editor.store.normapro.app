@@ -82,8 +82,8 @@ export default function BeneficiosPage() {
         subtitle={modo === "listado" ? "Gestión de beneficios" : "Editor de beneficio"}
       />
 
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Beneficio>
               endpoint={API_ENDPOINTS.BENEFICIOS}

@@ -80,8 +80,8 @@ export default function CasosDeUsoPage() {
         subtitle={modo === "listado" ? "Gestión de casos de uso" : "Editor de caso de uso"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<CasosDeUso>
               endpoint={API_ENDPOINTS.CASOS_DE_USO}

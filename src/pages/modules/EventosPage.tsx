@@ -74,8 +74,8 @@ export default function EventosPage() {
         subtitle={modo === "listado" ? "Gestión de eventos" : "Editor de evento"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Evento>
               endpoint={API_ENDPOINTS.EVENTOS_EDITOR_READ}

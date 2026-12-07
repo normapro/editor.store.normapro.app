@@ -1,34 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #00b2e3;
+  --color-primary: #010d3d;
   --color-primary-light: #64d8cc;
   --color-primary-dark: #010d3d;
-  --color-accent: #00b2e3;
-  --color-accent-light: #64d8cc;
+  --color-accent: #010d3d;
+  --color-accent-light: #00b2e3;
   --color-surface: #ffffff;
-  --color-surface-alt: #ffffff;
-  --color-surface-hover: #f2fbff;
-  --color-border: #d8edf4;
-  --color-border-dark: #b9d8e5;
+  --color-surface-alt: #f8f8fa;
+  --color-surface-hover: #f2f2f5;
+  --color-border: #eaeaf2;
+  --color-border-dark: #ccced7;
   --color-text-primary: #010d3d;
-  --color-text-secondary: #163267;
-  --color-text-muted: #4a6692;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
+  --color-text-secondary: #010d3d;
+  --color-text-muted: #666d8a;
+  --color-success: #64d8cc;
+  --color-warning: #cca1dd;
+  --color-danger: #f4796b;
+  --color-focus: #a6cbf3;
+  --font-sans: 'Mulish', 'Segoe UI', system-ui, sans-serif;
 }
 
 
 body {
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Mulish', 'Segoe UI', system-ui, sans-serif;
   background-color: var(--color-surface-alt);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgba(166, 203, 243, 0.45);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 html[data-theme='dark'] {
+  --color-accent: #00b2e3;
   --color-surface: #111827;
   --color-surface-alt: #0b1220;
   --color-surface-hover: #1f2937;

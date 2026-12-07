@@ -110,10 +110,10 @@ export default function ContactosWebPage() {
         subtitle={leadSeleccionado ? "Detalle del contacto" : "Contactos recibidos desde los formularios de la web"}
       />
 
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {leadSeleccionado ? (
-            <div className="space-y-4 rounded-xl border border-border bg-surface p-6">
+            <div className="space-y-4 rounded-[10px] bg-surface p-6 shadow-[0_4px_16px_rgba(1,13,61,0.06)]">
               <h3 className="text-lg font-bold text-text-primary">{nombreCompleto(leadSeleccionado)}</h3>
 
               <dl className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -176,7 +176,7 @@ export default function ContactosWebPage() {
 
               {errorMsg && <div className="mb-4 text-danger">{errorMsg}</div>}
 
-              <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+              <div className="overflow-x-auto rounded-[10px] bg-surface shadow-[0_4px_16px_rgba(1,13,61,0.06)]">
                 <table className="min-w-full bg-surface">
                   <thead className="border-b border-border bg-surface-alt">
                     <tr>

@@ -295,11 +295,11 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
-      <h3 className="text-lg font-bold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-[10px] bg-surface p-6 md:p-8 shadow-[0_4px_16px_rgba(1,13,61,0.06)]">
+      <h3 className="text-[20px] font-extrabold text-text-primary">{idEdicion !== null ? 'Editar registro' : 'Crear registro'}</h3>
 
-      {loadError && <div className="text-danger">No se pudo cargar el registro.</div>}
-      {hasError && <div className="text-danger">{saveErrorMsg ?? 'Error al guardar.'}</div>}
+      {loadError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">No se pudo cargar el registro.</div>}
+      {hasError && <div role="alert" className="rounded-[10px] border-l-4 border-danger bg-[#fce8ef] px-4 py-3 text-[14px] font-bold">{saveErrorMsg ?? 'Error al guardar.'}</div>}
 
       {fields.map((campo) => {
         const valorActual = getFieldValue(campo.name);
@@ -358,20 +358,20 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
         const bloqueado = Boolean(campo.soloAlCrear) && idEdicion !== null;
 
         return (
-          <div key={String(campo.name)} className="flex flex-col gap-1">
-            <label className="text-sm font-bold text-text-secondary">{campo.label}</label>
-            {bloqueado && <span className="text-xs text-text-muted">Solo se puede indicar al crear el registro.</span>}
-            {campo.ayuda && <p className="text-xs text-text-secondary">{campo.ayuda}</p>}
+          <div key={String(campo.name)} className="flex flex-col gap-1.5">
+            <label className="text-[15px] font-bold text-text-primary">{campo.label}</label>
+            {bloqueado && <span className="text-[13px] text-text-muted">Solo se puede indicar al crear el registro.</span>}
+            {campo.ayuda && <p className="text-[13px] leading-relaxed text-text-muted">{campo.ayuda}</p>}
             {campo.type === 'textarea' ? (
               <textarea
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                className="min-h-[110px] py-2 leading-relaxed rounded-[7px] border border-border-dark bg-surface px-3 text-[15px] text-text-primary disabled:bg-surface-alt disabled:opacity-60"
                 value={safeString}
                 disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
               />
             ) : campo.type === 'select' ? (
               <select
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                className="h-[42px] rounded-[7px] border border-border-dark bg-surface px-3 text-[15px] text-text-primary disabled:bg-surface-alt disabled:opacity-60"
                 value={safeString}
                 disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
@@ -438,7 +438,7 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
             ) : (
               <input
                 type={campo.type}
-                className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary disabled:opacity-60"
+                className="h-[42px] rounded-[7px] border border-border-dark bg-surface px-3 text-[15px] text-text-primary disabled:bg-surface-alt disabled:opacity-60"
                 value={safeString}
                 disabled={bloqueado}
                 onChange={(e) => handleChange(campo.name, e.target.value)}
@@ -450,9 +450,9 @@ export function Editor<T extends object>({ endpoint, saveEndpoint, fields, idEdi
 
       {extraBeforeActions}
 
-      <div className="flex gap-2">
-        <button type="submit" disabled={loading || loadError || saving} className="rounded-lg bg-accent px-4 py-2 text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
-        <button type="button" onClick={onCerrar} className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover">Cancelar</button>
+      <div className="sticky bottom-0 z-10 -mx-6 md:-mx-8 -mb-6 md:-mb-8 flex gap-2 rounded-b-[10px] border-t border-border bg-surface px-6 md:px-8 py-4">
+        <button type="submit" disabled={loading || loadError || saving} className="h-[42px] rounded-[10px] bg-accent px-5 text-[14px] font-extrabold text-white hover:brightness-[1.18] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">{saving ? 'Guardando...' : 'Guardar'}</button>
+        <button type="button" onClick={onCerrar} className="h-[42px] rounded-[10px] border border-accent bg-surface px-5 text-[14px] font-extrabold text-text-primary hover:bg-surface-hover cursor-pointer">Cancelar</button>
       </div>
     </form>
   );

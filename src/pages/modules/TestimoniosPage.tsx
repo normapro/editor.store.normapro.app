@@ -104,8 +104,8 @@ export default function TestimoniosPage() {
         subtitle={modo === "listado" ? "Gestión de testimonios" : "Editor de testimonio"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Testimonio>
               endpoint={`${API_ENDPOINTS.TESTIMONIOS}?maxItems=1000`}

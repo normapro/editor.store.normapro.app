@@ -44,8 +44,8 @@ export default function LandingContenidoEditor({
     <>
       <Header title={title} subtitle={subtitle} />
 
-      <main className="p-8">
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-border bg-surface p-4">
+      <main className="p-4 md:p-8">
+        <div className="mb-4 flex items-center justify-between rounded-[10px] bg-surface p-4 shadow-[0_4px_16px_rgba(1,13,61,0.06)]">
           <div className="text-sm text-text-secondary">
             {itemLabel} ID: <span className="font-bold text-text-primary">{id}</span>
           </div>
@@ -54,7 +54,7 @@ export default function LandingContenidoEditor({
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+        <div className="mx-auto max-w-[1280px]">
           <Editor<GenericRecord>
             endpoint={endpoint}
             saveEndpoint={saveEndpoint}
