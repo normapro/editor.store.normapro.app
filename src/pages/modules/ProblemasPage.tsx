@@ -82,6 +82,10 @@ export default function ProblemasPage() {
       
       <main className="p-4 md:p-8">
         <div className="mx-auto max-w-[1280px]">
+          <p role="note" className="mb-6 rounded-[10px] border-l-4 border-[#00B2E3] bg-surface px-4 py-3 text-[14px] text-text-primary">
+            <strong>Esta lista no sale en la web.</strong> En la ficha de solución, el diseño de Ana enseña el apartado «Problema» con su título y su texto,
+            que se escriben en la propia solución. Lo de aquí se guarda por si se decide enseñarlo más adelante.
+          </p>
           {modo === "listado" ? (
             <ListaRecurso<Problema>
               endpoint={API_ENDPOINTS.PROBLEMAS}
