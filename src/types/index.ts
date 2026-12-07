@@ -12,3 +12,4 @@ export type { Evento } from "./evento";
 export type { HistoriaCliente } from "./historiaCliente";
 export type { Informe } from "./informe";
 export type { AparicionPrensa } from "./prensa";
+export type { RolEditor, UsuarioEditor, UsuarioSesion } from "./usuarioEditor";

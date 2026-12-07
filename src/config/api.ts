@@ -51,6 +51,7 @@ const API_ENDPOINTS = {
   PRENSA: `${API_BASE_URL}/v1/store/prensa`,
   PRENSA_EDITOR: `${API_BASE_URL}/v1/editor/store/prensa`,
   EDITOR_LOGIN: `${API_BASE_URL}/v1/editor-auth/login`,
+  EDITOR_USUARIOS: `${API_BASE_URL}/v1/editor/usuarios`,
 };
 
 export default API_ENDPOINTS;

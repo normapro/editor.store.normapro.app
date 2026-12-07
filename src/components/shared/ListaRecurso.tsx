@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { authHeaders } from '../../auth/session';
+import { authHeaders, esAdministrador } from '../../auth/session';
 
 // Props minimas del componente: solo necesita el endpoint a consultar.
 interface ListaRecursoProps<T extends object> {
@@ -60,6 +60,7 @@ export function ListaRecurso<T extends object>({
   
   // --- NUEVO: Estado para el término de búsqueda ---
   const [searchTerm, setSearchTerm] = useState('');
+  const puedeBorrar = esAdministrador();
 
   useEffect(() => {
     // Evita setState cuando el componente se desmonta antes de acabar el fetch.
@@ -164,14 +165,17 @@ export function ListaRecurso<T extends object>({
                         >
                           Editar
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => onDelete?.(id, item)}
-                          disabled={!onDelete}
-                          className="h-9 rounded-[10px] border border-border-dark bg-surface px-3 font-bold text-text-muted hover:border-danger hover:bg-danger/10 hover:text-text-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          Eliminar
-                        </button>
+                        {/* Solo el administrador borra fichas; la API lo comprueba igualmente. */}
+                        {puedeBorrar && (
+                          <button
+                            type="button"
+                            onClick={() => onDelete?.(id, item)}
+                            disabled={!onDelete}
+                            className="h-9 rounded-[10px] border border-border-dark bg-surface px-3 font-bold text-text-muted hover:border-danger hover:bg-danger/10 hover:text-text-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            Eliminar
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
