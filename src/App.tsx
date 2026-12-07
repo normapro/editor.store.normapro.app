@@ -31,6 +31,7 @@ import FaqPage from "./pages/modules/FaqPage";
 import PrensaPage from "./pages/modules/PrensaPage";
 import UsuariosPage from "./pages/modules/UsuariosPage";
 import ImagenesPage from "./pages/modules/ImagenesPage";
+import PortadaPage from "./pages/modules/PortadaPage";
 import MiContrasenaPage from "./pages/MiContrasenaPage";
 
 function App() {
@@ -67,6 +68,7 @@ function App() {
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/usuarios" element={<UsuariosPage />} />
           <Route path="/imágenes" element={<ImagenesPage />} />
+          <Route path="/portada" element={<PortadaPage />} />
           <Route path="/mi-contraseña" element={<MiContrasenaPage />} />
         </Route>
       </Route>

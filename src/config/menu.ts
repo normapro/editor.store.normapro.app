@@ -2,7 +2,7 @@ import {
   Inbox, Users, BookOpen, MessageSquareQuote, Newspaper, Calendar, 
   FileText, AppWindow, Briefcase, Lightbulb, Package, 
   Layers, LayoutGrid, ShieldCheck, AlertCircle, Zap, 
-  ListChecks, HelpCircle, Megaphone, Images
+  ListChecks, HelpCircle, Megaphone, Images, LayoutDashboard
 } from "lucide-react";
 
 export const menu = [
@@ -14,6 +14,7 @@ export const menu = [
       { label: "Informes", icon: FileText, to: "/informes", color: "bg-[#f5ecf8]" },
       { label: "Prensa", icon: Megaphone, to: "/prensa", color: "bg-[#fce8ef]" },
       { label: "Imágenes y PDF", icon: Images, to: "/imágenes", color: "bg-[#ccf0f9]" },
+      { label: "Portada y destacados", icon: LayoutDashboard, to: "/portada", color: "bg-[#e0f7f5]" },
     ]
   },
   {
