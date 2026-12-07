@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, Copy, Plus, Trash2, X } from "lucide-react";
 import type { ComponentLibraryItem, ComponentPropDefinition, ComponentPropType } from "../../types/editor";
 import { DesgraneListEditor } from "./listEditors/DesgraneListEditor";
 import { LIST_EDITOR_REGISTRY } from "./listEditors/registry";
+import CampoImagen from "./CampoImagen";
 
 type Bloque = {
   id: number | string;
@@ -550,6 +551,8 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
                           ) : null}
                         </>
                         )
+                      ) : field.type === "imagen" ? (
+                        <CampoImagen value={String(field.value ?? "")} onChange={(valor) => updateField(fieldIndex, valor)} ariaLabel={field.label} />
                       ) : field.type === "textarea" ? (
                         <textarea
                           className={`${CAMPO} min-h-24 py-2 leading-relaxed`}

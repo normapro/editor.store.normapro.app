@@ -1,4 +1,4 @@
-export type ComponentPropType = "text" | "textarea" | "number" | "boolean" | "stringList" | "json";
+export type ComponentPropType = "text" | "imagen" | "textarea" | "number" | "boolean" | "stringList" | "json";
 
 export interface ComponentPropDefinition {
   key: string;

@@ -7,7 +7,7 @@ const HERO_SCHEMA: ComponentPropDefinition[] = [
   { key: "cta", label: "Llamada a la acción (CTA)", type: "text", defaultValue: "" },
   { key: "imgType", label: "Tipo de imagen (img o lottie)", type: "text", defaultValue: "img" },
   { key: "imgUrl", label: "Imagen", type: "text", defaultValue: "" },
-  { key: "backgroundImg", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "backgroundImg", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
   { key: "backgroundRepeat", label: "Repetición del fondo", type: "text", defaultValue: "no-repeat" },
   { key: "backgroundSize", label: "Tamaño del fondo", type: "text", defaultValue: "cover" },
   { key: "backgroundPositionX", label: "Posición horizontal del fondo", type: "text", defaultValue: "center" },
@@ -35,7 +35,7 @@ const VIDEO_SCHEMA: ComponentPropDefinition[] = [
   { key: "items", label: "Elementos", type: "stringList", required: true, defaultValue: [] },
   { key: "url_video", label: "Dirección del vídeo de YouTube", type: "text", defaultValue: "" },
   { key: "buttonText", label: "Texto del botón", type: "text", defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
 ];
 
 const FAQ_SCHEMA: ComponentPropDefinition[] = [
@@ -66,12 +66,12 @@ const SIMPLE_TITLE_SUBTITLE_IMAGES_SCHEMA: ComponentPropDefinition[] = [
 const PRESENTACION_SCHEMA: ComponentPropDefinition[] = [
   { key: "title", label: "Título", type: "text", defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", defaultValue: "" },
-  { key: "imgBottom", label: "Imagen inferior", type: "text", required: true, defaultValue: "" },
+  { key: "imgBottom", label: "Imagen inferior", type: "imagen", required: true, defaultValue: "" },
 ];
 
 const IMG_TEXT_SCHEMA: ComponentPropDefinition[] = [
-  { key: "imgCabecera", label: "Imagen de cabecera", type: "text", required: true, defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "imgCabecera", label: "Imagen de cabecera", type: "imagen", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "subtitle", label: "Subtítulo", type: "text", defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", defaultValue: "" },
@@ -82,7 +82,7 @@ const HERO2_SCHEMA: ComponentPropDefinition[] = [
   { key: "title", label: "Título", type: "text", defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "stringList", required: true, defaultValue: [] },
   { key: "pragma", label: "Texto bajo el título (pragma)", type: "text", required: true, defaultValue: "" },
-  { key: "imgBottom", label: "Imagen inferior", type: "text", required: true, defaultValue: "" },
+  { key: "imgBottom", label: "Imagen inferior", type: "imagen", required: true, defaultValue: "" },
 ];
 
 const CLIENTS_MURAL_SCHEMA: ComponentPropDefinition[] = [
@@ -106,16 +106,16 @@ const CAROUSEL_PERCEPTIONS_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const SIDE_IMG_TEXT_SCHEMA: ComponentPropDefinition[] = [
-  { key: "image", label: "Imagen", type: "text", required: true, defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
   { key: "title", label: "Título", type: "text", defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", required: true, defaultValue: "" },
   { key: "plagma", label: "Texto bajo el título (pragma)", type: "text", defaultValue: "" },
 ];
 
 const SIDE_LEFT_IMG_TEXT_SCHEMA: ComponentPropDefinition[] = [
-  { key: "image", label: "Imagen", type: "text", required: true, defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
   { key: "title", label: "Título", type: "text", defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "json", required: true, defaultValue: "" },
   { key: "paragraphs", label: "Párrafos", type: "json", defaultValue: "" },
@@ -143,7 +143,7 @@ const CLIENT_PERCEPTION_SCHEMA: ComponentPropDefinition[] = [
   { key: "id_testimonio", label: "Id del testimonio", type: "number", defaultValue: 1 },
   { key: "downtext", label: "Texto inferior", type: "text", defaultValue: "" },
   { key: "supertitle", label: "Antetítulo", type: "text", defaultValue: "" },
-  { key: "image", label: "Imagen", type: "text", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", defaultValue: "" },
   { key: "subtitle", label: "Subtítulo", type: "text", defaultValue: "" },
   { key: "secondsupertitle", label: "Segundo antetítulo", type: "text", defaultValue: "" },
   { key: "tabla", label: "Tabla", type: "json", required: true, defaultValue: [] },
@@ -154,8 +154,8 @@ const CARACTERISTICAS_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const OBSTACULOS_SCHEMA: ComponentPropDefinition[] = [
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
-  { key: "image", label: "Imagen", type: "text", defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", required: true, defaultValue: "" },
   { key: "tabletitle", label: "Título de la tabla", type: "text", defaultValue: "" },
@@ -167,8 +167,8 @@ const OBSTACULOS_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const RESUMEN_SCHEMA: ComponentPropDefinition[] = [
-  { key: "imgCabecera", label: "Imagen de cabecera", type: "text", required: true, defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", required: true, defaultValue: "" },
+  { key: "imgCabecera", label: "Imagen de cabecera", type: "imagen", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", required: true, defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", required: true, defaultValue: "" },
   { key: "titlelist", label: "Título de la lista", type: "text", required: true, defaultValue: "" },
@@ -177,8 +177,8 @@ const RESUMEN_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const RAZONES_SCHEMA: ComponentPropDefinition[] = [
-  { key: "imgCabecera", label: "Imagen de cabecera", type: "text", required: true, defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", required: true, defaultValue: "" },
+  { key: "imgCabecera", label: "Imagen de cabecera", type: "imagen", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", required: true, defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", required: true, defaultValue: "" },
   { key: "titleList", label: "Título de la lista", type: "text", required: true, defaultValue: "" },
@@ -200,8 +200,8 @@ const APORTACIONES2_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const REGALO_SCHEMA: ComponentPropDefinition[] = [
-  { key: "image", label: "Imagen", type: "text", required: true, defaultValue: "" },
-  { key: "imageBackground", label: "Imagen de fondo", type: "text", required: true, defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", required: true, defaultValue: "" },
+  { key: "imageBackground", label: "Imagen de fondo", type: "imagen", required: true, defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "subtitle", label: "Subtítulo", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "text", required: true, defaultValue: "" },
@@ -260,7 +260,7 @@ const OPCIONES_SCHEMA: ComponentPropDefinition[] = [
   { key: "rightItems", label: "Elementos de la columna derecha", type: "json", required: true, defaultValue: [] },
   { key: "paragraphs", label: "Párrafos", type: "stringList", defaultValue: [] },
   { key: "buttonText", label: "Texto del botón", type: "text", defaultValue: "" },
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", defaultValue: "" },
 ];
 
 const ESTUDIO_SCHEMA: ComponentPropDefinition[] = [
@@ -285,8 +285,8 @@ const DESGRANE_SCHEMA: ComponentPropDefinition[] = [
 ];
 
 const NECESIDADES_SCHEMA: ComponentPropDefinition[] = [
-  { key: "imgBackground", label: "Imagen de fondo", type: "text", required: true, defaultValue: "" },
-  { key: "image", label: "Imagen", type: "text", required: true, defaultValue: "" },
+  { key: "imgBackground", label: "Imagen de fondo", type: "imagen", required: true, defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", required: true, defaultValue: "" },
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "subtitle", label: "Subtítulo", type: "text", required: true, defaultValue: "" },
   { key: "titlelist", label: "Título de la lista", type: "text", required: true, defaultValue: "" },
@@ -307,7 +307,7 @@ const LIST_HISTORIA_SCHEMA: ComponentPropDefinition[] = [
   { key: "claim", label: "Frase principal (claim)", type: "stringList", defaultValue: [] },
   { key: "titlelist", label: "Título de la lista", type: "text", defaultValue: "" },
   { key: "list", label: "Lista", type: "json", defaultValue: [] },
-  { key: "image", label: "Imagen", type: "text", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", defaultValue: "" },
   { key: "pragma", label: "Texto bajo el título (pragma)", type: "stringList", defaultValue: [] },
   { key: "listStyle", label: "Estilo de la lista", type: "text", defaultValue: "numbered" },
   { key: "compact", label: "Compacta", type: "boolean", defaultValue: false },
@@ -316,14 +316,14 @@ const LIST_HISTORIA_SCHEMA: ComponentPropDefinition[] = [
 const LIST_COLUMNS_SCHEMA: ComponentPropDefinition[] = [
   { key: "title", label: "Título", type: "text", defaultValue: "" },
   { key: "list", label: "Lista", type: "json", required: true, defaultValue: [] },
-  { key: "image", label: "Imagen", type: "text", required: true, defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", required: true, defaultValue: "" },
 ];
 
 const HISTORIA_TEXT_SCHEMA: ComponentPropDefinition[] = [
   { key: "title", label: "Título", type: "text", required: true, defaultValue: "" },
   { key: "claim", label: "Frase principal (claim)", type: "stringList", required: true, defaultValue: [] },
   { key: "buttonText", label: "Texto del botón", type: "text", defaultValue: "" },
-  { key: "image", label: "Imagen", type: "text", defaultValue: "" },
+  { key: "image", label: "Imagen", type: "imagen", defaultValue: "" },
 ];
 
 const HISTORIA_CLIENTE_SCHEMA: ComponentPropDefinition[] = [
