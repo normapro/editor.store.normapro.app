@@ -8,6 +8,8 @@ import { Editor } from "../../components/shared/Editor";
 import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
+import { FichaApartados, type Apartado } from "../../components/shared/FichaApartados";
+import type { ContextoCampos } from "../../types/editor";
 
 const PACK_FIELDS: CampoEsquema<Pack>[] = [
   { name: "description", label: "Nombre", type: "text" },
@@ -167,103 +169,167 @@ export default function PacksPage() {
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}
-              extraBeforeActions={(
-                <div className="space-y-4">
-                  <RemoteRelationMultiSelector
-                    title="Beneficios relacionados"
-                    description="Asocia los beneficios que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con beneficios."
-                    entityId={idPackActual}
-                    catalogEndpoint={API_ENDPOINTS.BENEFICIOS}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/beneficios`}
-                    token={getEditorToken()}
-                    optionIdField="id_beneficio"
-                    optionLabelField="description"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar beneficios"
-                  />
-
-                  <RemoteRelationMultiSelector
-                    title="Características relacionadas"
-                    description="Asocia las características que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con características."
-                    entityId={idPackActual}
-                    catalogEndpoint={API_ENDPOINTS.CARACTERISTICAS}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/caracteristicas`}
-                    token={getEditorToken()}
-                    optionIdField="id_caracteristica"
-                    optionLabelField="description"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar características"
-                  />
-
-                  <RemoteRelationMultiSelector
-                    title="Casos de uso relacionados"
-                    description="Asocia los casos de uso que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con casos de uso."
-                    entityId={idPackActual}
-                    catalogEndpoint={API_ENDPOINTS.CASOS_DE_USO}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/casos-de-uso`}
-                    token={getEditorToken()}
-                    optionIdField="id_casodeuso"
-                    optionLabelField="description"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar casos de uso"
-                  />
-
-                  <RemoteRelationMultiSelector
-                    title="FAQ relacionadas"
-                    description="Asocia las FAQ que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con FAQ."
-                    entityId={idPackActual}
-                    catalogEndpoint={API_ENDPOINTS.FAQ}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/faq`}
-                    token={getEditorToken()}
-                    optionIdField="id_faq"
-                    optionLabelField="question"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar FAQ"
-                  />
-
-                  <RemoteRelationMultiSelector
-                    title="Sectores relacionados"
-                    description="Asocia los sectores que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con sectores."
-                    entityId={idPackActual}
-                    catalogEndpoint={API_ENDPOINTS.SECTORES}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/sectores`}
-                    token={getEditorToken()}
-                    optionIdField="id_sector"
-                    optionLabelField="description"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar sectores"
-                  />
-
-                  <RemoteRelationMultiSelector
-                    title="Soluciones relacionadas"
-                    description="Asocia las soluciones simples que aplican a este pack."
-                    createModeMessage="Guarda el pack primero para poder relacionarlo con soluciones."
-                    entityId={idPackActual}
-                    catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones`}
-                    relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/soluciones`}
-                    token={getEditorToken()}
-                    optionIdField="id_solucion"
-                    optionLabelField="description"
-                    relationIdsField="ids"
-                    createBodyField="relationId"
-                    openLabel="Seleccionar soluciones"
-                  />
-                </div>
-              )}
+              renderCampos={(ctx) => <FichaPack ctx={ctx} idPack={idPackActual} />}
             />
           )}
         </div>
       </main>
     </>
+  );
+}
+
+// Apartados en el orden de la ficha de la web (store, PackDetalle.tsx).
+function FichaPack({ ctx, idPack }: { ctx: ContextoCampos<Pack>; idPack: number | null }) {
+  const apartados: Apartado<Pack>[] = [
+    { clave: "cabecera", nombre: "Cabecera", campos: [
+      { name: "description", estilo: "titular", placeholder: "Nombre del pack (es el título de la ficha)" },
+      { name: "subtitle", estilo: "subtitulo", placeholder: "Subtítulo: una frase que explique para qué sirve" },
+    ] },
+    { clave: "problema", nombre: "Problema", campos: [
+      { name: "problemaTitle", estilo: "titulo", placeholder: "Título del problema" },
+      { name: "problemaPragma", estilo: "texto", placeholder: "Qué le pasa al cliente antes de contratar el pack" },
+    ], nota: "Sin título, el apartado no sale en la web." },
+    { clave: "video", nombre: "Vídeo o imagen", campos: [], video: { uri: "multimediaUri", tipo: "multimediaTypeId" }, nota: "Sin dirección, el hueco no sale en la web." },
+    { clave: "solucion", nombre: "Solución", campos: [
+      { name: "solucionTitle", estilo: "titulo", placeholder: "Título de la solución" },
+      { name: "solucionPragma", estilo: "texto", placeholder: "Cómo lo resuelve el pack" },
+    ] },
+    { clave: "caracteristicas", nombre: "Características", campos: [
+      { name: "caracteristicasTitle", estilo: "titulo", placeholder: "Título, p. ej. Qué incluye" },
+      { name: "caracteristicasPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], extra: (
+      <RemoteRelationMultiSelector
+        title="Características relacionadas"
+        description="Asocia las características que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con características."
+        entityId={idPack}
+        catalogEndpoint={API_ENDPOINTS.CARACTERISTICAS}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/caracteristicas`}
+        token={getEditorToken()}
+        optionIdField="id_caracteristica"
+        optionLabelField="description"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar características"
+      />
+    ) },
+    { clave: "casos", nombre: "Casos de uso", campos: [
+      { name: "casosdeusoTitle", estilo: "titulo", placeholder: "Título, p. ej. Para quién es" },
+      { name: "casosdeusoPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], extra: (
+      <RemoteRelationMultiSelector
+        title="Casos de uso relacionados"
+        description="Asocia los casos de uso que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con casos de uso."
+        entityId={idPack}
+        catalogEndpoint={API_ENDPOINTS.CASOS_DE_USO}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/casos-de-uso`}
+        token={getEditorToken()}
+        optionIdField="id_casodeuso"
+        optionLabelField="description"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar casos de uso"
+      />
+    ) },
+    { clave: "beneficios", nombre: "Beneficios", campos: [
+      { name: "beneficiosTitle", estilo: "titulo", placeholder: "Título, p. ej. Lo que ganas" },
+      { name: "beneficiosPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], extra: (
+      <RemoteRelationMultiSelector
+        title="Beneficios relacionados"
+        description="Asocia los beneficios que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con beneficios."
+        entityId={idPack}
+        catalogEndpoint={API_ENDPOINTS.BENEFICIOS}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/beneficios`}
+        token={getEditorToken()}
+        optionIdField="id_beneficio"
+        optionLabelField="description"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar beneficios"
+      />
+    ), nota: "Sin ningún beneficio, el apartado entero no sale en la web." },
+    { clave: "soluciones", nombre: "Soluciones incluidas", campos: [], extra: (
+      <RemoteRelationMultiSelector
+        title="Soluciones relacionadas"
+        description="Asocia las soluciones simples que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con soluciones."
+        entityId={idPack}
+        catalogEndpoint={`${API_ENDPOINTS.SOLUCIONES_EDITOR_READ}/soluciones`}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/soluciones`}
+        token={getEditorToken()}
+        optionIdField="id_solucion"
+        optionLabelField="description"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar soluciones"
+      />
+    ), nota: "Salen con su icono y enlazan a su ficha en el ámbito del pack. Si una solución no está dada de alta en ese ámbito, su enlace lleva a la portada (E-42)." },
+    { clave: "consultoria", nombre: "Consultoría", campos: [
+      { name: "consultoriaTitle", estilo: "titulo", placeholder: "Título de la consultoría" },
+      { name: "consultoriaDescription", estilo: "texto", placeholder: "Qué incluye la consultoría" },
+    ], nota: "Sin título, el apartado no sale en la web." },
+    { clave: "contacto", nombre: "Caja de contacto", campos: [
+      { name: "firstCtaPragma", estilo: "titulo", placeholder: "Frase de la caja, p. ej. ¿Hablamos?" },
+      { name: "firstCtaTitle", estilo: "texto", etiqueta: "Texto del botón (vacío: «Solicita un diagnóstico gratuito»). También es el botón del final.", placeholder: "Solicita un diagnóstico gratuito", opcional: true },
+    ] },
+    { clave: "faq", nombre: "Preguntas frecuentes", campos: [], extra: (
+      <RemoteRelationMultiSelector
+        title="FAQ relacionadas"
+        description="Asocia las FAQ que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con FAQ."
+        entityId={idPack}
+        catalogEndpoint={API_ENDPOINTS.FAQ}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/faq`}
+        token={getEditorToken()}
+        optionIdField="id_faq"
+        optionLabelField="question"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar FAQ"
+      />
+    ), nota: "Sin preguntas, el apartado no sale." },
+    { clave: "cierre", nombre: "Cierre de la página", oscuro: true, campos: [
+      { name: "secondCtaTitle", estilo: "titulo", placeholder: "Título del cierre" },
+      { name: "secondCtaPragma", estilo: "texto", placeholder: "Texto del cierre. El botón es el mismo de la caja de contacto." },
+    ] },
+    { clave: "frase", nombre: "Frase de cierre", campos: [
+      { name: "fraseCierre", estilo: "texto", placeholder: "Frase de cierre" },
+    ], nota: "Se guarda, pero hoy la web no la pinta." },
+  ];
+
+  const titulo = ctx.texto("titleweb").trim() || `${ctx.texto("title").trim() || ctx.texto("description").trim()} | NormaPro`;
+
+  return (
+    <FichaApartados<Pack>
+      ctx={ctx}
+      apartados={apartados}
+      ajustes={["categoria", "id_ambito", "orden", "slug", "uriIcon", "shortDescription", "descriptionForHighLight", "title", "titleweb"]}
+      extraAjustes={(
+      <RemoteRelationMultiSelector
+        title="Sectores relacionados"
+        description="Asocia los sectores que aplican a este pack."
+        createModeMessage="Guarda el pack primero para poder relacionarlo con sectores."
+        entityId={idPack}
+        catalogEndpoint={API_ENDPOINTS.SECTORES}
+        relationEndpointBase={`${API_ENDPOINTS.PACKS_EDITOR}/relaciones/sectores`}
+        token={getEditorToken()}
+        optionIdField="id_sector"
+        optionLabelField="description"
+        relationIdsField="ids"
+        createBodyField="relationId"
+        openLabel="Seleccionar sectores"
+      />
+      )}
+      google={{
+        titulo,
+        descripcion: (ctx.texto("subtitle").trim() || ctx.texto("shortDescription").trim()),
+        ruta: `soluciones › … › packs › ${ctx.texto("slug") || "direccion"}`,
+        nota: "El título sale de «Título web» (Ajustes); si está vacío, de «Título» o del nombre, con «| NormaPro». La descripción es el subtítulo o, si falta, la descripción corta.",
+      }}
+      donde={["Su ficha dentro del ámbito elegido", "Listado de packs del ámbito (con la descripción corta)", "Menú de soluciones y portada (con el icono)", "Noticias que lo eligen como pack relacionado"]}
+    />
   );
 }

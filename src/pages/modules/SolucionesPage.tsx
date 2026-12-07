@@ -8,6 +8,8 @@ import { Editor } from "../../components/shared/Editor";
 import { describeApiError } from "../../components/shared/apiError";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 import { getEditorToken } from "../../auth/session";
+import { FichaApartados, type Apartado } from "../../components/shared/FichaApartados";
+import type { ContextoCampos } from "../../types/editor";
 
 const SOLUCION_FIELDS: CampoEsquema<Solucion>[] = [
   { name: "description", label: "Nombre", type: "text" },
@@ -121,26 +123,84 @@ export default function SolucionesPage() {
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}
-              extraBeforeActions={(
-                <RemoteRelationMultiSelector
-                  title="Problemas relacionados"
-                  description="Selecciona los problemas que quieras asociar a esta solución simple."
-                  createModeMessage="Guarda la solución primero para poder relacionarla con problemas."
-                  entityId={idSolucionActual}
-                  catalogEndpoint={API_ENDPOINTS.PROBLEMAS}
-                  relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/problemas`}
-                  token={getEditorToken()}
-                  optionIdField="id_problema"
-                  optionLabelField="description"
-                  relationIdsField="id_problemas"
-                  createBodyField="id_problema"
-                  openLabel="Seleccionar problemas"
-                />
-              )}
+              renderCampos={(ctx) => <FichaSolucion ctx={ctx} idSolucion={idSolucionActual} />}
             />
           )}
         </div>
       </main>
     </>
+  );
+}
+const PUNTOS_DESDE_SU_PANTALLA = "en su pantalla del menú (cada punto elige las soluciones por ámbito donde sale).";
+
+// Apartados en el orden de la ficha de la web (store, SolucionDetalle.tsx).
+function FichaSolucion({ ctx, idSolucion }: { ctx: ContextoCampos<Solucion>; idSolucion: number | null }) {
+  const apartados: Apartado<Solucion>[] = [
+    { clave: "cabecera", nombre: "Cabecera", campos: [
+      { name: "title", estilo: "titular", placeholder: "Título de la ficha" },
+      { name: "subtitle", estilo: "subtitulo", placeholder: "Subtítulo: una frase que explique para qué sirve" },
+    ] },
+    { clave: "contacto", nombre: "Caja de contacto (columna derecha)", campos: [
+      { name: "firstCtaPragma", estilo: "titulo", placeholder: "Frase de la caja, p. ej. ¿Lo vemos con tus procesos?" },
+      { name: "firstCtaTitle", estilo: "texto", etiqueta: "Texto del botón (vacío: «Solicita un diagnóstico gratuito»). También es el botón del final.", placeholder: "Solicita un diagnóstico gratuito", opcional: true },
+    ] },
+    { clave: "problema", nombre: "Problema", campos: [
+      { name: "problemaTitle", estilo: "titulo", placeholder: "Título del problema" },
+      { name: "problemaPragma", estilo: "texto", placeholder: "Qué le pasa al cliente antes de usar la solución" },
+    ], extra: (
+      <RemoteRelationMultiSelector
+        title="Problemas relacionados"
+        description="Selecciona los problemas que quieras asociar a esta solución simple."
+        createModeMessage="Guarda la solución primero para poder relacionarla con problemas."
+        entityId={idSolucion}
+        catalogEndpoint={API_ENDPOINTS.PROBLEMAS}
+        relationEndpointBase={`${API_ENDPOINTS.SOLUCIONES_EDITOR}/problemas`}
+        token={getEditorToken()}
+        optionIdField="id_problema"
+        optionLabelField="description"
+        relationIdsField="id_problemas"
+        createBodyField="id_problema"
+        openLabel="Seleccionar problemas"
+      />
+    ), nota: "Hoy la web no pinta la lista de problemas de una solución (E-28, pendiente del diseño de Ana)." },
+    { clave: "video", nombre: "Vídeo o imagen", campos: [], video: { uri: "multimediaUri", tipo: "multimediaTypeId" } },
+    { clave: "solucion", nombre: "Solución", campos: [
+      { name: "solucionTitle", estilo: "titulo", placeholder: "Título de la solución" },
+      { name: "solucionPragma", estilo: "texto", placeholder: "Cómo lo resuelve NormaPro" },
+    ] },
+    { clave: "caracteristicas", nombre: "Características", campos: [
+      { name: "caracteristicasTitle", estilo: "titulo", placeholder: "Título, p. ej. Qué incluye" },
+      { name: "caracteristicasPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], nota: `Los puntos se añaden en «Características», ${PUNTOS_DESDE_SU_PANTALLA}` },
+    { clave: "casos", nombre: "Casos de uso", campos: [
+      { name: "casosdeusoTitle", estilo: "titulo", placeholder: "Título, p. ej. Para quién es" },
+      { name: "casosdeusoPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], nota: `Los puntos se añaden en «Casos de uso», ${PUNTOS_DESDE_SU_PANTALLA}` },
+    { clave: "beneficios", nombre: "Beneficios", campos: [
+      { name: "beneficiosTitle", estilo: "titulo", placeholder: "Título, p. ej. Lo que ganas" },
+      { name: "beneficiosPragma", estilo: "texto", placeholder: "Texto bajo el título" },
+    ], nota: `Sin ningún beneficio, el apartado entero no sale en la web. Los puntos se añaden en «Beneficios», ${PUNTOS_DESDE_SU_PANTALLA}` },
+    { clave: "faq", nombre: "Preguntas frecuentes", campos: [], nota: `Las preguntas se añaden en «FAQ», ${PUNTOS_DESDE_SU_PANTALLA} Sin preguntas, el apartado no sale.` },
+    { clave: "cierre", nombre: "Cierre de la página", oscuro: true, campos: [
+      { name: "secondCtaTitle", estilo: "titulo", placeholder: "Título del cierre" },
+      { name: "secondCtaPragma", estilo: "texto", placeholder: "Texto del cierre. El botón es el mismo de la caja de contacto." },
+    ] },
+  ];
+
+  const titulo = ctx.texto("titleweb").trim() || `${ctx.texto("title").trim() || ctx.texto("description").trim()} | NormaPro`;
+
+  return (
+    <FichaApartados<Solucion>
+      ctx={ctx}
+      apartados={apartados}
+      ajustes={["description", "slug", "icon", "titleweb"]}
+      google={{
+        titulo,
+        descripcion: ctx.texto("subtitle").trim(),
+        ruta: `soluciones › … › ${ctx.texto("slug") || "direccion"}`,
+        nota: "El título sale de «Título web» (Ajustes); si está vacío, del título de la cabecera con «| NormaPro». La descripción es el subtítulo.",
+      }}
+      donde={["Su ficha en cada ámbito donde está dada de alta", "Las fichas por sector heredan estos textos (Soluciones-Ámbitos-Sectores)", "Packs que la incluyen y noticias relacionadas"]}
+    />
   );
 }
