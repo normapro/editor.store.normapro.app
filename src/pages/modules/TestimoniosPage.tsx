@@ -9,10 +9,11 @@ import type { CampoEsquema } from "../../types/editor";
 import type { Testimonio } from "../../types";
 
 const TESTIMONIO_FIELDS: CampoEsquema<Testimonio>[] = [
-  { name: "id_cliente", label: "Cliente", type: "select", options: [], ayuda: "La foto de la persona sale de public/testimonios/<nombre del cliente sin tildes ni espacios>.png. Si el cliente cambia de nombre, el testimonio se queda sin foto." },
+  { name: "id_cliente", label: "Cliente", type: "select", options: [] },
   { name: "description", label: "Testimonio", type: "textarea" },
   { name: "persona", label: "Persona", type: "text" },
   { name: "cargo", label: "Cargo de la persona", type: "text" },
+  { name: "foto", label: "Foto de la persona", type: "imagen", ayuda: "Si la dejas vacía, la web busca la foto por el nombre del cliente, como hasta ahora." },
 ];
 
 export default function TestimoniosPage() {
