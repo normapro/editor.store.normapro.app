@@ -449,7 +449,6 @@ const LANDING_COMPONENT_LIBRARY_BASE: ComponentLibraryItem[] = [
 
 export const LANDING_COMPONENT_LIBRARY: ComponentLibraryItem[] = LANDING_COMPONENT_LIBRARY_BASE.map((item) => ({
   ...item,
-  description: item.description ?? "Bloque que la web pinta en la landing",
   image: item.image ?? buildPreviewImage(item.label),
   propsSchema: item.propsSchema ?? COMPONENT_SCHEMAS[item.type],
   defaultData:
