@@ -65,7 +65,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
       {items.map((item, index) => (
         <div key={`indice-item-${index}`} className="space-y-2 rounded-md border border-border p-3">
           <div className="grid gap-2">
-            <label className="text-xs font-bold uppercase text-text-muted">Titulo del bloque</label>
+            <label className="text-xs font-bold uppercase text-text-muted">Título del bloque</label>
             <input
               type="text"
               className="rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
@@ -75,7 +75,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
           </div>
 
           <div className="grid gap-2">
-            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por linea)</label>
+            <label className="text-xs font-bold uppercase text-text-muted">Puntos (uno por línea)</label>
             <textarea
               className="min-h-24 rounded-lg border border-border bg-surface px-3 py-2 text-text-primary"
               value={item.ul.join('\n')}
@@ -106,7 +106,7 @@ export function IndiceInformeEditor({ value, onChange }: IndiceInformeEditorProp
         className="rounded-lg border border-border px-4 py-2 text-text-secondary hover:bg-surface-hover"
         onClick={addItem}
       >
-        Anadir bloque del indice
+        Añadir bloque del índice
       </button>
     </div>
   );

@@ -1,7 +1,13 @@
+import type { UsuarioSesion } from '../types/usuarioEditor';
+
 const EDITOR_TOKEN_KEY = 'editor_auth_token';
 
 type JwtPayload = {
   exp?: number;
+  sub?: number | string;
+  nombre?: string;
+  email?: string;
+  rol?: string;
 };
 
 function decodeJwtPayload(token: string): JwtPayload | null {
@@ -62,4 +68,25 @@ export function clearEditorToken(): void {
 
 export function isEditorAuthenticated(): boolean {
   return Boolean(getEditorToken());
+}
+
+// Quién ha iniciado sesión, leído del token. Un token sin papel (de antes de los papeles) cuenta como editor.
+export function getEditorUsuario(): UsuarioSesion | null {
+  const token = getEditorToken();
+  const payload = token ? decodeJwtPayload(token) : null;
+  if (!payload) {
+    return null;
+  }
+
+  return {
+    id: Number(payload.sub),
+    nombre: payload.nombre ?? '',
+    email: payload.email ?? '',
+    rol: payload.rol === 'admin' ? 'admin' : 'editor',
+  };
+}
+
+// Solo el administrador borra fichas y gestiona usuarios (la API lo comprueba igualmente).
+export function esAdministrador(): boolean {
+  return getEditorUsuario()?.rol === 'admin';
 }

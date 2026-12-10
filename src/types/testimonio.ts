@@ -4,6 +4,7 @@ export interface Testimonio {
   description: string;
   persona: string;
   cargo: string;
+  foto: string | null;
 }
 
 export interface TestimonioConCliente extends Testimonio {

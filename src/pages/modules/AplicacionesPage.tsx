@@ -6,13 +6,15 @@ import API_ENDPOINTS from "../../config/api";
 import type { Aplicacion } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const APLICACION_FIELDS: CampoEsquema<Aplicacion>[] = [
   { name: "description", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "uriIcon", label: "Icono", type: "text" },
+  { name: "uriIcon", label: "Icono", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/ de la web. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
   { name: "shortDescription", label: "Descripción", type: "text" },
+  { name: "orden", label: "Orden", type: "number" },
 ];
 
 export default function AplicacionesPage() {
@@ -41,7 +43,7 @@ export default function AplicacionesPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la aplicacion. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la aplicación. Luego podrás editar su contenido.");
       return;
     }
 
@@ -49,7 +51,7 @@ export default function AplicacionesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta aplicacion. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta aplicación. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -67,12 +69,13 @@ export default function AplicacionesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la aplicación"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la aplicacion.");
+      window.alert("No se pudo eliminar la aplicación.");
     }
   };
 
@@ -80,11 +83,11 @@ export default function AplicacionesPage() {
     <>
       <Header 
         title="Aplicaciones" 
-        subtitle={modo === "listado" ? "Gestion de aplicaciones" : "Editor de aplicación"}
+        subtitle={modo === "listado" ? "Gestión de aplicaciones" : "Editor de aplicación"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Aplicacion>
               endpoint={API_ENDPOINTS.APLICACIONES}
@@ -99,6 +102,7 @@ export default function AplicacionesPage() {
               endpoint={API_ENDPOINTS.APLICACIONES}
               saveEndpoint={API_ENDPOINTS.APLICACIONES_EDITOR}
               fields={APLICACION_FIELDS}
+              preserveFields={["contenidos"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}

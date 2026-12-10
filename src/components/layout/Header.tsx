@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogOut, UserRound, Moon, Sun } from "lucide-react";
-import { clearEditorToken } from "../../auth/session";
+import { LogOut, KeyRound, Users, Moon, Sun } from "lucide-react";
+import { clearEditorToken, getEditorUsuario } from "../../auth/session";
 
 interface HeaderProps {
   title: string;
@@ -13,8 +13,18 @@ export default function Header({ title, subtitle }: HeaderProps) {
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
   const location = useLocation();
   const navigate = useNavigate();
+  const usuario = getEditorUsuario();
+  const nombre = usuario?.nombre || usuario?.email || "Sesión actual";
+  // Iniciales del nombre (dos como mucho) para el círculo del menú.
+  const iniciales = (usuario?.nombre || usuario?.email || "?")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0].toUpperCase())
+    .join("");
 
-  const pathSegments = location.pathname.split("/").filter(Boolean);
+  // «dashboard» es la propia página de inicio: no se repite en las migas.
+  const pathSegments = location.pathname.split("/").filter((segment) => segment && segment !== "dashboard");
 
   const handleLogout = () => {
     setIsUserMenuOpen(false);
@@ -28,19 +38,19 @@ export default function Header({ title, subtitle }: HeaderProps) {
   }, [isDarkMode]);
 
   return (
-    <header className="h-20 bg-surface border-b border-border flex items-center justify-between pl-10 pr-8">
+    <header className="min-h-[76px] py-3 bg-surface border-b border-border flex items-center justify-between gap-4 px-4 md:px-8">
 
 
       <div className="flex flex-col gap-1  w-full ">
 
         {/* Titulo y subtitulo */}
         <div className="flex items-baseline gap-3">
-          <h1 className="text-[25px] font-bold">
+          <h1 className="text-[24px] font-extrabold tracking-[-0.01em]">
             {title}
           </h1>
 
           {subtitle && (
-            <p className="text-[13px] text-text-muted">
+            <p className="hidden sm:block text-[14px] text-text-muted">
               {subtitle}
             </p>
           )}
@@ -77,7 +87,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
       </div>
 
 
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {/* Modo oscuro */}
         <button
           type="button"
@@ -96,22 +106,38 @@ export default function Header({ title, subtitle }: HeaderProps) {
         <div className="relative">
           <button
             onClick={() => setIsUserMenuOpen((prev) => !prev)}
-            className="w-9 h-9 rounded-full bg-accent flex items-center justify-center text-white text-[13px] font-semibold cursor-pointer"
-            title="Menú de usuario"
+            className="w-9 h-9 rounded-full bg-accent flex items-center justify-center text-white text-[13px] font-extrabold cursor-pointer"
+            title={nombre}
+            aria-label={`Menú de ${nombre}`}
           >
-            A
+            {iniciales}
           </button>
 
           {/* Desplegable de perfil*/}
           {isUserMenuOpen && (
-            <div className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-surface shadow-lg p-1.5">
-              <div className="px-3 py-2 text-[12px] text-text-muted border-b border-border mb-1">
-                Sesión actual
+            <div className="absolute right-0 mt-2 w-60 rounded-[10px] border border-border bg-surface shadow-[0_8px_24px_rgba(1,13,61,0.12)] p-1.5 z-20">
+              <div className="px-3 py-2 border-b border-border mb-1 flex flex-col">
+                <span className="text-[13px] font-extrabold text-text-primary truncate">{nombre}</span>
+                <span className="text-[12px] text-text-muted">{usuario?.rol === "admin" ? "Administrador" : "Edita contenido"}</span>
               </div>
-              <button className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] text-text-secondary hover:bg-surface-hover transition-colors cursor-pointer">
-                <UserRound size={15} />
-                Perfil
-              </button>
+              <Link
+                to="/mi-contraseña"
+                onClick={() => setIsUserMenuOpen(false)}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] text-text-secondary hover:bg-surface-hover transition-colors"
+              >
+                <KeyRound size={15} />
+                Cambiar mi contraseña
+              </Link>
+              {usuario?.rol === "admin" && (
+                <Link
+                  to="/usuarios"
+                  onClick={() => setIsUserMenuOpen(false)}
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] text-text-secondary hover:bg-surface-hover transition-colors"
+                >
+                  <Users size={15} />
+                  Usuarios y permisos
+                </Link>
+              )}
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] text-danger hover:bg-danger/10 transition-colors cursor-pointer"

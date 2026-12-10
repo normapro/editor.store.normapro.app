@@ -5,11 +5,12 @@ import API_ENDPOINTS from "../../config/api";
 import type { Evento } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const EVENTO_FIELDS: CampoEsquema<Evento>[] = [
   { name: "title", label: "Título", type: "text" },
-  { name: "description", label: "Descripción", type: "text" },
+  { name: "description", label: "Descripción", type: "textarea" },
   { name: "fecha", label: "Fecha", type: "date" },
   { name: "hora", label: "Hora", type: "time" },
 ];
@@ -38,7 +39,7 @@ export default function EventosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este evento. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este evento. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -56,7 +57,8 @@ export default function EventosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el evento"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -69,11 +71,11 @@ export default function EventosPage() {
     <>
       <Header 
         title="Eventos" 
-        subtitle={modo === "listado" ? "Gestion de eventos" : "Editor de evento"}
+        subtitle={modo === "listado" ? "Gestión de eventos" : "Editor de evento"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Evento>
               endpoint={API_ENDPOINTS.EVENTOS_EDITOR_READ}

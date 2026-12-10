@@ -25,6 +25,7 @@ export interface Informe {
   categoria: string;
   titulo: string;
   textoDescarga: string | null;
+  fecha?: string | null;
   imgPortada?: string;
   imgInforme?: string;
   img_portada?: string;

@@ -4,6 +4,7 @@ import RequireEditorAuth from "./components/auth/RequireEditorAuth";
 import WelcomePage from "./pages/WelcomePage";
 import InicioSesionPage from "./pages/InicioSesionPage";
 import Dashboard from "./pages/Dashboard";
+import ContactosWebPage from "./pages/modules/ContactosWebPage";
 import ActualidadPage from "./pages/modules/ActualidadPage";
 import AplicacionesPage from "./pages/modules/AplicacionesPage";
 import AplicacionContenidoPage from "./pages/modules/AplicacionContenidoPage";
@@ -27,6 +28,14 @@ import ProblemasPage from "./pages/modules/ProblemasPage";
 import CasosDeUsoPage from "./pages/modules/CasosDeUsoPage";
 import CaracteristicaPage from "./pages/modules/CaracteristicaPage";
 import FaqPage from "./pages/modules/FaqPage";
+import PrensaPage from "./pages/modules/PrensaPage";
+import UsuariosPage from "./pages/modules/UsuariosPage";
+import ImagenesPage from "./pages/modules/ImagenesPage";
+import PortadaPage from "./pages/modules/PortadaPage";
+import CategoriasPage from "./pages/modules/CategoriasPage";
+import CookiesPage from "./pages/modules/CookiesPage";
+import CursosPage from "./pages/modules/CursosPage";
+import MiContrasenaPage from "./pages/MiContrasenaPage";
 
 function App() {
   return (
@@ -36,6 +45,7 @@ function App() {
       <Route element={<RequireEditorAuth />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/contactos-web" element={<ContactosWebPage />} />
           <Route path="/actualidad" element={<ActualidadPage />} />
           <Route path="/aplicaciones" element={<AplicacionesPage />} />
           <Route path="/aplicaciones/:id/contenido" element={<AplicacionContenidoPage />} />
@@ -45,6 +55,7 @@ function App() {
           <Route path="/historias" element={<HistoriasPage />} />
           <Route path="/historias/:id/contenido" element={<HistoriaContenidoPage />} />
           <Route path="/informes" element={<InformesPage />} />
+          <Route path="/prensa" element={<PrensaPage />} />
           <Route path="/packs" element={<PacksPage />} />
           <Route path="/soluciones" element={<SolucionesPage />} />
           <Route path="/testimonios" element={<TestimoniosPage />} />
@@ -58,6 +69,13 @@ function App() {
           <Route path="/casos-de-uso" element={<CasosDeUsoPage />} />
           <Route path="/caracteristicas" element={<CaracteristicaPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/usuarios" element={<UsuariosPage />} />
+          <Route path="/imágenes" element={<ImagenesPage />} />
+          <Route path="/portada" element={<PortadaPage />} />
+          <Route path="/categorías" element={<CategoriasPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/cursos" element={<CursosPage />} />
+          <Route path="/mi-contraseña" element={<MiContrasenaPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

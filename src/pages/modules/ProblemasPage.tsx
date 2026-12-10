@@ -5,11 +5,12 @@ import API_ENDPOINTS from "../../config/api";
 import type { Problema } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const PROBLEMA_FIELDS: CampoEsquema<Problema>[] = [
-  { name: "description", label: "Problema", type: "textarea" },
+  { name: "description", label: "Problema", type: "textarea", ayuda: "Hoy la ficha de solución de la web no pinta esta lista." },
 ];
 
 export default function ProblemasPage() {
@@ -44,7 +45,7 @@ export default function ProblemasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este problema. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este problema. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -62,7 +63,8 @@ export default function ProblemasPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el problema"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -75,11 +77,15 @@ export default function ProblemasPage() {
     <>
       <Header 
         title="Problemas" 
-        subtitle={modo === "listado" ? "Gestion de problemas" : "Editor de problema"}
+        subtitle={modo === "listado" ? "Gestión de problemas" : "Editor de problema"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
+          <p role="note" className="mb-6 rounded-[10px] border-l-4 border-[#00B2E3] bg-surface px-4 py-3 text-[14px] text-text-primary">
+            <strong>Esta lista no sale en la web.</strong> En la ficha de solución, el diseño de Ana enseña el apartado «Problema» con su título y su texto,
+            que se escriben en la propia solución. Lo de aquí se guarda por si se decide enseñarlo más adelante.
+          </p>
           {modo === "listado" ? (
             <ListaRecurso<Problema>
               endpoint={API_ENDPOINTS.PROBLEMAS}
@@ -100,7 +106,7 @@ export default function ProblemasPage() {
               extraBeforeActions={(
                 <div className="space-y-4">
                   <RemoteRelationMultiSelector
-                  title="Soluciones relacionados"
+                  title="Soluciones relacionadas"
                   description="Selecciona las soluciones que quieras asociar a este problema."
                   createModeMessage="Guarda el problema primero para poder relacionarlo con soluciones."
                   entityId={idProblemaActual}

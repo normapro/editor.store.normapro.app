@@ -1,6 +1,7 @@
 export interface ItemListPack {
   id_pack: number;
   categoria?: string;
+  id_categoria?: number | null;
   description: string;
   shortDescription: string;
   uriIcon: string;
@@ -37,4 +38,5 @@ export interface Pack extends ItemListPack {
   descriptionForHighLight?: string;
   titleweb?: string;
   id_ambito?: number;
+  orden?: number | null;
 }

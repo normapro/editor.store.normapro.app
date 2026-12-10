@@ -6,12 +6,13 @@ import API_ENDPOINTS from "../../config/api";
 import type { Consultoria } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const CONSULTORIA_FIELDS: CampoEsquema<Consultoria>[] = [
   { name: "description", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "uriIcon", label: "Icono", type: "text" },
+  { name: "uriIcon", label: "Icono", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/main/. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto." },
   { name: "shortDescription", label: "Descripción", type: "text" },
 ];
 
@@ -41,7 +42,7 @@ export default function ConsultoriasPage() {
 
   const abrirEditorContenido = () => {
     if (idEdicion === null) {
-      window.alert("Primero crea y guarda la consultoria. Luego podras editar su contenido.");
+      window.alert("Primero crea y guarda la consultoría. Luego podrás editar su contenido.");
       return;
     }
 
@@ -49,7 +50,7 @@ export default function ConsultoriasPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar esta consultoria. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar esta consultoría. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -67,24 +68,25 @@ export default function ConsultoriasPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar la consultoría"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar la consultoria.");
+      window.alert("No se pudo eliminar la consultoría.");
     }
   };
 
   return (
     <>
       <Header 
-        title="Consultoria" 
-        subtitle={modo === "listado" ? "Gestion de consultorias" : "Editor de consultoria"}
+        title="Consultorías" 
+        subtitle={modo === "listado" ? "Gestión de consultorías" : "Editor de consultoría"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Consultoria>
               endpoint={API_ENDPOINTS.CONSULTORIA}
@@ -99,6 +101,7 @@ export default function ConsultoriasPage() {
               endpoint={API_ENDPOINTS.CONSULTORIA_EDITOR_READ}
               saveEndpoint={API_ENDPOINTS.CONSULTORIA_EDITOR}
               fields={CONSULTORIA_FIELDS}
+              preserveFields={["contenidos"]}
               idEdicion={idEdicion}
               onCerrar={cerrarEditor}
               onGuardado={onGuardado}

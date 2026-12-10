@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, Copy, Plus, Trash2, X } from "lucide-react";
 import type { ComponentLibraryItem, ComponentPropDefinition, ComponentPropType } from "../../types/editor";
 import { DesgraneListEditor } from "./listEditors/DesgraneListEditor";
 import { LIST_EDITOR_REGISTRY } from "./listEditors/registry";
+import CampoImagen from "./CampoImagen";
 
 type Bloque = {
   id: number | string;
@@ -158,21 +160,44 @@ function normalizeFieldValue(fieldType: ComponentPropType, rawValue: unknown): u
   return String(rawValue ?? "");
 }
 
+// Texto corto para reconocer el bloque en la lista: su título o el primer texto que tenga.
+function resumenBloque(data: Record<string, unknown>): string {
+  const texto = (valor: unknown): string => {
+    if (typeof valor === "string") return valor.trim();
+    if (Array.isArray(valor)) {
+      const primero = valor.find((v) => typeof v === "string" && v.trim());
+      return typeof primero === "string" ? primero.trim() : "";
+    }
+    return "";
+  };
+  for (const clave of ["title", "titulo", "mainTitle", "claim", "subtitle", "pragma", "description"]) {
+    const valor = texto(data[clave]);
+    if (valor) return valor;
+  }
+  // Los campos de aspecto (fondo, tipo de imagen) no sirven para reconocer el bloque.
+  for (const [clave, valor] of Object.entries(data)) {
+    if (/^(background|img|image|imagen|video|url|theme|variant|align|layout)/i.test(clave)) continue;
+    const t = texto(valor);
+    if (t && !/^(https?:|\/)|\.(png|jpe?g|webp|svg|json)$/i.test(t)) return t;
+  }
+  return "";
+}
+
+const CAMPO = "w-full rounded-[7px] border border-border-dark bg-surface px-3 text-[14px] text-text-primary";
+
 export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJsonEditorProps) {
   const bloques = useMemo(() => parseBloques(value), [value]);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [editorOpenIndex, setEditorOpenIndex] = useState<number | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [fields, setFields] = useState<FormField[]>([]);
   const [formError, setFormError] = useState<string | null>(null);
   const [advancedMode, setAdvancedMode] = useState(false);
   const [jsonDraft, setJsonDraft] = useState("{}");
-  const [previewItem, setPreviewItem] = useState<ComponentLibraryItem | null>(null);
+  const [galeriaAbierta, setGaleriaAbierta] = useState(false);
 
   useEffect(() => {
     if (bloques.length === 0) {
       setSelectedIndex(0);
-      setEditorOpenIndex(null);
       setFields([]);
       setJsonDraft("{}");
       setFormError(null);
@@ -181,7 +206,6 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
 
     if (selectedIndex > bloques.length - 1) {
       setSelectedIndex(bloques.length - 1);
-      setEditorOpenIndex((prev) => (prev !== null && prev > bloques.length - 1 ? null : prev));
       return;
     }
 
@@ -211,6 +235,8 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     });
   }, [library, searchTerm]);
 
+  const nombreDe = (tipo: string) => library.find((item) => item.type === tipo)?.label ?? (tipo || "Sin tipo");
+
   const updateBloque = (index: number, patch: Partial<Bloque>) => {
     const next = [...bloques];
     next[index] = { ...next[index], ...patch };
@@ -221,38 +247,65 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     if (!selected) return;
 
     const data: Record<string, unknown> = {};
+    let invalidJsonLabel: string | null = null;
 
     for (const field of nextFields) {
       const safeKey = field.key.trim();
       if (!safeKey) continue;
+
+      // Un campo json con texto que no es JSON valido no se guarda como texto: se avisa y no se confirma nada.
+      // (Si es el valor ya guardado sin tocar, se deja como estaba.)
+      if (
+        field.type === "json" &&
+        typeof field.value === "string" &&
+        field.value.trim() !== "" &&
+        field.value !== selected.data[safeKey]
+      ) {
+        try {
+          data[safeKey] = JSON.parse(field.value);
+        } catch {
+          invalidJsonLabel = field.label;
+        }
+        continue;
+      }
+
       data[safeKey] = normalizeFieldValue(field.type, field.value);
     }
 
-    updateBloque(selectedIndex, { data });
+    if (invalidJsonLabel !== null) {
+      setFormError(`JSON inválido en "${invalidJsonLabel}": corrígelo para que se guarden los cambios. Revisa llaves, comas y comillas.`);
+      return;
+    }
+
+    // Con esquema fijo se conservan las claves de data que no estan en el esquema.
+    updateBloque(selectedIndex, { data: hasFixedSchema ? { ...selected.data, ...data } : data });
+  };
+
+  // Un bloque nuevo o duplicado va justo debajo del elegido (o al final si no hay ninguno).
+  const insertarDespues = (nuevo: Bloque) => {
+    const posicion = bloques.length === 0 ? 0 : selectedIndex + 1;
+    const merged = [...bloques.slice(0, posicion), nuevo, ...bloques.slice(posicion)];
+    onChange(merged);
+    setSelectedIndex(posicion);
   };
 
   const addFromLibrary = (item: ComponentLibraryItem) => {
-    const next: Bloque = {
-      id: getNextId(bloques),
-      tipo: item.type,
-      data: { ...(item.defaultData ?? {}) },
-    };
+    insertarDespues({ id: getNextId(bloques), tipo: item.type, data: { ...(item.defaultData ?? {}) } });
+    setGaleriaAbierta(false);
+    setSearchTerm("");
+  };
 
-    const merged = [...bloques, next];
+  const duplicarBloque = (index: number) => {
+    const original = bloques[index];
+    const copia: Bloque = { id: getNextId(bloques), tipo: original.tipo, data: JSON.parse(JSON.stringify(original.data)) };
+    const merged = [...bloques.slice(0, index + 1), copia, ...bloques.slice(index + 1)];
     onChange(merged);
-    setSelectedIndex(merged.length - 1);
+    setSelectedIndex(index + 1);
   };
 
   const removeBloque = (index: number) => {
     const merged = bloques.filter((_, i) => i !== index);
     onChange(merged);
-
-    setEditorOpenIndex((prev) => {
-      if (prev === null) return null;
-      if (prev === index) return null;
-      if (prev > index) return prev - 1;
-      return prev;
-    });
 
     if (merged.length === 0) {
       setSelectedIndex(0);
@@ -270,12 +323,6 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
     merged.splice(to, 0, moved);
     onChange(merged);
     setSelectedIndex(to);
-    setEditorOpenIndex((prev) => (prev === from ? to : prev));
-  };
-
-  const abrirFormulario = (index: number) => {
-    setSelectedIndex(index);
-    setEditorOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const updateField = (fieldIndex: number, value: unknown, shouldCommit: boolean = true) => {
@@ -298,9 +345,10 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
         return;
       }
 
+      // Con esquema se normalizan sus campos, pero se conservan las demas claves escritas en el JSON.
       const safeData =
         hasFixedSchema && selectedSchema
-          ? pickDataBySchema(selectedSchema, parsed as Record<string, unknown>)
+          ? { ...(parsed as Record<string, unknown>), ...pickDataBySchema(selectedSchema, parsed as Record<string, unknown>) }
           : (parsed as Record<string, unknown>);
 
       updateBloque(selectedIndex, { data: safeData });
@@ -311,334 +359,289 @@ export function ComponentesJsonEditor({ value, onChange, library }: ComponentesJ
       );
       setFormError(null);
     } catch {
-      setFormError("JSON invalido. Revisa llaves, comas y comillas.");
+      setFormError("JSON inválido. Revisa llaves, comas y comillas.");
     }
   };
 
+  const accionBase = "grid h-8 w-8 place-items-center rounded-[7px] text-text-muted cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed";
+  const accion = `${accionBase} hover:bg-surface-hover hover:text-text-primary`;
+
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-[1.9fr_1fr]">
-        <div className="space-y-4 rounded-lg border border-border bg-surface p-3">
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-bold text-text-primary">Contenido configurado</h4>
-            <span className="text-xs text-text-muted">{bloques.length} bloques</span>
-          </div>
-
-          <div className="h-[36rem] space-y-2 overflow-auto rounded-md border border-border bg-surface-alt p-2">
-            {bloques.length === 0 ? (
-              <p className="px-2 py-3 text-sm text-text-muted">No hay componentes anadidos aun.</p>
-            ) : (
-              bloques.map((bloque, index) => (
-                <div
-                  key={`bloque-${bloque.id}-${index}`}
-                  className={`rounded-md border px-3 py-2 transition ${selectedIndex === index
-                      ? "border-accent bg-accent/10"
-                      : "border-border bg-surface"
-                    }`}
-                >
-                  <button
-                    type="button"
-                    className="w-full text-left"
-                    onClick={() => setSelectedIndex(index)}
-                  >
-                    <div className="text-xs text-text-muted">#{index + 1} - id {String(bloque.id)}</div>
-                    <div className="text-sm font-bold text-text-primary">{bloque.tipo || "Sin tipo"}</div>
-                  </button>
-
-                  <div className="mt-2">
-                    <button
-                      type="button"
-                      className="rounded-md border border-border px-2 py-1 text-xs text-text-secondary hover:bg-surface-hover"
-                      onClick={() => abrirFormulario(index)}
-                    >
-                      {editorOpenIndex === index ? "Cerrar formulario" : "Abrir formulario"}
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+    <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+      <section aria-label="Bloques de la página" className="flex-1 min-w-0 rounded-[10px] border border-border bg-surface p-4 md:p-5 flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[16px] font-extrabold text-text-primary">La página, de arriba abajo</h4>
+          <span className="text-[13px] text-text-muted">{bloques.length} {bloques.length === 1 ? "bloque" : "bloques"}</span>
         </div>
+        <p className="text-[13px] text-text-muted">Pulsa un bloque para editarlo a la derecha. Los cambios se guardan con «Guardar».</p>
 
-        <aside className="space-y-3 rounded-lg border border-border bg-surface p-3">
-          <h4 className="text-sm font-bold text-text-primary">Biblioteca de componentes</h4>
-          <input
-            type="text"
-            className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-primary"
-            placeholder="Buscar componente por nombre o tipo"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-          <div className="max-h-[36rem] overflow-auto pr-1">
-            {filteredLibrary.length === 0 ? (
-              <p className="rounded-md border border-border bg-surface-alt px-3 py-4 text-sm text-text-muted">
-                No hay componentes que coincidan con tu busqueda.
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {filteredLibrary.map((item) => (
-                  <div key={item.type} className="rounded-md border border-border bg-surface-alt p-2">
-                    {item.image ? (
-                      <button
-                        type="button"
-                        className="mb-2 block w-full cursor-zoom-in"
-                        onClick={() => setPreviewItem(item)}
-                        aria-label={`Ver previsualizacion ampliada de ${item.label}`}
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.label}
-                          className="h-32 w-full rounded-md border border-border object-cover"
-                        />
-                      </button>
-                    ) : (
-                      <div className="mb-2 grid h-32 w-full place-items-center rounded-md border border-border bg-gradient-to-br from-slate-100 to-slate-200 text-xs text-text-muted">
-                        Vista previa
-                      </div>
-                    )}
-
-                    <div className="text-sm font-bold text-text-primary">{item.label}</div>
-                    <div className="text-xs text-text-muted">{item.type}</div>
-                    {item.description ? <p className="mt-1 text-xs text-text-muted">{item.description}</p> : null}
-
+        {bloques.length === 0 ? (
+          <p className="rounded-[10px] bg-surface-alt px-4 py-6 text-center text-[14px] text-text-muted">La página no tiene bloques todavía.</p>
+        ) : (
+          <ol className="flex flex-col gap-2">
+            {bloques.map((bloque, index) => {
+              const activo = selectedIndex === index;
+              const resumen = resumenBloque(bloque.data);
+              return (
+                <li
+                  key={`bloque-${bloque.id}-${index}`}
+                  className={`group flex items-start gap-3 rounded-[10px] border p-3 transition-shadow ${activo ? "border-transparent shadow-[0_0_0_2px_#00b2e3] bg-surface" : "border-border bg-surface hover:bg-surface-alt"}`}
+                >
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-hover text-[12px] font-extrabold text-text-muted">{index + 1}</span>
+                  <button type="button" onClick={() => setSelectedIndex(index)} aria-current={activo ? "true" : undefined} className="flex-1 min-w-0 text-left cursor-pointer">
+                    <span className="block text-[15px] font-extrabold text-text-primary">{nombreDe(bloque.tipo)}</span>
+                    <span className={`block truncate text-[13px] ${resumen ? "text-text-secondary" : "italic text-text-muted"}`}>{resumen || "Sin texto todavía"}</span>
+                  </button>
+                  <div className={`flex shrink-0 items-center ${activo ? "" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"}`}>
+                    <button type="button" className={accion} onClick={() => moveBloque(index, index - 1)} disabled={index === 0} aria-label="Subir bloque" title="Subir"><ArrowUp size={16} /></button>
+                    <button type="button" className={accion} onClick={() => moveBloque(index, index + 1)} disabled={index === bloques.length - 1} aria-label="Bajar bloque" title="Bajar"><ArrowDown size={16} /></button>
+                    <button type="button" className={accion} onClick={() => duplicarBloque(index)} aria-label="Duplicar bloque" title="Duplicar"><Copy size={16} /></button>
                     <button
                       type="button"
-                      className="mt-2 w-full rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90"
-                      onClick={() => addFromLibrary(item)}
+                      className={`${accionBase} hover:bg-[#fdecee] hover:text-danger`}
+                      onClick={() => {
+                        if (window.confirm(`Vas a quitar el bloque «${nombreDe(bloque.tipo)}». ¿Continuar?`)) {
+                          removeBloque(index);
+                        }
+                      }}
+                      aria-label="Quitar bloque"
+                      title="Quitar"
                     >
-                      Anadir
+                      <Trash2 size={16} />
                     </button>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </aside>
-      </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
 
-      {previewItem?.image ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={() => setPreviewItem(null)}
+        <button
+          type="button"
+          onClick={() => setGaleriaAbierta(true)}
+          className="flex h-11 items-center justify-center gap-2 rounded-[10px] border border-dashed border-border-dark text-[14px] font-extrabold text-text-primary hover:bg-surface-alt cursor-pointer"
         >
-          <div
-            className="w-full max-w-5xl rounded-xl border border-border bg-surface p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h5 className="text-base font-bold text-text-primary">{previewItem.label}</h5>
-                <p className="text-xs text-text-muted">{previewItem.type}</p>
-              </div>
-              <button
-                type="button"
-                className="rounded-md border border-border px-3 py-1 text-sm text-text-secondary hover:bg-surface-hover"
-                onClick={() => setPreviewItem(null)}
-              >
-                Cerrar
-              </button>
+          <Plus size={16} /> Añadir bloque
+        </button>
+      </section>
+
+      <aside aria-label="Bloque elegido" className="w-full xl:w-[400px] xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto rounded-[10px] border border-border bg-surface p-5 flex flex-col gap-4">
+        {!selected ? (
+          <p className="text-[14px] text-text-muted">Añade un bloque para empezar.</p>
+        ) : (
+          <>
+            <div className="flex flex-col gap-1">
+              <span className="text-[12px] font-extrabold text-[#0b7fa6]">Bloque elegido · {selectedIndex + 1} de {bloques.length}</span>
+              <h4 className="text-[20px] font-extrabold text-text-primary">{nombreDe(selected.tipo)}</h4>
+              {selectedLibraryItem?.description && <p className="text-[13px] leading-relaxed text-text-muted">{selectedLibraryItem.description}</p>}
+              {!hasFixedSchema && <p className="text-[12px] text-text-muted">Este bloque no tiene una lista fija de campos: se editan los que ya trae.</p>}
             </div>
 
-            <img
-              src={previewItem.image}
-              alt={previewItem.label}
-              className="max-h-[80vh] w-full rounded-md border border-border object-contain bg-surface-alt"
-            />
-          </div>
-        </div>
-      ) : null}
+            {!advancedMode ? (
+              <div className="flex flex-col gap-4">
+                {fields.length === 0 ? (
+                  <p className="text-[14px] text-text-muted">Este bloque no tiene campos todavía.</p>
+                ) : (
+                  fields.map((field, fieldIndex) => {
+                    const listEditorKey = `${selected?.tipo}.${field.key}`;
+                    const ListEditorComponent = LIST_EDITOR_REGISTRY[listEditorKey];
 
-      {selected && editorOpenIndex === selectedIndex ? (
-        <div className="space-y-2 rounded-lg border border-border bg-surface p-3">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
-              onClick={() => moveBloque(selectedIndex, selectedIndex - 1)}
-            >
-              ^ Subir
-            </button>
-            <button
-              type="button"
-              className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
-              onClick={() => moveBloque(selectedIndex, selectedIndex + 1)}
-            >
-              v Bajar
-            </button>
-            <button
-              type="button"
-              className="rounded-md border border-border px-3 py-1.5 text-sm text-danger hover:bg-danger/10"
-              onClick={() => removeBloque(selectedIndex)}
-            >
-              Eliminar
-            </button>
-          </div>
+                    return (
+                    <div key={`${field.key}-${fieldIndex}`} className="flex flex-col gap-1.5">
+                      <span className="text-[13px] font-bold text-text-primary">
+                        {field.label}
+                        {field.required ? <span className="ml-1 text-danger">*</span> : null}
+                      </span>
 
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold uppercase text-text-muted">Formulario del componente</label>
-            <button
-              type="button"
-              className="rounded-md border border-border px-2 py-1 text-xs text-text-secondary hover:bg-surface-hover"
-              onClick={() => setAdvancedMode((prev) => !prev)}
-            >
-              {advancedMode ? "Modo formulario" : "Modo JSON"}
-            </button>
-          </div>
-
-          {hasFixedSchema ? (
-            <p className="text-xs text-text-muted">
-              Este componente usa props fijas definidas en su esquema. No se pueden crear campos nuevos.
-            </p>
-          ) : (
-            <p className="text-xs text-text-muted">
-              Este componente aun no tiene esquema fijo. Recomendado: definir propsSchema en componentLibraries.
-            </p>
-          )}
-
-          {!advancedMode ? (
-            <div className="space-y-3">
-              {fields.length === 0 ? (
-                <p className="text-sm text-text-muted">Este componente no tiene campos todavia.</p>
-              ) : (
-                fields.map((field, fieldIndex) => {
-                  const listEditorKey = `${selected?.tipo}.${field.key}`;
-                  const ListEditorComponent = LIST_EDITOR_REGISTRY[listEditorKey];
-
-                  return (
-                  <div key={`${field.key}-${fieldIndex}`} className="rounded-md border border-border bg-surface-alt p-3">
-                    <div className="mb-2 text-sm font-semibold text-text-secondary">
-                      {field.label}
-                      {field.required ? <span className="ml-1 text-danger">*</span> : null}
-                    </div>
-
-                    {field.type === "boolean" ? (
-                      <label className="inline-flex items-center gap-2 text-sm text-text-primary">
+                      {field.type === "boolean" ? (
+                        <label className="inline-flex items-center gap-2 text-[14px] text-text-primary">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(field.value)}
+                            onChange={(e) => updateField(fieldIndex, e.target.checked)}
+                          />
+                          Activo
+                        </label>
+                      ) : field.type === "number" ? (
                         <input
-                          type="checkbox"
-                          checked={Boolean(field.value)}
-                          onChange={(e) => updateField(fieldIndex, e.target.checked)}
+                          type="number"
+                          className={`${CAMPO} h-10`}
+                          value={String(field.value ?? 0)}
+                          onChange={(e) => updateField(fieldIndex, e.target.value)}
                         />
-                        Activo
-                      </label>
-                    ) : field.type === "number" ? (
-                      <input
-                        type="number"
-                        className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
-                        value={String(field.value ?? 0)}
-                        onChange={(e) => updateField(fieldIndex, e.target.value)}
-                      />
-                    ) : field.type === "stringList" ? (
-                      <textarea
-                        className="min-h-24 w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
-                        value={
-                          Array.isArray(field.value)
-                            ? field.value.join("\n")
-                            : typeof field.value === "string"
-                              ? field.value
-                              : ""
-                        }
-                        onChange={(e) => updateField(fieldIndex, e.target.value, false)}
-                        onBlur={(e) => {
-                          const next = [...fields];
-                          next[fieldIndex] = { ...next[fieldIndex], value: e.target.value };
-                          setFields(next);
-                          commitFieldsToSelected(next);
-                        }}
-                        placeholder="Un valor por linea"
-                      />
-                    ) : field.type === "json" ? (
-                      selected?.tipo === "DesgraneSection" && field.key === "list" ? (
-                        <DesgraneListEditor
-                          value={field.value}
-                          onChange={(nextList) => updateField(fieldIndex, nextList, true)}
-                        />
-                      ) : ListEditorComponent ? (
-                        <ListEditorComponent
-                          value={field.value}
-                          onChange={(nextValue) => updateField(fieldIndex, nextValue, true)}
-                        />
-                      ) : (
-                      <>
-                        <textarea
-                          className="min-h-24 w-full rounded-md border border-border bg-surface px-2 py-1 font-mono text-sm text-text-primary"
-                          value={
-                            typeof field.value === "string"
-                              ? field.value
-                              : JSON.stringify(field.value ?? {}, null, 2)
-                          }
-                          onChange={(e) => updateField(fieldIndex, e.target.value, false)}
-                          onBlur={(e) => {
-                            const raw = e.target.value;
-                            const next = [...fields];
-                            next[fieldIndex] = { ...next[fieldIndex], value: raw };
-                            setFields(next);
-
-                            const trimmed = raw.trim();
-                            if (trimmed === "") {
-                              const fallbackValue = Array.isArray(field.value) ? [] : {};
-                              updateField(fieldIndex, fallbackValue, true);
-                              setFormError(null);
-                              return;
+                      ) : field.type === "stringList" ? (
+                        <>
+                          <textarea
+                            className={`${CAMPO} min-h-24 py-2 leading-relaxed`}
+                            value={
+                              Array.isArray(field.value)
+                                ? field.value.join("\n")
+                                : typeof field.value === "string"
+                                  ? field.value
+                                  : ""
                             }
-
-                            try {
-                              const parsed = JSON.parse(raw);
-                              updateField(fieldIndex, parsed, true);
-                              setFormError(null);
-                            } catch {
-                              setFormError("JSON invalido. Revisa llaves, comas y comillas.");
+                            onChange={(e) => updateField(fieldIndex, e.target.value, false)}
+                            onBlur={(e) => {
+                              const next = [...fields];
+                              next[fieldIndex] = { ...next[fieldIndex], value: e.target.value };
+                              setFields(next);
+                              commitFieldsToSelected(next);
+                            }}
+                          />
+                          <span className="text-[12px] text-text-muted">Una línea por cada texto.</span>
+                        </>
+                      ) : field.type === "json" ? (
+                        selected?.tipo === "DesgraneSection" && field.key === "list" ? (
+                          <DesgraneListEditor
+                            value={field.value}
+                            onChange={(nextList) => updateField(fieldIndex, nextList, true)}
+                          />
+                        ) : ListEditorComponent ? (
+                          <ListEditorComponent
+                            value={field.value}
+                            onChange={(nextValue) => updateField(fieldIndex, nextValue, true)}
+                          />
+                        ) : (
+                        <>
+                          <textarea
+                            className={`${CAMPO} min-h-24 py-2 font-mono text-[13px]`}
+                            value={
+                              typeof field.value === "string"
+                                ? field.value
+                                : JSON.stringify(field.value ?? {}, null, 2)
                             }
-                          }}
-                        />
+                            onChange={(e) => updateField(fieldIndex, e.target.value, false)}
+                            onBlur={(e) => {
+                              const raw = e.target.value;
+                              const next = [...fields];
+                              next[fieldIndex] = { ...next[fieldIndex], value: raw };
+                              setFields(next);
 
-                        {selected?.tipo === "CaracteristicasIncorporadas" && field.key === "data" ? (
-                          <p className="mt-2 whitespace-pre-wrap rounded-md border border-border bg-surface px-2 py-2 font-mono text-xs text-text-muted">
-                            {`Ejemplo de objeto en data:
+                              const trimmed = raw.trim();
+                              if (trimmed === "") {
+                                const fallbackValue = Array.isArray(field.value) ? [] : {};
+                                updateField(fieldIndex, fallbackValue, true);
+                                setFormError(null);
+                                return;
+                              }
+
+                              try {
+                                const parsed = JSON.parse(raw);
+                                updateField(fieldIndex, parsed, true);
+                                setFormError(null);
+                              } catch {
+                                setFormError("JSON inválido. Revisa llaves, comas y comillas.");
+                              }
+                            }}
+                          />
+
+                          {selected?.tipo === "CaracteristicasIncorporadas" && field.key === "data" ? (
+                            <p className="whitespace-pre-wrap rounded-[7px] bg-surface-alt px-3 py-2 font-mono text-[12px] text-text-muted">
+                              {`Ejemplo de objeto en data:
 {
   "id_data": 3,
   "title": "Biblioteca de componentes",
   "icon": "fa-grid-2-plus",
-  "mainTitle": "Acelera la creacion de flujos utilizando componentes predefinidos",
+  "mainTitle": "Acelera la creación de flujos utilizando componentes predefinidos",
   "subtitle": "Biblioteca de componentes",
-  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creacion de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rapidamente nuevas iniciativas.",
+  "description": "Crear flujos desde cero puede ser lento y complejo. NormaPro BPM ofrece una biblioteca de componentes predefinidos, como formularios, aprobaciones y notificaciones, que agilizan la creación de flujos.\n\nAhorro de tiempo, flujos consistentes y capacidad de implementar rápidamente nuevas iniciativas.",
   "img": "bibliotecacomponentes.png"
 }`}
-                          </p>
-                        ) : null}
-                      </>
-                      )
-                    ) : field.type === "textarea" ? (
-                      <textarea
-                        className="min-h-24 w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
-                        value={String(field.value ?? "")}
-                        onChange={(e) => updateField(fieldIndex, e.target.value)}
-                      />
-                    ) : (
-                      <input
-                        type="text"
-                        className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
-                        value={String(field.value ?? "")}
-                        onChange={(e) => updateField(fieldIndex, e.target.value)}
-                      />
-                    )}
-                  </div>
-                )})
+                            </p>
+                          ) : null}
+                        </>
+                        )
+                      ) : field.type === "imagen" ? (
+                        <CampoImagen value={String(field.value ?? "")} onChange={(valor) => updateField(fieldIndex, valor)} ariaLabel={field.label} />
+                      ) : field.type === "textarea" ? (
+                        <textarea
+                          className={`${CAMPO} min-h-24 py-2 leading-relaxed`}
+                          value={String(field.value ?? "")}
+                          onChange={(e) => updateField(fieldIndex, e.target.value)}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          className={`${CAMPO} h-10`}
+                          value={String(field.value ?? "")}
+                          onChange={(e) => updateField(fieldIndex, e.target.value)}
+                        />
+                      )}
+                    </div>
+                  )})
+                )}
+              </div>
+            ) : (
+              <textarea
+                className={`${CAMPO} min-h-[28rem] resize-y py-2 font-mono text-[13px]`}
+                value={jsonDraft}
+                onChange={(e) => setJsonDraft(e.target.value)}
+                onBlur={commitJsonDraft}
+                aria-label="Datos del bloque en JSON"
+              />
+            )}
+
+            {formError ? <p className="rounded-[7px] bg-[#fdecee] px-3 py-2 text-[13px] text-danger">{formError}</p> : null}
+
+            <button
+              type="button"
+              className="self-start text-[13px] font-bold text-[#0b7fa6] underline-offset-2 hover:underline cursor-pointer"
+              onClick={() => setAdvancedMode((prev) => !prev)}
+            >
+              {advancedMode ? "Volver a los campos" : "Datos técnicos (para quien programa)"}
+            </button>
+          </>
+        )}
+      </aside>
+
+      {galeriaAbierta ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(1,13,61,0.45)] p-4" onClick={() => setGaleriaAbierta(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Añadir un bloque"
+            className="flex max-h-[90vh] w-full max-w-5xl flex-col gap-4 rounded-[10px] bg-surface p-5 shadow-[0_8px_32px_rgba(1,13,61,0.2)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h5 className="text-[20px] font-extrabold text-text-primary">Añadir un bloque</h5>
+                <p className="text-[13px] text-text-muted">{bloques.length === 0 ? "Será el primer bloque de la página." : `Se añade debajo del bloque ${selectedIndex + 1} (${nombreDe(selected?.tipo ?? "")}).`}</p>
+              </div>
+              <button type="button" onClick={() => setGaleriaAbierta(false)} aria-label="Cerrar" className={accion}><X size={18} /></button>
+            </div>
+            <input
+              type="text"
+              autoFocus
+              className={`${CAMPO} h-10 shrink-0`}
+              placeholder="Buscar bloque por nombre"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <div className="overflow-y-auto pr-1">
+              {filteredLibrary.length === 0 ? (
+                <p className="rounded-[10px] bg-surface-alt px-4 py-6 text-center text-[14px] text-text-muted">No hay bloques que coincidan con la búsqueda.</p>
+              ) : (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredLibrary.map((item) => (
+                    <button
+                      key={item.type}
+                      type="button"
+                      onClick={() => addFromLibrary(item)}
+                      className="flex flex-col gap-2 rounded-[10px] border border-border p-2 text-left hover:shadow-[0_0_0_2px_#00b2e3] cursor-pointer"
+                    >
+                      {item.image ? (
+                        <img src={item.image} alt="" className="h-32 w-full rounded-[7px] bg-surface-alt object-cover object-top" />
+                      ) : (
+                        <span className="grid h-32 w-full place-items-center rounded-[7px] bg-surface-alt text-[12px] text-text-muted">Sin vista previa</span>
+                      )}
+                      <span className="px-1 text-[14px] font-extrabold text-text-primary">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
-          ) : (
-            <textarea
-              className="min-h-[28rem] w-full resize-y rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-text-primary"
-              value={jsonDraft}
-              onChange={(e) => setJsonDraft(e.target.value)}
-              onBlur={commitJsonDraft}
-            />
-          )}
-
-          {formError ? <p className="text-xs text-danger">{formError}</p> : null}
-        </div>
-      ) : selected ? (
-        <div className="rounded-lg border border-border bg-surface-alt p-3 text-sm text-text-muted">
-          Pulsa "Abrir formulario" en un bloque de la lista para editar sus campos.
+          </div>
         </div>
       ) : null}
     </div>

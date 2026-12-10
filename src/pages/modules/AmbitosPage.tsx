@@ -5,13 +5,15 @@ import API_ENDPOINTS from "../../config/api";
 import type { Ambito } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 
 const AMBITO_FIELDS: CampoEsquema<Ambito>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "textoweb", label: "Texto Web", type: "textarea" },
-  { name: "prefijo", label: "Prefijo", type: "text" },
+  { name: "textoweb", label: "Texto web", type: "textarea", ayuda: "No sale en la página: va a Google como descripción del ámbito, salvo que el ámbito tenga una fijada en el código de la web." },
+  { name: "prefijo", label: "Prefijo", type: "text", ayuda: "Hoy la web no lo muestra." },
   { name: "slug", label: "Slug", type: "text" },
+  { name: "orden", label: "Orden", type: "number" },
 ];
 
 export default function AmbitosPage() {
@@ -38,7 +40,7 @@ export default function AmbitosPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este ambito. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -56,24 +58,25 @@ export default function AmbitosPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el ámbito"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
     } catch {
-      window.alert("No se pudo eliminar el ambito.");
+      window.alert("No se pudo eliminar el ámbito.");
     }
   };
 
   return (
     <>
       <Header 
-        title="Ambitos" 
-        subtitle={modo === "listado" ? "Gestion de ambitos" : "Editor de ambito"}
+        title="Ámbitos" 
+        subtitle={modo === "listado" ? "Gestión de ámbitos" : "Editor de ámbito"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Ambito>
               endpoint={API_ENDPOINTS.AMBITOS}

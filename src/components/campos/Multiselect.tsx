@@ -2,7 +2,7 @@ import React from 'react';
 
 interface Props {
   value: string | string[];
-  options: string[];
+  options: Array<string | { label: string; value: string | number }>;
   onChange: (newValue: string[]) => void;
 }
 
@@ -13,7 +13,7 @@ export const Multiselect: React.FC<Props> = ({ value, options = [], onChange }) 
   }, [value]);
 
   return (
-    <div className="flex flex-wrap gap-2 p-3 border border-border rounded-lg">
+    <div className="flex flex-wrap gap-2">
       {options.map((option) => {
         // Si la opción es un objeto usa .value, si es un string usa la propia opción
         const isObject = typeof option === 'object' && option !== null;
@@ -33,8 +33,8 @@ export const Multiselect: React.FC<Props> = ({ value, options = [], onChange }) 
                 onChange([...selectedItems, val]);
               }
             }}
-            className={`px-3 py-1 rounded-full text-sm font-medium transition-colors border ${
-              isSelected ? 'bg-blue-600 text-white' : 'hover:bg-blue-400'
+            className={`px-3 h-8 rounded-[20px] text-[13px] font-bold transition-colors border cursor-pointer ${
+              isSelected ? 'bg-accent border-accent text-white' : 'border-border-dark bg-surface hover:bg-surface-hover'
             }`}
           >
             {isSelected ? '✓ ' : '+ '}

@@ -1,21 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import API_ENDPOINTS from "../../config/api";
-import type { Informe } from "../../types";
+import type { CategoriaLista, Informe } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
+import PdfInformeEditor from "../../components/campos/PdfInformeEditor";
 
 const INFORME_FIELDS: CampoEsquema<Informe>[] = [
-  { name: "titulo", label: "Titulo", type: "text" },
+  { name: "titulo", label: "Título", type: "text" },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "categoria", label: "Categoria", type: "text" },
+  { name: "categoria", label: "Categoría", type: "select", options: [], ayuda: "La lista se cambia en «Categorías»." },
+  { name: "fecha", label: "Fecha", type: "date" },
   { name: "textoDescarga", label: "Texto descarga", type: "text" },
-  { name: "imgPortada", label: "Imagen portada", type: "text" },
-  { name: "imgInforme", label: "Imagen informe", type: "text" },
+  { name: "imgPortada", label: "Imagen de portada", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/informes/." },
+  { name: "imgInforme", label: "Imagen del informe", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/informes/." },
   { name: "prologo", label: "Contenido del informe", type: "contenido_informe" },
-  { name: "indice", label: "Indice", type: "indice_informe" },
+  { name: "indice", label: "Índice", type: "indice_informe" },
   { name: "responsables", label: "Autores", type: "autores_informe" },
 ];
 
@@ -23,6 +26,27 @@ export default function InformesPage() {
   const [modo, setModo] = useState<"listado" | "editor">("listado");
   const [idEdicion, setIdEdicion] = useState<number | string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [campos, setCampos] = useState(INFORME_FIELDS);
+
+  useEffect(() => {
+    // Evita setState cuando el componente se desmonta antes de acabar el fetch.
+    let cancelled = false;
+
+    fetch(API_ENDPOINTS.CATEGORIAS_INFORMES)
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Error cargando categorías");
+        const categorias = (await res.json()) as CategoriaLista[];
+        if (!cancelled) {
+          setCampos(INFORME_FIELDS.map((f) => (f.name === "categoria" ? { ...f, options: categorias.map((c) => c.description) } : f)));
+        }
+      })
+      .catch((err) => console.error("Error cargando categorías:", err));
+
+    // Limpieza del efecto.
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const abrirCrear = () => {
     setIdEdicion(null);
@@ -43,7 +67,7 @@ export default function InformesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este informe. Esta accion no se puede deshacer. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este informe. Esta acción no se puede deshacer. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -61,7 +85,8 @@ export default function InformesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el informe"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -73,12 +98,12 @@ export default function InformesPage() {
   return (
     <>
       <Header 
-        title="Informe" 
-        subtitle={modo === "listado" ? "Gestion de informes" : "Editor de informe"}
+        title="Informes" 
+        subtitle={modo === "listado" ? "Gestión de informes" : "Editor de informe"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Informe>
               endpoint={API_ENDPOINTS.INFORMES}
@@ -89,14 +114,18 @@ export default function InformesPage() {
               reloadKey={reloadKey}
             />
           ) : (
-            <Editor<Informe>
-              endpoint={API_ENDPOINTS.INFORMES}
-              saveEndpoint={API_ENDPOINTS.INFORMES_EDITOR}
-              fields={INFORME_FIELDS}
-              idEdicion={idEdicion}
-              onCerrar={cerrarEditor}
-              onGuardado={onGuardado}
-            />
+            <>
+              <Editor<Informe>
+                endpoint={API_ENDPOINTS.INFORMES}
+                saveEndpoint={API_ENDPOINTS.INFORMES_EDITOR}
+                fields={campos}
+                idEdicion={idEdicion}
+                onCerrar={cerrarEditor}
+                onGuardado={onGuardado}
+              />
+              {/* El PDF va aparte: solo cuando el informe ya existe. */}
+              {idEdicion !== null && <PdfInformeEditor idInforme={idEdicion} />}
+            </>
           )}
         </div>
       </main>

@@ -65,7 +65,7 @@ export default function InicioSesionPage() {
             <form className="space-y-4" onSubmit={handleSubmit}>
               {hasError && (
                 <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
-                  No se pudo iniciar sesion.
+                  No se pudo iniciar sesión.
                 </div>
               )}
 

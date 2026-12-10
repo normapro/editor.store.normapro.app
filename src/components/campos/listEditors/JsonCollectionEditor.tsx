@@ -42,6 +42,21 @@ function formatComplexValue(value: unknown): string {
   }
 }
 
+// Nombres en español de las claves más usadas en las listas de los bloques; las demás se enseñan tal cual.
+const ETIQUETAS: Record<string, string> = {
+  title: "Título", claim: "Frase", pragma: "Texto", description: "Descripción", subtitle: "Subtítulo",
+  image: "Imagen", img: "Imagen", imageBackground: "Imagen de fondo", imgBackground: "Imagen de fondo",
+  icon: "Icono", icono: "Icono", label: "Etiqueta", value: "Valor", items: "Elementos", buttonText: "Texto del botón",
+  question: "Pregunta", answer: "Respuesta", porcentaje: "Porcentaje", objective: "Objetivo", etapas: "Etapas",
+  url: "Dirección", text: "Texto", name: "Nombre",
+};
+const etiqueta = (key: string) => ETIQUETAS[key] ?? key;
+
+const CAMPO = "w-full rounded-[7px] border border-border-dark bg-surface px-3 text-[14px] text-text-primary";
+const ETIQUETA = "mb-1 block text-[12px] font-bold text-text-primary";
+const QUITAR = "rounded-[7px] px-2 py-1 text-[12px] font-bold text-text-muted hover:bg-[#fdecee] hover:text-danger cursor-pointer";
+const ANADIR = "flex h-10 w-full items-center justify-center rounded-[10px] border border-dashed border-border-dark text-[13px] font-extrabold text-text-primary hover:bg-surface-hover cursor-pointer";
+
 export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defaultPrimitive = "" }: JsonCollectionEditorProps) {
   const collection = parseArray(value);
 
@@ -77,22 +92,22 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
     return (
       <div className="space-y-3">
         {objectItems.length === 0 ? (
-          <p className="text-xs text-text-muted">No hay elementos todavia. Pulsa "Anadir elemento".</p>
+          <p className="text-[13px] text-text-muted">No hay elementos todavía.</p>
         ) : (
           objectItems.map((item, itemIndex) => (
-            <div key={`json-obj-item-${itemIndex}`} className="rounded-md border border-border bg-surface p-3">
+            <div key={`json-obj-item-${itemIndex}`} className="rounded-[10px] border border-border bg-surface-alt p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase text-text-muted">Elemento #{itemIndex + 1}</span>
+                <span className="text-[12px] font-extrabold text-[#0b7fa6]">Elemento {itemIndex + 1}</span>
                 <button
                   type="button"
-                  className="rounded-md border border-border px-2 py-1 text-xs text-danger hover:bg-danger/10"
+                  className={QUITAR}
                   onClick={() => {
                     const next = [...collection];
                     next.splice(itemIndex, 1);
                     onChange(next);
                   }}
                 >
-                  Eliminar
+                  Quitar
                 </button>
               </div>
 
@@ -114,7 +129,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
                             onChange(next);
                           }}
                         />
-                        {key}
+                        {etiqueta(key)}
                       </label>
                     );
                   }
@@ -122,10 +137,10 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
                   if (typeof currentValue === "number") {
                     return (
                       <div key={`${itemIndex}-${key}`}>
-                        <label className="mb-1 block text-xs font-semibold text-text-secondary">{key}</label>
+                        <label className={ETIQUETA}>{etiqueta(key)}</label>
                         <input
                           type="number"
-                          className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
+                          className={`${CAMPO} h-9`}
                           value={String(currentValue)}
                           onChange={(e) => {
                             const next = [...collection];
@@ -143,9 +158,9 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
                   if (Array.isArray(currentValue) || isPlainObject(currentValue)) {
                     return (
                       <div key={`${itemIndex}-${key}`}>
-                        <label className="mb-1 block text-xs font-semibold text-text-secondary">{key} (JSON)</label>
+                        <label className={ETIQUETA}>{etiqueta(key)} (JSON)</label>
                         <textarea
-                          className="min-h-20 w-full rounded-md border border-border bg-surface px-2 py-1 font-mono text-sm text-text-primary"
+                          className={`${CAMPO} min-h-20 py-2 font-mono text-[13px]`}
                           value={formatComplexValue(currentValue)}
                           onBlur={(e) => {
                             try {
@@ -172,10 +187,10 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
 
                   return (
                     <div key={`${itemIndex}-${key}`}>
-                      <label className="mb-1 block text-xs font-semibold text-text-secondary">{key}</label>
+                      <label className={ETIQUETA}>{etiqueta(key)}</label>
                       {useTextarea ? (
                         <textarea
-                          className="min-h-20 w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
+                          className={`${CAMPO} min-h-20 py-2 leading-relaxed`}
                           value={asString}
                           onChange={(e) => {
                             const next = [...collection];
@@ -188,7 +203,7 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
                       ) : (
                         <input
                           type="text"
-                          className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
+                          className={`${CAMPO} h-9`}
                           value={asString}
                           onChange={(e) => {
                             const next = [...collection];
@@ -209,10 +224,10 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
 
         <button
           type="button"
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
+          className={ANADIR}
           onClick={addObjectItem}
         >
-          Anadir elemento
+          + Añadir elemento
         </button>
       </div>
     );
@@ -223,13 +238,13 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
   return (
     <div className="space-y-3">
       {primitiveList.length === 0 ? (
-        <p className="text-xs text-text-muted">No hay valores todavia. Pulsa "Anadir valor".</p>
+        <p className="text-[13px] text-text-muted">No hay valores todavía.</p>
       ) : (
         primitiveList.map((item, itemIndex) => (
           <div key={`json-primitive-item-${itemIndex}`} className="flex items-center gap-2">
             <input
               type="text"
-              className="w-full rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
+              className={`${CAMPO} h-9`}
               value={item === null || item === undefined ? "" : String(item)}
               onChange={(e) => {
                 const next = [...primitiveList];
@@ -246,14 +261,14 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
             />
             <button
               type="button"
-              className="rounded-md border border-border px-2 py-1 text-xs text-danger hover:bg-danger/10"
+              className={QUITAR}
               onClick={() => {
                 const next = [...primitiveList];
                 next.splice(itemIndex, 1);
                 onChange(next);
               }}
             >
-              Eliminar
+              Quitar
             </button>
           </div>
         ))
@@ -261,10 +276,10 @@ export function JsonCollectionEditor({ value, onChange, defaultObjectShape, defa
 
       <button
         type="button"
-        className="rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary hover:bg-surface-hover"
+        className={ANADIR}
         onClick={addPrimitiveItem}
       >
-        Anadir valor
+        + Añadir valor
       </button>
     </div>
   );

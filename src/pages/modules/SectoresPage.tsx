@@ -5,17 +5,18 @@ import API_ENDPOINTS from "../../config/api";
 import type { Sector } from "../../types";
 import type { CampoEsquema } from "../../types/editor";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import { getEditorToken } from "../../auth/session";
 import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelationMultiSelector";
 
 const SECTOR_FIELDS: CampoEsquema<Sector>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "textoweb", label: "Texto Web", type: "textarea" },
-  { name: "prefijo", label: "Prefijo", type: "text" },
+  { name: "textoweb", label: "Texto web", type: "textarea", ayuda: "Hoy la web no lo muestra." },
+  { name: "prefijo", label: "Prefijo", type: "text", ayuda: "Sale en el título «Productos para <prefijo> <título web>» de la página del sector." },
   { name: "slug", label: "Slug", type: "text" },
-  { name: "descriptionweb", label: "Descripción Web", type: "textarea" },
-  { name: "titleweb", label: "Título Web", type: "text" },
-  { name: "backgroundImage", label: "Imagen de Fondo", type: "text" },
+  { name: "descriptionweb", label: "Descripción web", type: "textarea" },
+  { name: "titleweb", label: "Título web", type: "text" },
+  { name: "backgroundImage", label: "Imagen de fondo", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Un nombre escrito a mano se busca en public/ de la web." },
 ];
 
 export default function SectoresPage() {
@@ -43,7 +44,7 @@ export default function SectoresPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este sector. Esta accion no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -61,7 +62,8 @@ export default function SectoresPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el sector"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -74,11 +76,11 @@ export default function SectoresPage() {
     <>
       <Header 
         title="Sectores" 
-        subtitle={modo === "listado" ? "Gestion de sectores" : "Editor de sector"}
+        subtitle={modo === "listado" ? "Gestión de sectores" : "Editor de sector"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Sector>
               endpoint={API_ENDPOINTS.SECTORES}
@@ -117,7 +119,7 @@ export default function SectoresPage() {
                     description="Selecciona los clientes relacionados con este sector."
                     createModeMessage="Guarda el sector primero para poder relacionarlo con clientes."
                     entityId={idSectorActual}
-                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=100`}
+                    catalogEndpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
                     relationEndpointBase={`${API_ENDPOINTS.SECTORES_EDITOR}/clientes`}
                     token={getEditorToken()}
                     optionIdField="id_cliente"

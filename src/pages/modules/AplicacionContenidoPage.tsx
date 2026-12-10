@@ -9,8 +9,8 @@ export default function AplicacionContenidoPage() {
     <LandingContenidoEditor
       id={id ?? null}
       title="Editor de contenido"
-      subtitle="Edicion visual de bloques de la aplicacion"
-      itemLabel="Aplicacion"
+      subtitle="Edición visual de bloques de la aplicación"
+      itemLabel="Aplicación"
       backTo="/aplicaciones"
       backLabel="Volver a aplicaciones"
       endpoint={API_ENDPOINTS.APLICACIONES}

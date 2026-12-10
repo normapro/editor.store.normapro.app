@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "../../components/layout/Header";
 import { ListaRecurso } from "../../components/shared/ListaRecurso";
 import { Editor } from "../../components/shared/Editor";
+import { describeApiError } from "../../components/shared/apiError";
 import API_ENDPOINTS from "../../config/api";
 import { getEditorToken } from "../../auth/session";
 import type { Cliente } from "../../types/cliente";
@@ -10,9 +11,9 @@ import { RemoteRelationMultiSelector } from "../../components/campos/RemoteRelat
 
 const CLIENTE_FIELDS: CampoEsquema<Cliente>[] = [
   { name: "description", label: "Nombre", type: "text" },
-  { name: "url", label: "URL", type: "text" },
-  { name: "logo", label: "Logo", type: "text" },
-  { name: "permisoweb", label: "Permiso web", type: "number"},
+  { name: "url", label: "URL", type: "text", ayuda: "Dirección completa de la web del cliente, empezando por https://. Vacía, el logo enlaza a la propia página." },
+  { name: "logo", label: "Logo", type: "imagen", ayuda: "Elige una imagen de la biblioteca o súbela. Sobre fondo oscuro se usa el mismo. Un nombre escrito a mano se busca en public/logos/ y, sobre fondo oscuro, en public/logos/white/." },
+  { name: "permisoweb", label: "Permiso web", type: "number", ayuda: "Hoy la web no lo tiene en cuenta." },
   { name: "logoType", label: "Tipo de logo", type: "select", options: ["square", "wide", "ultrawide"] }
 ];
 
@@ -41,7 +42,7 @@ export default function ClientesPage() {
   };
 
   const onDelete = async (id: number | string) => {
-    const confirmar = window.confirm("Vas a eliminar este cliente. Esta accion no se puede deshacer y afectara a los recursos relacionados. ¿Continuar?");
+    const confirmar = window.confirm("Vas a eliminar este cliente. Esta acción no se puede deshacer y afectará a los recursos relacionados. ¿Continuar?");
     if (!confirmar) {
       return;
     }
@@ -59,7 +60,8 @@ export default function ClientesPage() {
       });
 
       if (!res.ok) {
-        throw new Error("delete_failed");
+        window.alert(await describeApiError(res, "No se pudo eliminar el cliente"));
+        return;
       }
 
       setReloadKey((prev) => prev + 1);
@@ -72,14 +74,14 @@ export default function ClientesPage() {
     <>
       <Header 
         title="Clientes" 
-        subtitle={modo === "listado" ? "Gestion de clientes" : "Editor de cliente"}
+        subtitle={modo === "listado" ? "Gestión de clientes" : "Editor de cliente"}
       />
       
-      <main className="p-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+      <main className="p-4 md:p-8">
+        <div className="mx-auto max-w-[1280px]">
           {modo === "listado" ? (
             <ListaRecurso<Cliente>
-              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=50`}
+              endpoint={`${API_ENDPOINTS.CLIENTES}?maxItems=1000`}
               titleField="description"
               onAdd={abrirCrear}
               onEdit={abrirEditar}
