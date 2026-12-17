@@ -8,6 +8,7 @@ import { HtmlEditor } from "../../components/campos/HtmlEditor";
 import { GaleriaEditor } from "../../components/campos/GaleriaEditor";
 import { EventoEditor } from "../../components/campos/EventoEditor";
 import CampoImagen from "../../components/campos/CampoImagen";
+import EncuadrePortada from "../../components/campos/EncuadrePortada";
 
 // Noticia escrita sobre la página: el orden y el aspecto siguen a la ficha de la web (store, NoticiaDetalle.tsx).
 // Los campos y lo que se guarda son los mismos de ACTUALIDAD_FIELDS; Editor sigue cargando y guardando.
@@ -73,6 +74,9 @@ export function ActualidadNoticia({ ctx }: { ctx: Ctx }) {
   const [extras, setExtras] = useState<Extra[]>([]);
   const [menu, setMenu] = useState(false);
   const [pestana, setPestana] = useState<"ajustes" | "google" | "repaso">("ajustes");
+  const [encuadrando, setEncuadrando] = useState(false);
+  // Foto de la que sale el encuadre: al volver a encuadrar se parte de ella y no de la ya recortada.
+  const [origenPortada, setOrigenPortada] = useState<string | null>(null);
 
   const tipo = ctx.texto("tipo") || "noticia";
   const titulo = ctx.texto("title");
@@ -150,13 +154,42 @@ export function ActualidadNoticia({ ctx }: { ctx: Ctx }) {
         ) : (
           <Bloque titulo="Foto principal">
             {/^https?:\/\//.test(imagen) ? (
-              <img src={imagen} alt={ctx.texto("pie_foto") || "Foto principal"} className="w-full max-h-[420px] object-cover rounded-[10px] mb-3" />
+              <img src={imagen} alt={ctx.texto("pie_foto") || "Foto principal"} className="w-full aspect-video object-cover rounded-[10px] mb-3" />
             ) : (
-              <div className="w-full aspect-[16/8] rounded-[10px] bg-surface-hover grid place-items-center text-[13px] text-text-muted mb-3 px-4 text-center">
+              <div className="w-full aspect-video rounded-[10px] bg-surface-hover grid place-items-center text-[13px] text-text-muted mb-3 px-4 text-center">
                 {imagen ? `Foto de la web: ${imagen}` : "Sin foto todavía"}
               </div>
             )}
-            <CampoImagen ariaLabel="Ruta de la foto" value={imagen} onChange={(valor) => ctx.cambiar("imagen", valor)} />
+            <CampoImagen
+              ariaLabel="Ruta de la foto"
+              value={imagen}
+              onChange={(valor) => {
+                ctx.cambiar("imagen", valor);
+                setOrigenPortada(null);
+              }}
+            />
+            {/^https?:\/\//.test(imagen) &&
+              (encuadrando ? (
+                <EncuadrePortada
+                  src={origenPortada ?? imagen}
+                  nombre={slug}
+                  alt={ctx.texto("pie_foto") || titulo}
+                  onGuardar={(url) => {
+                    setOrigenPortada((prev) => prev ?? imagen);
+                    ctx.cambiar("imagen", url);
+                    setEncuadrando(false);
+                  }}
+                  onCerrar={() => setEncuadrando(false)}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEncuadrando(true)}
+                  className="mt-2 h-10 rounded-[10px] border border-accent bg-surface px-4 text-[14px] font-extrabold text-text-primary hover:bg-surface-hover cursor-pointer"
+                >
+                  Encuadrar la portada
+                </button>
+              ))}
             <input aria-label="Pie de foto" value={ctx.texto("pie_foto")} onChange={(e) => ctx.cambiar("pie_foto", e.target.value)} placeholder="Pie de foto: qué se ve y quiénes salen" className={`${campo} mt-2`} />
           </Bloque>
         )}
