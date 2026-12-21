@@ -1,0 +1,3488 @@
+{
+ "producto": "editor",
+ "categorias": [
+  {
+   "id": "editor.1",
+   "title": "Empezar",
+   "subtitle": "Entrar y salir, el panel de inicio y el menú, tu contraseña, los usuarios y cuándo se ven los cambios en la web",
+   "icon": "",
+   "available": true
+  },
+  {
+   "id": "editor.2",
+   "title": "Blog y actualidad",
+   "subtitle": "Escribir noticias y artículos, encuadrar la portada, publicar eventos, informes con su PDF y apariciones en prensa",
+   "icon": "",
+   "available": true
+  },
+  {
+   "id": "editor.3",
+   "title": "Catálogo de soluciones",
+   "subtitle": "Ámbitos, sectores, soluciones, packs y las listas que rellenan cada ficha de la web",
+   "icon": "",
+   "available": true
+  },
+  {
+   "id": "editor.4",
+   "title": "Páginas de aplicaciones, consultorías, historias y cursos",
+   "subtitle": "Dar de alta cada ficha y montar su página con el editor de bloques; catálogo de cursos",
+   "icon": "",
+   "available": true
+  },
+  {
+   "id": "editor.5",
+   "title": "Portada, clientes y web",
+   "subtitle": "Ordenar la portada y los destacados, clientes, testimonios, contactos que llegan por la web, cookies e imágenes",
+   "icon": "",
+   "available": true
+  }
+ ],
+ "lecciones": [
+  {
+   "id": "editor.1.1",
+   "categoryId": "editor.1",
+   "title": "Entrar y salir del editor",
+   "subtitle": "Iniciar sesión con tu correo, saber qué pasa cuando caduca la sesión y cerrarla.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/inicio-sesion",
+   "estado": "borrador",
+   "palabrasClave": [
+    "entrar",
+    "iniciar sesión",
+    "login",
+    "acceso",
+    "contraseña",
+    "cerrar sesión",
+    "salir",
+    "sesión caducada",
+    "bienvenida"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "El editor es la herramienta interna con la que se cambia el contenido de la web de NormaPro y de Instituto. Para usarlo necesitas un usuario que te da un administrador. Esta lección explica cómo entrar y cómo salir."
+    },
+    {
+     "type": "tip",
+     "text": "Abajo a la izquierda, siempre a la vista, tienes el manual: escribe tu duda en **\"¿Qué quieres consultar?\"** o pulsa **\"¿Para qué sirve…?\"** para abrir la lección de la pantalla en la que estás."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "Necesitas tu correo y tu contraseña del editor. Si no los tienes, pídeselos a un administrador.",
+      "Los pasos describen la versión de escritorio. En el móvil el menú lateral se abre con el botón de las tres rayas de arriba a la izquierda."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Entrar",
+     "items": [
+      "Abre la dirección del editor. Verás la pantalla **\"Bienvenido\"** con el texto «Editor de la página NormaPro».",
+      "Pulsa **\"Ir a inicio de sesión\"**.",
+      {
+       "text": "Escribe tu **\"Correo electrónico\"** y tu **\"Contraseña\"** y pulsa **\"Entrar\"**.",
+       "image": {
+        "alt": "Pantalla \"Inicio de sesión\" con el logo de NormaPro, el texto \"Accede al editor de NormaPro\", los campos \"Correo electrónico\" y \"Contraseña\" vacíos y el botón \"Entrar\"",
+        "src": "capturas/editor-1-1-1.webp"
+       }
+      },
+      "Si todo va bien, se abre el panel **\"Inicio\"**. Si intentabas abrir otra pantalla del editor, te lleva a esa pantalla."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Si algo falla",
+     "items": [
+      "Si sale **\"No se pudo iniciar sesión.\"**, revisa el correo y la contraseña. Si sigue sin funcionar, pide a un administrador que compruebe que tu usuario **\"Puede entrar\"**.",
+      "El enlace **\"Volver a bienvenida\"** te devuelve a la primera pantalla."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Salir",
+     "items": [
+      {
+       "text": "Pulsa el círculo con tus iniciales, arriba a la derecha. Se abre un menú con tu nombre y tu permiso.",
+       "image": {
+        "alt": "Menú de usuario abierto arriba a la derecha: nombre de la persona, debajo \"Edita contenido\" o \"Administrador\", y las opciones \"Cambiar mi contraseña\", \"Usuarios y permisos\" (solo administrador) y \"Cerrar sesión\" en rojo",
+        "src": "capturas/editor-1-1-2.webp"
+       }
+      },
+      "Pulsa **\"Cerrar sesión\"**. Vuelves a la pantalla **\"Inicio de sesión\"**."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "La sesión caduca pasado un tiempo. Cuando caduca, el editor te lleva solo a **\"Inicio de sesión\"**. Si caduca justo al guardar, verás un aviso que termina en «la sesión ha caducado, vuelve a iniciar sesión.»: entra otra vez y repite el cambio, porque no se habrá guardado."
+    },
+    {
+     "type": "tip",
+     "text": "Si usas un ordenador compartido, cierra siempre la sesión al terminar."
+    },
+    {
+     "type": "action",
+     "label": "Abre el inicio de sesión",
+     "screen": "Inicio de sesión",
+     "ruta": "/inicio-sesion"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.2",
+      "editor.1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.1.2",
+   "categoryId": "editor.1",
+   "title": "El panel de inicio y el menú",
+   "subtitle": "Leer el panel «Inicio», moverte por el menú lateral y cambiar entre modo claro y oscuro.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/dashboard",
+   "estado": "borrador",
+   "palabrasClave": [
+    "inicio",
+    "panel",
+    "dashboard",
+    "menú",
+    "menú lateral",
+    "lo que falta en la web",
+    "huecos",
+    "próximos eventos",
+    "últimos contactos",
+    "modo oscuro",
+    "migas"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Al entrar se abre **\"Inicio\"**. Este panel revisa la web cada vez que lo abres y te dice qué falta y qué se puede arreglar desde el editor. A la izquierda tienes el menú con todas las pantallas."
+    },
+    {
+     "type": "image",
+     "alt": "Panel \"Inicio\" completo: saludo (\"Buenos días\", \"Buenas tardes\" o \"Buenas noches\"), la tarjeta \"Lo que falta en la web\" con varias filas y sus botones, y a la derecha las tarjetas \"Próximos eventos\" y \"Últimos contactos web\"; menú lateral visible a la izquierda",
+     "src": "capturas/editor-1-2-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Lo que falta en la web",
+     "items": [
+      "Mientras revisa verás **\"Revisando la web…\"**. Luego, el saludo dice cuántos huecos hay: «La web tiene N huecos que se arreglan desde aquí. Empieza por los de arriba.»",
+      "Cada fila dice qué falta, cuántos son, a qué fichas afecta y tiene un botón que te lleva a la pantalla donde se arregla.",
+      "Lo que revisa: **\"Packs sin vídeo ni imagen\"**, **\"Packs sin icono\"**, **\"Noticias con texto de relleno\"** (las que tienen «Lorem ipsum»), **\"Aplicaciones sin titular principal\"**, **\"Consultorías sin titular principal\"**, **\"Consultorías con el mismo dibujo\"**, **\"Aplicaciones con el mismo dibujo\"**, **\"Clientes sin su web\"** y **\"Clientes sin logo\"**.",
+      "Si no falta nada, verás **\"Todo en orden en lo que se revisa aquí.\"**.",
+      "Si alguna parte no se ha podido leer, al final sale **\"No se ha podido revisar:\"** con lo que ha fallado."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Próximos eventos y últimos contactos",
+     "items": [
+      "**\"Próximos eventos\"** te avisa si hay eventos con fecha por venir (**\"Ver eventos\"**) o si no hay ninguno (**\"+ Añadir evento\"**).",
+      "**\"Últimos contactos web\"** enseña los tres últimos contactos que han llegado por los formularios de la web. **\"Ver todos\"** abre la pantalla **\"Contactos web\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Moverte por el menú",
+     "items": [
+      {
+       "text": "El menú lateral agrupa las pantallas: **\"Publicar\"**, **\"Productos\"**, **\"Soluciones\"**, **\"Contenido de las soluciones\"**, **\"Clientes\"**, **\"Listas y legal\"** y **\"Contactos\"**.",
+       "image": {
+        "alt": "Menú lateral del editor con \"Inicio\" arriba y los grupos \"Publicar\", \"Productos\", \"Soluciones\", \"Contenido de las soluciones\", \"Clientes\", \"Listas y legal\" y \"Contactos\" desplegados; la pantalla actual resaltada",
+        "src": "capturas/editor-1-2-2.webp"
+       }
+      },
+      "Pulsa el nombre de un grupo para plegarlo o desplegarlo.",
+      "Pulsa una pantalla para abrirla. La que tienes abierta sale resaltada.",
+      "Para volver al panel, pulsa **\"Inicio\"** en el menú, el logo de NormaPro o **\"Inicio\"** en las migas de debajo del título."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "El botón **\"Claro\"** / **\"Oscuro\"**, arriba a la derecha, cambia los colores del editor. Solo afecta a tu pantalla, no a la web."
+    },
+    {
+     "type": "action",
+     "label": "Abre el panel de inicio",
+     "screen": "Inicio",
+     "ruta": "/dashboard"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.1",
+      "editor.1.5",
+      "editor.5.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.1.3",
+   "categoryId": "editor.1",
+   "title": "Cambiar mi contraseña",
+   "subtitle": "Poner una contraseña nueva para tu usuario del editor.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/mi-contraseña",
+   "estado": "borrador",
+   "palabrasClave": [
+    "contraseña",
+    "cambiar contraseña",
+    "clave",
+    "seguridad",
+    "mi cuenta"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cualquier persona con usuario puede cambiar su propia contraseña. Hazlo la primera vez que entres con la contraseña que te dio un administrador."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Pulsa el círculo con tus iniciales, arriba a la derecha, y elige **\"Cambiar mi contraseña\"**.",
+      {
+       "text": "Escribe tu **\"Contraseña actual\"**.",
+       "image": {
+        "alt": "Pantalla \"Cambiar mi contraseña\" con los campos \"Contraseña actual\", \"Contraseña nueva\" (con la ayuda \"Al menos 12 caracteres.\") y \"Repite la contraseña nueva\", y el botón \"Cambiar contraseña\"",
+        "src": "capturas/editor-1-3-1.webp"
+       }
+      },
+      "Escribe la **\"Contraseña nueva\"**. Tiene que tener al menos 12 caracteres.",
+      "Vuelve a escribirla en **\"Repite la contraseña nueva\"**.",
+      "Pulsa **\"Cambiar contraseña\"**. Verás **\"Contraseña cambiada. La próxima vez entra con la nueva.\"**."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Avisos que puedes ver",
+     "items": [
+      "**\"La contraseña nueva necesita al menos 12 caracteres.\"**: alárgala.",
+      "**\"Las dos contraseñas nuevas no coinciden.\"**: escribe la misma en los dos campos.",
+      "**\"La contraseña actual no es correcta.\"**: revisa la actual. Si no la recuerdas, pide a un administrador que te ponga una nueva."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Una frase de varias palabras es fácil de recordar y llega de sobra a los 12 caracteres."
+    },
+    {
+     "type": "action",
+     "label": "Cambia tu contraseña",
+     "screen": "Cambiar mi contraseña",
+     "ruta": "/mi-contraseña"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.1",
+      "editor.1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.1.4",
+   "categoryId": "editor.1",
+   "title": "Usuarios y permisos",
+   "subtitle": "Dar de alta a una persona, cambiar su permiso, darla de baja o ponerle una contraseña nueva.",
+   "producto": "editor",
+   "rol": "administrador",
+   "ruta": "/usuarios",
+   "estado": "borrador",
+   "palabrasClave": [
+    "usuarios",
+    "permisos",
+    "papeles",
+    "administrador",
+    "edita contenido",
+    "dar de alta",
+    "dar de baja",
+    "contraseña olvidada",
+    "acceso"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Usuarios y permisos\"** se decide quién entra al editor y qué puede hacer. Solo la ve un administrador; el resto verá **\"Solo un administrador puede ver y cambiar los usuarios del editor.\"**."
+    },
+    {
+     "type": "section",
+     "title": "Los dos permisos",
+     "items": [
+      "**\"Administrador\"**: todo, también borrar fichas y gestionar usuarios.",
+      "**\"Edita contenido\"**: el día a día (blog, fichas, packs y portada). Crea, cambia y publica, y ve los contactos de la web. No borra fichas ni gestiona usuarios."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla \"Usuarios y permisos\" con las dos tarjetas \"Administrador\" y \"Edita contenido\", el botón \"+ Dar de alta\" y la tabla con las columnas \"Persona\", \"Permiso\", \"Estado\" y \"Acciones\" (botón \"Cambiar\" en cada fila)",
+     "src": "capturas/editor-1-4-1.webp"
+    },
+    {
+     "type": "steps",
+     "title": "Dar de alta a una persona",
+     "items": [
+      "Abre el menú de tus iniciales y elige **\"Usuarios y permisos\"**.",
+      "Pulsa **\"+ Dar de alta\"**.",
+      {
+       "text": "Rellena **\"Nombre\"**, **\"Email (con él entra)\"** y **\"Contraseña para su primera entrada\"** (al menos 12 caracteres).",
+       "image": {
+        "alt": "Formulario \"Dar de alta a una persona\" con los campos \"Nombre\", \"Email (con él entra)\", \"Contraseña para su primera entrada\" y el desplegable \"Permiso\", y los botones \"Dar de alta\" y \"Volver al listado\"",
+        "src": "capturas/editor-1-4-2.webp"
+       }
+      },
+      "Elige el **\"Permiso\"**: **\"Edita contenido\"** o **\"Administrador\"**.",
+      "Pulsa **\"Dar de alta\"**. Verás **\"Usuario dado de alta. Pásale su contraseña en persona, no por correo.\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Cambiar el permiso o dar de baja",
+     "items": [
+      "En la tabla, pulsa **\"Cambiar\"** en la fila de la persona.",
+      "Cambia el **\"Nombre\"** o el **\"Permiso\"**. El email no se puede cambiar.",
+      "Para darla de baja, desmarca **\"Puede entrar al editor\"**. En la tabla pasará a **\"De baja\"**. Para devolverle el acceso, vuelve a marcarlo.",
+      "Pulsa **\"Guardar\"**. Verás **\"Cambios guardados.\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Si ha olvidado su contraseña",
+     "items": [
+      "Pulsa **\"Cambiar\"** en su fila.",
+      "En **\"¿Ha olvidado su contraseña?\"**, escribe una **\"Contraseña nueva\"** de al menos 12 caracteres.",
+      "Pulsa **\"Poner contraseña nueva\"**. Verás **\"Contraseña nueva puesta. Pásasela en persona, no por correo.\"**.",
+      "Pídele que la cambie al entrar desde **\"Cambiar mi contraseña\"**."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "No puedes quitarte a ti mismo el permiso de administrador ni darte de baja: así el editor nunca se queda sin nadie que gestione usuarios. Tu fila sale con «(tú)»."
+    },
+    {
+     "type": "tip",
+     "text": "Los usuarios no se borran: se dan de baja. Así se puede devolver el acceso cuando haga falta."
+    },
+    {
+     "type": "action",
+     "label": "Abre Usuarios y permisos",
+     "screen": "Usuarios y permisos",
+     "ruta": "/usuarios"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.3",
+      "editor.1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.1.5",
+   "categoryId": "editor.1",
+   "title": "Listados y fichas: buscar, añadir, editar y borrar",
+   "subtitle": "Cómo funcionan las pantallas de listado y el formulario de cada ficha, que se repiten en casi todo el editor.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/clientes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "listado",
+    "ficha",
+    "buscar",
+    "añadir",
+    "editar",
+    "eliminar",
+    "borrar",
+    "guardar",
+    "cancelar",
+    "formulario",
+    "registro"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Muchas pantallas del editor (clientes, testimonios, packs, soluciones…) funcionan igual: un listado con buscador y un formulario para cada ficha. Esta lección vale para todas ellas."
+    },
+    {
+     "type": "steps",
+     "title": "Buscar en el listado",
+     "items": [
+      {
+       "text": "Escribe en **\"Buscar por ID o título...\"**. La tabla se reduce mientras escribes.",
+       "image": {
+        "alt": "Listado de Clientes con el buscador \"Buscar por ID o título...\" arriba a la izquierda, el botón \"+ Añadir\" a la derecha y la tabla con las columnas \"ID\", \"Título\" y \"Acciones\" (botones \"Editar\" y \"Eliminar\")",
+        "src": "capturas/editor-1-5-1.webp"
+       }
+      },
+      "Pulsa la **✕** del buscador para ver otra vez todo.",
+      "Si no hay coincidencias, verás **\"No se encontraron resultados para\"** y lo que has escrito."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Añadir o editar una ficha",
+     "items": [
+      "Pulsa **\"+ Añadir\"** para una ficha nueva (el formulario se titula **\"Crear registro\"**) o **\"Editar\"** en una fila (**\"Editar registro\"**).",
+      {
+       "text": "Rellena los campos. Debajo de algunos hay una explicación en gris: léela, dice cómo se usa en la web.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de un cliente con sus campos y, abajo, la barra fija con los botones \"Guardar\" y \"Cancelar\"",
+        "src": "capturas/editor-1-5-2.webp"
+       }
+      },
+      "Pulsa **\"Guardar\"**. Si va bien, vuelves al listado con el cambio ya hecho.",
+      "**\"Cancelar\"** vuelve al listado sin guardar."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Borrar una ficha",
+     "items": [
+      "Pulsa **\"Eliminar\"** en la fila. Este botón solo lo ve un administrador.",
+      "El navegador te pide confirmación. Acepta solo si estás seguro: no se puede deshacer."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Avisos que puedes ver",
+     "items": [
+      "**\"Error al cargar la lista.\"**: el editor no ha podido leer los datos. Recarga la página; si sigue, avisa al equipo técnico.",
+      "**\"No se pudo cargar el registro.\"**: la ficha no se ha leído y el botón **\"Guardar\"** queda desactivado para no vaciarla. Vuelve al listado y ábrela de nuevo.",
+      "**\"Error al guardar\"**, a veces con más detalle: el cambio no se ha guardado. Si dice que la sesión ha caducado, entra otra vez y repítelo."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "El formulario no avisa si sales sin guardar. Si pulsas otra pantalla del menú o **\"Cancelar\"**, lo que hayas escrito se pierde."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.6",
+      "editor.5.3",
+      "editor.5.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.1.6",
+   "categoryId": "editor.1",
+   "title": "Qué se guarda y cuándo se ve en la web",
+   "subtitle": "Saber cuándo un cambio está guardado y cuánto tarda en verse en la web pública.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/dashboard",
+   "estado": "borrador",
+   "palabrasClave": [
+    "guardar",
+    "publicar",
+    "cuándo se ve",
+    "caché",
+    "5 minutos",
+    "web pública",
+    "recargar",
+    "store.normapro.es",
+    "inicie.normapro.es"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En el editor no hay borradores: al pulsar **\"Guardar\"** (o **\"Guardar orden\"**, **\"Guardar relaciones\"**…) el cambio queda guardado y la web pública lo usa. Lo que cambia es cuánto tarda en verse."
+    },
+    {
+     "type": "section",
+     "title": "Cuándo está guardado",
+     "items": [
+      "Cuando ves un mensaje verde, como **\"Guardado. La web lo enseña así en unos minutos.\"**, o cuando el formulario se cierra y vuelves al listado.",
+      "Si sale un mensaje rojo, no se ha guardado nada.",
+      "Algunas pantallas tienen dos botones de guardar distintos, por ejemplo **\"Guardar relaciones\"** y **\"Guardar\"** en Clientes. Cada uno guarda solo su parte."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Cuándo se ve en la web",
+     "items": [
+      "La web pública es la misma para NormaPro (store.normapro.es) y para Instituto (inicie.normapro.es), y lee los datos que guardas aquí.",
+      "Las fichas que la web prepara antes de enviarlas (soluciones, packs, ámbitos, sectores, noticias, historias, informes, aplicaciones y consultorías) pueden tardar hasta unos 5 minutos en cambiar.",
+      "Las partes que se cargan al abrir la página, como los logos de clientes, las opiniones de la portada o el menú «Soluciones», suelen verse al recargar."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Mensaje verde \"Guardado. La web lo enseña así en unos minutos.\" en la pantalla \"Portada y destacados\", justo después de pulsar \"Guardar orden\"",
+     "src": "capturas/editor-1-6-1.webp"
+    },
+    {
+     "type": "tip",
+     "text": "Para comprobar un cambio, espera unos minutos y recarga la página de la web. Si aún no lo ves, prueba en una ventana privada del navegador."
+    },
+    {
+     "type": "warning",
+     "text": "No hay botón para deshacer. Antes de cambiar un texto largo, cópialo aparte por si tienes que volver atrás."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.5",
+      "editor.5.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.1",
+   "categoryId": "editor.2",
+   "title": "Entrar en Actualidad y orientarte",
+   "subtitle": "Qué hay en la pantalla de noticias y dónde sale cada entrada en la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "actualidad",
+    "blog",
+    "noticias",
+    "listado",
+    "buscar noticia",
+    "editar noticia",
+    "eliminar noticia"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Actualidad\"** se escriben las entradas del blog de NormaPro: noticias, artículos y vídeos. Lo que guardas aquí sale en la página Actualidad de la web (store.normapro.es/actualidad) y cada entrada tiene su propia página."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú de la izquierda, dentro de **\"Publicar\"**, pulsa **\"Actualidad\"**.",
+      "Arriba verás el título **\"Actualidad\"** y debajo **\"Gestión de noticias\"**.",
+      "Usa la caja **\"Buscar por ID o título...\"** para encontrar una entrada. La ✕ de la caja borra la búsqueda.",
+      "La tabla tiene tres columnas: **\"ID\"**, **\"Título\"** y **\"Acciones\"**.",
+      "Pulsa **\"Editar\"** en una fila para abrir esa entrada, o **\"+ Añadir\"** para escribir una nueva."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Actualidad en modo listado: caja \"Buscar por ID o título...\", botón \"+ Añadir\" arriba a la derecha y la tabla con las columnas ID, Título y Acciones (botones \"Editar\" y \"Eliminar\")",
+     "src": "capturas/editor-2-1-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "El botón **\"Eliminar\"** solo lo ven las personas con permiso de administrador. Antes de borrar pide confirmación: **\"Vas a eliminar esta noticia. Esta acción no se puede deshacer. ¿Continuar?\"**.",
+      "Si la búsqueda no encuentra nada verás **\"No se encontraron resultados para \"…\".\"**.",
+      "Si sale **\"Error al cargar la lista.\"**, vuelve a entrar en el editor; si sigue, avisa al equipo técnico.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2",
+      "editor.2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.2",
+   "categoryId": "editor.2",
+   "title": "Escribir una noticia nueva",
+   "subtitle": "Crear una entrada con título, entradilla, foto, texto y ajustes, y publicarla.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "nueva noticia",
+    "crear noticia",
+    "escribir entrada",
+    "blog",
+    "entradilla",
+    "foto principal",
+    "pie de foto",
+    "temas",
+    "guardar",
+    "crónica de evento"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "La entrada se escribe sobre la página, en el mismo orden en que sale en la web. A la izquierda está el texto; a la derecha, los ajustes. Nada se publica hasta que pulsas **\"Guardar\"**."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "Ten a mano el texto, la foto principal y, si es una crónica, los nombres y cargos de quienes salen.",
+      "La dirección de la entrada en la web solo se puede escribir al crearla. Después ya no se cambia."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En **\"Actualidad\"**, pulsa **\"+ Añadir\"**. Arriba pondrá **\"Editor de noticia\"**.",
+      "Escribe el título donde pone **\"Título de la entrada\"**.",
+      "Debajo, en **\"Entradilla: una o dos frases que resuman la entrada\"**, resume la noticia. Admite hasta 400 caracteres.",
+      "En el bloque **\"Foto principal\"**, pulsa **\"Elegir imagen\"** y escoge una foto de la biblioteca, o pulsa **\"Subir nueva\"** para subirla desde tu ordenador (JPG, PNG o WebP).",
+      "Rellena **\"Pie de foto: qué se ve y quiénes salen\"**.",
+      "En el bloque **\"Texto\"**, escribe el primer párrafo. Pulsa **\"+ Añadir otro párrafo\"** para seguir; la ✕ de cada párrafo lo quita.",
+      "A la derecha, en la pestaña **\"Ajustes\"**, elige el **\"Modelo de entrada\"** (si no eliges, es **\"Noticia\"**), la **\"Fecha\"** y la **\"Dirección en la web\"** (por ejemplo, tres-empresas-de-jaen). Debajo verás cómo queda: /actualidad/….",
+      "En **\"Temas\"**, pulsa uno o varios: **\"Destacadas\"**, **\"Tecnología\"**, **\"Salud\"**, **\"Medioambiente\"**, **\"Digitalización\"**, **\"Formación\"**, **\"Industria\"** o **\"Seguridad alimentaria\"**. El tema marcado lleva ✓.",
+      "Si quieres, elige un **\"Pack relacionado\"** (o deja **\"Ninguno\"**) y escribe en **\"Soluciones relacionadas (ids)\"** los números de las soluciones separados por comas, por ejemplo 3,15.",
+      "Pulsa **\"Guardar\"**, abajo. Mientras guarda pone **\"Guardando...\"** y después vuelve al listado."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Editor de noticia nueva: a la izquierda la página con \"Título de la entrada\", la entradilla y el bloque \"Foto principal\" con la biblioteca abierta (\"Buscar por nombre o descripción\" y \"Subir nueva\"); a la derecha la pestaña \"Ajustes\" con \"Modelo de entrada\", \"Fecha\", \"Dirección en la web\" y \"Temas\"",
+     "src": "capturas/editor-2-2-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Comprobar el resultado",
+     "items": [
+      "La entrada aparece en el listado con su número de **\"ID\"**.",
+      "Pasados unos 5 minutos, ábrela en la web: store.normapro.es/actualidad/ y la dirección que escribiste.",
+      "Si sale **\"Error al guardar.\"** o un mensaje que dice que la sesión ha caducado, vuelve a iniciar sesión y repite."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Estilo del blog: en las crónicas de eventos no se hace publicidad de NormaPro. Cuenta quién asistió, con su nombre y su cargo. Usa párrafos cortos, con subtítulos y listas (en el modelo **\"Artículo\"** o con el bloque **\"Texto con formato\"**). En los eventos, la portada es una foto de grupo."
+    },
+    {
+     "type": "tip",
+     "text": "Antes de guardar, mira las pestañas **\"Google\"** y **\"Repaso\"**: te dicen si al título o a la entradilla les falta o les sobra algo."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.3",
+      "editor.2.4",
+      "editor.2.5",
+      "editor.2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.3",
+   "categoryId": "editor.2",
+   "title": "Elegir el modelo de entrada: noticia, vídeo o artículo",
+   "subtitle": "Qué cambia en la página según el modelo que elijas.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "modelo de entrada",
+    "noticia",
+    "vídeo",
+    "video",
+    "artículo",
+    "youtube",
+    "texto con formato",
+    "tipo de entrada"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada entrada tiene un modelo. El modelo decide qué va arriba (una foto o un vídeo) y cómo se escribe el texto. Se elige en la pestaña **\"Ajustes\"**, en **\"Modelo de entrada\"**."
+    },
+    {
+     "type": "section",
+     "title": "Los tres modelos",
+     "items": [
+      "**\"Noticia\"** (**\"Con foto\"**): la de siempre. Arriba va el bloque **\"Foto principal\"** y el texto se escribe por párrafos en **\"Texto\"**. Si no eliges modelo, la entrada es una noticia.",
+      "**\"Vídeo\"** (**\"El vídeo va arriba\"**): en lugar de la foto sale el bloque **\"Vídeo de YouTube\"**. Pega el enlace donde pone https://youtu.be/…. Vale el enlace corto, el normal, el de inserción y los shorts. Si el enlace es válido verás la miniatura del vídeo.",
+      "**\"Artículo\"** (**\"Texto con formato\"**): el texto se escribe en el bloque **\"Texto con formato\"**, con subtítulos, negritas, listas, enlaces y citas. En este modelo ese bloque no se puede quitar."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre la entrada con **\"Editar\"** (o crea una con **\"+ Añadir\"**).",
+      "En la pestaña **\"Ajustes\"**, pulsa **\"Noticia\"**, **\"Vídeo\"** o **\"Artículo\"**. El elegido queda marcado.",
+      "Rellena el bloque que aparece arriba: la foto o el enlace de YouTube.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Editor de una entrada con el modelo \"Vídeo\" marcado en la pestaña \"Ajustes\" y, a la izquierda, el bloque \"Vídeo de YouTube\" con la miniatura del vídeo y el enlace pegado",
+     "src": "capturas/editor-2-3-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Las entradas de tipo **\"Vídeo\"** no tienen bloque **\"Foto principal\"**, así que su portada no se puede encuadrar desde el editor."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En la web, el vídeo sale detrás del aviso de cookies: quien no las acepte no lo verá hasta aceptarlas.",
+      "En el modelo **\"Artículo\"**, el editor de texto tiene un botón **\"Ver HTML\"** para ver el código. Úsalo solo si sabes HTML; **\"Ver Editor\"** vuelve a la vista normal."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2",
+      "editor.2.4",
+      "editor.2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.4",
+   "categoryId": "editor.2",
+   "title": "Añadir bloques a una entrada",
+   "subtitle": "Lo que debes saber, texto con formato, frase destacada, galería, ficha del evento y publicación original.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "bloques",
+    "añadir bloque",
+    "lo que debes saber",
+    "frase destacada",
+    "cita",
+    "galería de fotos",
+    "ficha del evento",
+    "publicación original",
+    "linkedin",
+    "texto con formato"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Además del título, la entradilla, la foto y el texto, puedes añadir bloques. Solo salen los que la web sabe pintar, y cada uno se puede añadir una vez."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Con la entrada abierta, baja al final del texto y pulsa **\"Añadir bloque\"**. También puedes pulsar la tecla / cuando no estés escribiendo en un campo.",
+      "Se abre el menú **\"Bloques que la web sabe pintar\"**. Pulsa el que quieras.",
+      "Rellena el bloque. Cada bloque tiene arriba su nombre.",
+      "Para quitar un bloque, pulsa **\"Quitar\"** a la derecha de su nombre. Se vacía su contenido.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Editor de una entrada con el menú \"Bloques que la web sabe pintar\" abierto bajo el botón \"Añadir bloque (o pulsa /)\", mostrando las opciones con su explicación",
+     "src": "capturas/editor-2-4-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Los bloques",
+     "items": [
+      "**\"Lo que debes saber\"**: hasta 6 frases cortas en una caja. Cada frase es una línea; pulsa **\"+ Añadir otro párrafo\"** para la siguiente.",
+      "**\"Texto con formato\"**: subtítulos, listas, enlaces y citas. Al añadirlo, el texto de la entrada se escribe aquí en lugar de en el bloque **\"Texto\"**.",
+      "**\"Frase destacada\"**: una frase entre comillas y, debajo, **\"Nombre y cargo de quien lo dice\"**.",
+      "**\"Galería de fotos\"**: hasta 12 fotos debajo del texto. Pulsa **\"+ Añadir foto\"** y rellena **\"Foto (ruta o dirección https)\"** y **\"Qué se ve en la foto\"**. La ✕ quita la foto. La dirección de una foto de la biblioteca se copia con **\"Copiar dirección\"** en **\"Imágenes y PDF\"**.",
+      "**\"Ficha del evento\"**: fecha, lugar y quién organiza. Se escribe como texto, por ejemplo «20 de noviembre de 2026». En la web sale en la columna de la derecha. Si la dejas vacía no sale.",
+      "**\"Publicación original\"**: el enlace al post de LinkedIn u otra red. En la web sale como el botón **\"Ver la publicación original\"**."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Describe cada foto de la galería en **\"Qué se ve en la foto\"**: lo leen quienes no pueden ver la imagen y ayuda en Google."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2",
+      "editor.2.3",
+      "editor.2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.5",
+   "categoryId": "editor.2",
+   "title": "Encuadrar la portada de una noticia",
+   "subtitle": "Recortar la foto principal en 16:9 o ponerla completa con fondo desenfocado.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "encuadrar la portada",
+    "recortar foto",
+    "16:9",
+    "foto completa",
+    "portada",
+    "acercar",
+    "zoom",
+    "foto borrosa"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En la web, la portada de cada entrada se ve apaisada (16:9). Con **\"Encuadrar la portada\"** eliges qué parte de la foto se ve, o pones la foto entera con la misma foto desenfocada a los lados. El editor guarda una foto nueva y no toca la original."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "El botón solo sale en los modelos **\"Noticia\"** y **\"Artículo\"**, que tienen **\"Foto principal\"**. En **\"Vídeo\"** no hay portada que encuadrar.",
+      "El botón solo sale si la foto se ha elegido de la biblioteca o se ha subido. Si la foto es un nombre de fichero escrito a mano, súbela con **\"Subir nueva\"** primero."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre la entrada y, debajo de la foto, pulsa **\"Encuadrar la portada\"**.",
+      "Con **\"Encuadrar\"** marcado, arrastra la foto dentro del marco para colocarla y mueve **\"Acercar\"** para ampliarla.",
+      "Si no queda bien recortada, pulsa **\"Foto completa\"**: se ve la foto entera con la misma foto desenfocada a los lados.",
+      "Pulsa **\"Guardar encuadre\"**. Mientras guarda pone **\"Guardando…\"**. La foto principal pasa a ser la encuadrada.",
+      "Pulsa **\"Guardar\"** abajo para que la entrada guarde la portada nueva."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Bloque \"Foto principal\" con el encuadre abierto: botones \"Encuadrar\" y \"Foto completa\", la barra \"Acercar\", el marco 16:9 con la foto y los botones \"Guardar encuadre\" y \"Cancelar\"",
+     "src": "capturas/editor-2-5-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Avisos que puedes ver",
+     "items": [
+      "**\"La foto es pequeña para este encuadre: en la web puede verse borrosa.\"** Acerca menos, prueba **\"Foto completa\"** o usa otra foto más grande.",
+      "**\"Esta foto no se puede encuadrar desde la biblioteca. Súbela desde el ordenador y vuelve a probar.\"** Súbela con **\"Subir nueva\"** y repite.",
+      "Si vuelves a encuadrar en la misma sesión, se parte de la foto original, no de la ya recortada.",
+      "**\"Cancelar\"** cierra el encuadre sin cambiar nada."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Que la gente salga entera, con aire por arriba y sin cortar por abajo. Si no se consigue, mejor otra foto o **\"Foto completa\"**."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2",
+      "editor.2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.6",
+   "categoryId": "editor.2",
+   "title": "Revisar la entrada antes de publicar: Google y Repaso",
+   "subtitle": "Ver cómo saldrá en Google y repasar lo que falta con el estilo del blog.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/actualidad",
+   "estado": "borrador",
+   "palabrasClave": [
+    "google",
+    "repaso",
+    "seo",
+    "título en google",
+    "descripción",
+    "revisar",
+    "comprobar entrada"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "A la derecha del editor hay tres pestañas: **\"Ajustes\"**, **\"Google\"** y **\"Repaso\"**. Las dos últimas te ayudan a revisar la entrada antes de guardarla. No impiden guardar."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Pulsa la pestaña **\"Google\"**. Verás una vista aproximada del resultado en Google: la dirección, el título con « | NormaPro» al final y la descripción.",
+      "Debajo se cuentan las letras: el título debe caber en 60 y la descripción en 160. La descripción sale de la entradilla o, si no hay, del primer párrafo.",
+      "Pulsa la pestaña **\"Repaso\"**. Cada punto sale en verde con ✓ si está bien, o en rosa con **\"Revisar:\"** si falta algo.",
+      "Corrige lo que te marque y pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Editor de una entrada con la pestaña \"Repaso\" abierta: lista de puntos (Título claro, Entradilla, Foto principal, Pie de foto, Galería, Texto, Lo que debes saber, Temas), unos en verde con ✓ y alguno en rosa con \"Revisar:\"",
+     "src": "capturas/editor-2-6-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué mira el repaso",
+     "items": [
+      "**\"Título claro\"**: que haya título y que con « | NormaPro» no pase de 60 letras.",
+      "**\"Entradilla\"**: que exista y no pase de 400 letras. Es también la descripción en Google.",
+      "**\"Foto principal\"** (o **\"Vídeo de YouTube\"** en el modelo vídeo) y **\"Pie de foto\"**.",
+      "**\"Galería\"**: que todas las fotos tengan descripción.",
+      "**\"Texto\"**, **\"Lo que debes saber\"** (máximo 6 frases) y **\"Temas\"** (al menos uno, para los filtros de Actualidad)."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2",
+      "editor.2.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.7",
+   "categoryId": "editor.2",
+   "title": "Publicar un evento",
+   "subtitle": "Dar de alta un webinar o evento para que salga en la portada de la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/eventos",
+   "estado": "borrador",
+   "palabrasClave": [
+    "eventos",
+    "webinar",
+    "agenda",
+    "próximos eventos",
+    "fecha",
+    "hora",
+    "nuevo evento"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Eventos\"** se apuntan los webinars y eventos próximos. Salen en la portada de NormaPro y en la de Instituto, en la sección **\"Próximos webinars y eventos\"**, con el botón **\"Solicitar información\"**, que abre el formulario de contacto."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Publicar\"**, pulsa **\"Eventos\"**.",
+      "Pulsa **\"+ Añadir\"**. Se abre el formulario **\"Crear registro\"**.",
+      "Rellena **\"Título\"** y **\"Descripción\"**.",
+      "Elige la **\"Fecha\"** y escribe la **\"Hora\"**.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Eventos con el formulario \"Crear registro\" abierto: campos Título, Descripción, Fecha y Hora, y los botones \"Guardar\" y \"Cancelar\" abajo",
+     "src": "capturas/editor-2-7-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En la web solo salen los eventos con fecha de hoy en adelante, y como mucho los dos primeros. Los pasados desaparecen solos.",
+      "Si no hay ninguno próximo, la web dice **\"No hay eventos programados en este momento.\"**.",
+      "Para cambiar un evento, pulsa **\"Editar\"** en su fila. El botón **\"Eliminar\"** solo lo ven las personas con permiso de administrador.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Escribe siempre la hora, aunque sean las 00:00. Después de guardar, vuelve a abrir el evento y comprueba que la fecha y la hora son las que pusiste."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.8",
+   "categoryId": "editor.2",
+   "title": "Publicar un informe",
+   "subtitle": "Crear la ficha de un informe: portada, texto, índice y autores.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/informes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "informes",
+    "nuevo informe",
+    "portada del informe",
+    "índice",
+    "autores",
+    "texto descarga",
+    "categoría",
+    "prólogo"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Informes\"** se publican los informes de NormaPro. Salen en la página Informes de la web (store.normapro.es/informes), ordenados del más reciente al más antiguo, y cada uno tiene su página con el botón para pedirlo."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Publicar\"**, pulsa **\"Informes\"** y luego **\"+ Añadir\"**.",
+      "Rellena **\"Título\"** y **\"Slug\"** (la dirección del informe en la web, en minúsculas y con guiones).",
+      "Elige la **\"Categoría\"**. La lista se cambia en **\"Categorías\"**.",
+      "Elige la **\"Fecha\"**: ordena los informes en la web.",
+      "En **\"Texto descarga\"**, escribe la frase que acompaña al botón para pedir el informe.",
+      "En **\"Imagen de portada\"** (la del listado) y **\"Imagen del informe\"** (la de su página), pulsa **\"Elegir imagen\"** y escoge o sube la foto.",
+      "En **\"Contenido del informe\"**, escribe el texto de presentación. El editor permite títulos, negritas, listas y enlaces.",
+      "En **\"Índice\"**, pulsa **\"Añadir bloque del índice\"**, escribe el **\"Título del bloque\"** y sus **\"Puntos (uno por línea)\"**. **\"Eliminar bloque\"** lo quita.",
+      "En **\"Autores\"**, añade cada autor con su **\"Nombre\"**, **\"Empresa\"**, **\"Cargo\"** y la ruta de su foto.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Informes con el formulario \"Crear registro\" abierto, mostrando Título, Slug, Categoría, Fecha, Texto descarga y los campos de imagen con el botón \"Elegir imagen\"",
+     "src": "capturas/editor-2-8-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "El PDF del informe se sube aparte, cuando el informe ya está guardado. Lo explica la lección siguiente.",
+      "Si cambias el **\"Slug\"** de un informe ya publicado, cambia su dirección y los enlaces que ya se hayan compartido pueden dejar de funcionar.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.9",
+   "categoryId": "editor.2",
+   "title": "Subir el PDF de un informe",
+   "subtitle": "El PDF que se manda por correo a quien pide el informe.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/informes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "pdf",
+    "pdf del informe",
+    "subir pdf",
+    "descargar informe",
+    "cambiar el pdf",
+    "quitar pdf"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cuando alguien pide un informe en la web con **\"Descargar informe\"**, recibe el PDF por correo. El PDF no se enseña en la web. Si el informe no tiene PDF, esa persona recibe el enlace a la página del informe."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "El informe tiene que estar guardado. En un informe nuevo, guárdalo y vuelve a abrirlo con **\"Editar\"**.",
+      "El fichero tiene que ser un PDF."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre el informe con **\"Editar\"** y baja hasta el recuadro **\"PDF del informe\"**, debajo del formulario.",
+      "Pulsa **\"Subir PDF\"** (o **\"Cambiar el PDF\"** si ya tenía uno) y elige el fichero.",
+      "Espera a que desaparezca **\"Subiendo…\"**. Verás **\"PDF guardado. Quien pida el informe lo recibirá por correo.\"**.",
+      "Pulsa **\"Ver el PDF que se manda\"** para comprobar que es el correcto."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Parte baja de la pantalla Informes al editar un informe: recuadro \"PDF del informe\" con el enlace \"Ver el PDF que se manda\" y los botones \"Cambiar el PDF\" y \"Quitar\"",
+     "src": "capturas/editor-2-9-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "El PDF se guarda solo: no hace falta pulsar **\"Guardar\"**.",
+      "Sin PDF verás **\"Sin PDF: quien lo pide recibe el enlace a la página\"**.",
+      "**\"Quitar\"** pide confirmación y deja el informe sin PDF.",
+      "Si eliges un fichero que no es PDF, verás **\"Tiene que ser un PDF.\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.2.10",
+   "categoryId": "editor.2",
+   "title": "Añadir una aparición en prensa",
+   "subtitle": "Apuntar una noticia de un medio para la página Apariciones en prensa de Instituto.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/prensa",
+   "estado": "borrador",
+   "palabrasClave": [
+    "prensa",
+    "apariciones en prensa",
+    "medio",
+    "noticia en prensa",
+    "instituto",
+    "enlace a la noticia"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Prensa\"** se apuntan las noticias de otros medios que hablan de nosotros. Salen en la página **\"Apariciones en prensa\"** de la web de Instituto (inicie.normapro.es/apariciones-prensa), de la más reciente a la más antigua, cada una con el botón **\"Ver noticia\"**."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Publicar\"**, pulsa **\"Prensa\"** y luego **\"+ Añadir\"**.",
+      "Escribe el **\"Título\"** de la noticia.",
+      "En **\"Subtítulo (medio o resumen)\"**, pon el nombre del medio o una frase de resumen.",
+      "Pega en **\"Enlace a la noticia\"** la dirección completa, empezando por https://.",
+      "Elige la **\"Fecha\"**: ordena el listado de la web.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Prensa con el formulario \"Crear registro\" abierto: campos Título, \"Subtítulo (medio o resumen)\", \"Enlace a la noticia\" y Fecha",
+     "src": "capturas/editor-2-10-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Si no hay ninguna, la web dice **\"Todavía no hay apariciones publicadas.\"**.",
+      "El botón **\"Eliminar\"** solo lo ven las personas con permiso de administrador.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.1",
+   "categoryId": "editor.3",
+   "title": "Cómo se organiza el catálogo de soluciones",
+   "subtitle": "Qué es un ámbito, un sector, una solución y un pack, cómo se relacionan y dónde se ven en la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/soluciones",
+   "estado": "borrador",
+   "palabrasClave": [
+    "catálogo",
+    "soluciones",
+    "ámbitos",
+    "sectores",
+    "packs",
+    "ficha de solución",
+    "ficha de pack",
+    "menú soluciones",
+    "visión general"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Todo lo que la web enseña en **\"Soluciones\"** sale de las pantallas de esta sección del editor. Antes de tocar nada, conviene entender las piezas y cómo encajan. Esta lección no cambia nada: solo te sitúa."
+    },
+    {
+     "type": "image",
+     "alt": "Menú lateral del editor con los grupos \"Soluciones\" (Soluciones, Packs, Ámbitos, Sectores, Soluciones-Ámbitos, Soluciones-Ámbitos-Sectores) y \"Contenido de las soluciones\" (Beneficios, Problemas, Casos de uso, Características, FAQ) desplegados",
+     "src": "capturas/editor-3-1-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Las piezas",
+     "items": [
+      "**Ámbito**: la gran área de trabajo (por ejemplo, calidad o medio ambiente). Organiza todo lo demás. Se gestiona en **\"Ámbitos\"**.",
+      "**Sector**: el tipo de empresa al que va dirigida una oferta. Se gestiona en **\"Sectores\"**.",
+      "**Solución**: un producto concreto. Se crea una vez en **\"Soluciones\"** y ahí se escriben sus textos base.",
+      "**Solución por ámbito**: la solución dada de alta dentro de un ámbito. Es la ficha pública de esa solución en ese ámbito. Se gestiona en **\"Soluciones-Ámbitos\"**.",
+      "**Solución por ámbito y sector**: la misma ficha con textos pensados para un sector. Se gestiona en **\"Soluciones-Ámbitos-Sectores\"**.",
+      "**Pack**: un conjunto de soluciones que se vende junto, con su propia ficha. Pertenece a un ámbito y puede estar en varios sectores. Se gestiona en **\"Packs\"**.",
+      "**Listas de la ficha**: beneficios, características, casos de uso, preguntas frecuentes y problemas. Cada punto se escribe una vez en su pantalla (grupo **\"Contenido de las soluciones\"**) y se elige en qué fichas sale."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Cómo se relacionan",
+     "items": [
+      "Una solución solo aparece en un ámbito si tiene su fila en **\"Soluciones-Ámbitos\"** para ese ámbito.",
+      "Solo aparece en la página de un sector si tiene su fila en **\"Soluciones-Ámbitos-Sectores\"** para ese ámbito y ese sector.",
+      "Los textos se heredan: lo que dejes vacío en la ficha por sector se toma de la ficha por ámbito y, si también está vacío, de **\"Soluciones\"**. Así solo escribes lo que cambia.",
+      "Las listas no se heredan: cada nivel enseña solo los puntos que tenga elegidos. Una ficha por sector sin puntos propios sale sin listas, aunque la ficha por ámbito sí los tenga.",
+      "Un pack sale en las páginas del ámbito que elijas en su ficha y en las de los sectores con los que lo relaciones."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Dónde se ve en la web",
+     "items": [
+      "**Menú \"Soluciones\"** de la web: la lista **\"Elige tu ámbito\"** (sale de Ámbitos), **\"Elige tu sector\"** (sale de Sectores) y los packs destacados (se eligen en **\"Portada y destacados\"**).",
+      "**Página de un ámbito** (soluciones/nombre-del-ámbito): barra de ámbitos arriba, packs del ámbito a la izquierda y soluciones del ámbito a la derecha, agrupadas en carpetas.",
+      "**Página de un sector** (soluciones/ámbito/sector/nombre-del-sector): cabecera con imagen de fondo y textos del sector, logos de **\"Ya confían en nosotros\"**, el título **\"Productos para…\"** y, debajo, los packs y soluciones de ese sector.",
+      "**Ficha de solución** (soluciones/ámbito/dirección-de-la-solución): cabecera, problema, vídeo o imagen, solución, características, casos de uso, beneficios, preguntas frecuentes y cierre, con la caja de contacto a la derecha.",
+      "**Ficha de pack** (soluciones/ámbito/packs/dirección-del-pack): parecida a la de solución, con **\"Soluciones incluidas\"** y un bloque de consultoría."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Página pública de un ámbito en la web: barra de ámbitos arriba, columna \"Packs\" a la izquierda y columna \"Soluciones\" con carpetas desplegables a la derecha",
+     "src": "capturas/editor-3-1-2.webp"
+    },
+    {
+     "type": "section",
+     "title": "El orden en la web",
+     "items": [
+      "**Ámbitos**: se ordenan por su campo **\"Orden\"** (de menor a mayor; los que no tienen número van al final).",
+      "**Packs**: se ordenan por su campo **\"Orden\"**, que es el mismo orden que se arrastra en **\"Portada y destacados\"**.",
+      "**Soluciones**: no tienen orden manual. La web las agrupa sola por el nombre (por ejemplo, las que llevan una norma ISO o UNE van juntas en una carpeta) y las pone en orden alfabético.",
+      "**Categorías de pack**: tienen su propio **\"Orden\"** en **\"Categorías\"**."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Los cambios tardan unos 5 minutos en verse en la web, porque las fichas se guardan un rato en memoria (caché). Si no ves tu cambio, espera y recarga la página."
+    },
+    {
+     "type": "tip",
+     "text": "Orden de trabajo recomendado para algo nuevo: primero el ámbito y el sector (si no existen), después la solución en **\"Soluciones\"**, luego su fila en **\"Soluciones-Ámbitos\"** y, al final, los puntos de las listas."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.3",
+      "editor.3.4",
+      "editor.3.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.2",
+   "categoryId": "editor.3",
+   "title": "Elegir los puntos de una lista con «Guardar relaciones»",
+   "subtitle": "Cómo funciona el selector que une fichas con beneficios, características, preguntas, packs o sectores.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/soluciones-ambitos",
+   "estado": "borrador",
+   "palabrasClave": [
+    "relaciones",
+    "guardar relaciones",
+    "seleccionar",
+    "listas",
+    "beneficios",
+    "características",
+    "faq",
+    "asociar",
+    "vincular"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Muchas pantallas de esta sección tienen recuadros como **\"Beneficios relacionados\"** o **\"Packs relacionados\"**. Sirven para unir dos cosas del catálogo. Todos funcionan igual y tienen una regla importante: se guardan con su propio botón."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "La ficha tiene que existir. Si estás creando una nueva, el recuadro solo muestra un aviso como **\"Guarda la solución-ámbito primero para poder relacionarla con beneficios.\"**. Pulsa **\"Guardar\"**, vuelve a abrirla con **\"Editar\"** y ya podrás elegir.",
+      "El punto que quieres añadir tiene que existir en su pantalla (por ejemplo, el beneficio en **\"Beneficios\"**)."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre la ficha con **\"Editar\"** y busca el recuadro, por ejemplo **\"Beneficios relacionados\"**.",
+      "Pulsa el botón **\"Seleccionar beneficios\"** (el número de al lado indica cuántos hay elegidos).",
+      {
+       "text": "Escribe en **\"Buscar por nombre...\"** para filtrar y pulsa cada opción para marcarla. Las marcadas dicen **\"Seleccionado\"**; las demás, **\"Seleccionar\"**.",
+       "image": {
+        "alt": "Recuadro \"Beneficios relacionados\" abierto en una ficha de Soluciones-Ámbitos: buscador \"Buscar por nombre...\", opciones con \"Seleccionar\" y \"Seleccionado\", etiquetas de los elegidos con \"×\" y botón \"Guardar relaciones\"",
+        "src": "capturas/editor-3-2-1.webp"
+       }
+      },
+      "Para quitar uno, pulsa su etiqueta con **\"×\"** debajo del buscador, o desmárcalo en la lista.",
+      "Pulsa **\"Guardar relaciones\"**. Mientras guarda verás **\"Guardando relaciones...\"**; cuando vuelve a poner **\"Guardar relaciones\"**, ya está.",
+      "Pulsa **\"Ocultar selector\"** para plegar la lista."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "**\"Guardar relaciones\"** y **\"Guardar\"** son independientes. Si eliges puntos y pulsas **\"Guardar\"** sin haber pulsado antes **\"Guardar relaciones\"**, la ficha se cierra y la selección se pierde."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En los selectores de fichas por ámbito o por sector, cada opción empieza con números separados por guiones (por ejemplo, 12-3): el primero es la solución, el segundo el ámbito y el tercero, si lo hay, el sector. Si la ficha no tiene nombre propio, verás solo los números.",
+      "La relación es la misma vista desde los dos lados: elegir un beneficio en una ficha es lo mismo que elegir la ficha dentro del beneficio.",
+      "Si algo falla verás **\"No se pudieron guardar las relaciones.\"** o, si ha caducado la sesión, **\"No se pudieron guardar las relaciones: sesión expirada o sin permisos.\"**. Vuelve a entrar y repite.",
+      "Las listas no tienen orden manual: salen en el orden en que las devuelve el sistema."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Un punto de lista es compartido. Si cambias el texto de un beneficio, cambia en todas las fichas que lo usan. Si solo quieres cambiarlo en una, crea un beneficio nuevo y elígelo en esa ficha."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.4",
+      "editor.3.10",
+      "editor.3.14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.3",
+   "categoryId": "editor.3",
+   "title": "Soluciones: crear una solución y sus textos base",
+   "subtitle": "La ficha base de cada solución, que heredan sus fichas por ámbito y por sector.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/soluciones",
+   "estado": "borrador",
+   "palabrasClave": [
+    "soluciones",
+    "nueva solución",
+    "ficha de solución",
+    "textos base",
+    "apartados",
+    "ajustes",
+    "google",
+    "slug",
+    "icono",
+    "vídeo"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Soluciones\"** se crea cada solución una sola vez y se escriben sus textos base. Las fichas por ámbito y por sector usan estos textos en todo lo que ellas dejen vacío. Crear aquí una solución no la publica en ningún ámbito: para eso hay que darla de alta en **\"Soluciones-Ámbitos\"**."
+    },
+    {
+     "type": "steps",
+     "title": "Crear o editar una solución",
+     "items": [
+      "Abre **\"Soluciones\"** en el menú. Verás la tabla con las columnas **\"ID\"**, **\"Título\"** (el nombre interno) y **\"Acciones\"**.",
+      "Busca con **\"Buscar por ID o título...\"** y pulsa **\"Editar\"**, o pulsa **\"+ Añadir\"** para crear una.",
+      {
+       "text": "La ficha se escribe sobre una maqueta de la página, en el orden en que sale en la web: **\"Cabecera\"**, **\"Caja de contacto (columna derecha)\"**, **\"Problema\"**, **\"Vídeo o imagen\"**, **\"Solución\"**, **\"Características\"**, **\"Casos de uso\"**, **\"Beneficios\"**, **\"Preguntas frecuentes\"** y **\"Cierre de la página\"**.",
+       "image": {
+        "alt": "Pantalla Soluciones con una solución abierta en \"Editar\": a la izquierda la ficha por apartados (Cabecera, Caja de contacto, Problema…); a la derecha el panel con las pestañas \"Apartados\", \"Ajustes\" y \"Google\", en \"Apartados\" con el estado de cada uno",
+        "src": "capturas/editor-3-3-1.webp"
+       }
+      },
+      "Haz clic en cada texto gris y escribe encima. Los textos grises de ejemplo no se guardan.",
+      "En la pestaña **\"Ajustes\"** del panel derecho rellena **\"Nombre\"**, **\"Slug\"**, **\"Ícono\"** y **\"Título web\"**.",
+      "Pulsa **\"Guardar\"**. La ficha se cierra y vuelves a la tabla. **\"Cancelar\"** cierra sin guardar."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "El panel de la derecha",
+     "items": [
+      "**\"Apartados\"**: lista cada apartado con su estado (**\"Completo\"**, **\"Le falta algo\"**, **\"Vacío\"** o **\"Solo lista\"**). Pulsa uno para ir a él. Debajo, **\"Dónde sale en la web\"**.",
+      "**\"Ajustes\"**: los datos que no se ven como texto de la ficha.",
+      "**\"Google\"**: una vista previa de cómo saldría en el buscador, con el aviso **\"Título: N de 60 letras.\"** y **\"Descripción: N de 160 letras.\"**. Si te pasas, el número se pone en rojo."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué es cada campo",
+     "items": [
+      "**\"Nombre\"**: nombre interno. Es el que sale en la tabla, en las listas de soluciones de la web y en las migas de pan.",
+      "**\"Slug\"**: la última parte de la dirección de la ficha. Si lo dejas vacío al crear, se genera a partir del nombre. Cambiarlo cambia la dirección pública y rompe los enlaces antiguos.",
+      "**\"Ícono\"**: no es una imagen. Es un nombre de icono de dos palabras, por ejemplo fas fa-shield-halved. Si queda vacío o mal escrito, la web pinta «?».",
+      "**\"Título web\"**: el título para Google y la pestaña del navegador. Si está vacío, se usa el título de la cabecera con «| NormaPro». La descripción para Google es el subtítulo.",
+      "**\"Vídeo o imagen\"**: pega el enlace en **\"Pega el enlace de YouTube o la dirección de la imagen\"** y elige el tipo: **\"Vídeo de YouTube\"** o **\"Imagen\"**. Los enlaces youtu.be y shorts no se ven: usa la dirección con watch?v= o embed/.",
+      "**\"Caja de contacto\"**: la frase de la caja y el texto del botón. Si dejas el botón vacío, dice «Solicita un diagnóstico gratuito». El mismo botón sale en el cierre de la página."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "El recuadro **\"Problemas relacionados\"** de esta pantalla se guarda, pero hoy la web no pinta la lista de problemas de una solución. Los puntos de características, casos de uso, beneficios y preguntas no se eligen aquí: se eligen por ámbito (ver la lección de listas)."
+    },
+    {
+     "type": "section",
+     "title": "Borrar una solución",
+     "items": [
+      "El botón **\"Eliminar\"** solo lo ve un administrador.",
+      "Pide confirmación: **\"Vas a eliminar esta solución. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Escribe aquí los textos que valen para todos los ámbitos. En **\"Soluciones-Ámbitos\"** rellena solo lo que deba cambiar en un ámbito concreto."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.1",
+      "editor.3.4",
+      "editor.3.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.4",
+   "categoryId": "editor.3",
+   "title": "Soluciones-Ámbitos: publicar una solución en un ámbito",
+   "subtitle": "Dar de alta una solución en un ámbito, ajustar sus textos y elegir sus listas.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/soluciones-ambitos",
+   "estado": "borrador",
+   "palabrasClave": [
+    "soluciones-ámbitos",
+    "solución por ámbito",
+    "publicar solución",
+    "ficha pública",
+    "dar de alta",
+    "beneficios",
+    "faq",
+    "características"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada fila de **\"Soluciones-Ámbitos\"** es una solución dentro de un ámbito. Es la ficha que la gente ve en la web en soluciones/ámbito/dirección-de-la-solución. Si una solución no tiene fila aquí, no sale en ese ámbito."
+    },
+    {
+     "type": "steps",
+     "title": "Dar de alta una solución en un ámbito",
+     "items": [
+      "Abre **\"Soluciones-Ámbitos\"** y pulsa **\"+ Añadir\"**. Se abre el formulario **\"Crear registro\"**.",
+      "Elige la **\"Solución\"** y el **\"Ámbito\"** en sus desplegables.",
+      "Rellena solo los textos que deban ser distintos de los de **\"Soluciones\"**. Lo que dejes vacío se toma de la solución base.",
+      "Pulsa **\"Guardar\"**. Vuelves a la tabla; en la columna **\"ID\"** verás dos números, el de la solución y el del ámbito (por ejemplo, 12-3).",
+      {
+       "text": "Pulsa **\"Editar\"** en la fila nueva. Al final del formulario están los recuadros de listas: **\"Beneficios relacionados\"**, **\"Características relacionadas\"**, **\"Casos de uso relacionados\"**, **\"Clientes relacionados\"**, **\"FAQ relacionadas\"** y **\"Problemas relacionados\"**.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Soluciones-Ámbitos desplazado hasta el final: desplegables \"Solución\" y \"Ámbito\" bloqueados arriba y, abajo, los recuadros \"Beneficios relacionados\", \"Características relacionadas\" y siguientes, con los botones \"Guardar\" y \"Cancelar\"",
+        "src": "capturas/editor-3-4-1.webp"
+       }
+      },
+      "Elige los puntos de cada lista y pulsa **\"Guardar relaciones\"** en cada recuadro antes de pulsar **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué se ve de cada campo en la web",
+     "items": [
+      "**\"Nombre\"**: el nombre en la lista de soluciones del ámbito y en las migas de pan. No sale en la propia ficha.",
+      "**\"Título\"** y **\"Subtítulo\"**: la cabecera de la ficha. El subtítulo es también la descripción para Google.",
+      "**\"Ícono\"**: el icono de la tarjeta en la lista. Dos palabras, por ejemplo fas fa-shield-halved.",
+      "**\"Slug\"**: la dirección de la ficha. Si lo dejas vacío, usa el de la solución base.",
+      "Pares **\"Título de…\"** y **\"Texto bajo el título de…\"**: cada bloque de la ficha (problema, solución, características, casos de uso, beneficios).",
+      "**\"Título del primer CTA\"**: el texto del botón de contacto. **\"Texto bajo el título del primer CTA\"**: la frase de la caja de la derecha.",
+      "**\"Título del segundo CTA\"** y su texto: el cierre de la página. Su botón repite el del primer CTA.",
+      "El bloque de beneficios entero solo sale si la ficha tiene al menos un beneficio elegido. Las preguntas frecuentes salen bajo el título «No te quedes con dudas» solo si hay alguna."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "No cambies la solución ni el ámbito de una ficha guardada: al editar, los dos desplegables salen bloqueados con **\"Solo se puede indicar al crear el registro.\"**. Y si creas una ficha con una pareja solución + ámbito que ya existe, no se crea otra: se sobrescribe la existente con lo que hayas escrito."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "La lista **\"Clientes relacionados\"** se guarda, pero no hemos encontrado que la web la muestre en la ficha.",
+      "Las listas de problemas se guardan, pero hoy la ficha de solución de la web no las pinta.",
+      "Los saltos de línea dentro de un texto no se ven en la web: cada texto sale como un solo párrafo.",
+      "**\"Eliminar\"** solo lo ve un administrador. Quita la solución de ese ámbito tras confirmar **\"Vas a eliminar esta solución-ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.3",
+      "editor.3.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.5",
+   "categoryId": "editor.3",
+   "title": "Soluciones-Ámbitos-Sectores: adaptar una solución a un sector",
+   "subtitle": "Que una solución salga en la página de un sector, con textos propios si hace falta.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/soluciones-ambitos-sectores",
+   "estado": "borrador",
+   "palabrasClave": [
+    "soluciones-ámbitos-sectores",
+    "solución por sector",
+    "sector",
+    "página de sector",
+    "textos por sector",
+    "herencia"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada fila de **\"Soluciones-Ámbitos-Sectores\"** es una solución para un ámbito y un sector concretos. Hace que la solución aparezca en la página de ese sector y da a su ficha (soluciones/ámbito/sector/sector/dirección) textos propios."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Soluciones-Ámbitos-Sectores\"** y pulsa **\"+ Añadir\"**.",
+      {
+       "text": "Elige **\"Solución\"**, **\"Ámbito\"** y **\"Sector\"**.",
+       "image": {
+        "alt": "Formulario \"Crear registro\" de Soluciones-Ámbitos-Sectores con los desplegables \"Solución\", \"Ámbito\" y \"Sector\" arriba y el aviso \"Guarda la solución-ámbito-sector primero…\" en los recuadros de listas",
+        "src": "capturas/editor-3-5-1.webp"
+       }
+      },
+      "Escribe solo lo que cambia para ese sector. Lo vacío se toma de la ficha por ámbito y, si también está vacío, de la solución base.",
+      "Pulsa **\"Guardar\"**. En la columna **\"ID\"** verás tres números: solución, ámbito y sector.",
+      "Vuelve a abrirla con **\"Editar\"** y elige sus listas (beneficios, características, casos de uso, clientes, FAQ y problemas). Pulsa **\"Guardar relaciones\"** en cada recuadro."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Las listas no se heredan. Si la ficha por sector no tiene puntos propios, sale sin características, beneficios ni preguntas aunque la ficha por ámbito sí los tenga. Elígelos también aquí."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Los campos son los mismos que en **\"Soluciones-Ámbitos\"** y se ven en el mismo sitio de la ficha.",
+      "**\"Frase de cierre\"**: hoy la web no la muestra.",
+      "**\"Identificador del chatbot (técnico, no tocar)\"**: déjalo como está.",
+      "Igual que en Soluciones-Ámbitos: no se puede cambiar la solución, el ámbito ni el sector de una ficha guardada, y crear una combinación que ya existe sobrescribe la existente.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar esta solución-ámbito-sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.4",
+      "editor.3.8",
+      "editor.3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.6",
+   "categoryId": "editor.3",
+   "title": "Packs: crear y editar la ficha de un pack",
+   "subtitle": "Textos de la ficha, soluciones que incluye, ámbito, categoría, icono y orden.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/packs",
+   "estado": "borrador",
+   "palabrasClave": [
+    "packs",
+    "ficha de pack",
+    "soluciones incluidas",
+    "consultoría",
+    "icono del pack",
+    "categoría",
+    "orden",
+    "descripción corta"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Un pack agrupa varias soluciones y tiene su propia ficha en la web (soluciones/ámbito/packs/dirección-del-pack). También sale como tarjeta en la página de su ámbito, en las de sus sectores y en la portada."
+    },
+    {
+     "type": "steps",
+     "title": "Crear o editar un pack",
+     "items": [
+      "Abre **\"Packs\"**. Pulsa **\"Editar\"** en un pack o **\"+ Añadir\"** para crear uno.",
+      {
+       "text": "Escribe sobre la ficha, apartado por apartado: **\"Cabecera\"** (el nombre del pack es el título), **\"Problema\"**, **\"Vídeo o imagen\"**, **\"Solución\"**, **\"Características\"**, **\"Casos de uso\"**, **\"Beneficios\"**, **\"Soluciones incluidas\"**, **\"Consultoría\"**, **\"Caja de contacto\"**, **\"Preguntas frecuentes\"**, **\"Cierre de la página\"** y **\"Frase de cierre\"**.",
+       "image": {
+        "alt": "Pantalla Packs con un pack abierto en \"Editar\": ficha por apartados a la izquierda, con el recuadro \"Soluciones relacionadas\" visible en \"Soluciones incluidas\", y panel derecho en la pestaña \"Ajustes\"",
+        "src": "capturas/editor-3-6-1.webp"
+       }
+      },
+      "En la pestaña **\"Ajustes\"** rellena **\"Categoría\"**, **\"Ámbito\"**, **\"Orden\"**, **\"Slug\"**, **\"Icono\"**, **\"Descripción corta\"**, **\"Descripción destacada\"**, **\"Título\"** y **\"Título web\"**. Ahí también está **\"Sectores relacionados\"**.",
+      "Pulsa **\"Guardar\"**.",
+      "Si es nuevo, vuelve a abrirlo con **\"Editar\"** para elegir sus listas: características, casos de uso, beneficios, soluciones, FAQ y sectores. Pulsa **\"Guardar relaciones\"** en cada recuadro."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué se ve de cada ajuste",
+     "items": [
+      "**\"Ámbito\"**: en qué ámbito sale el pack y qué dirección tiene su ficha.",
+      "**\"Categoría\"**: la pestaña de la portada en la que sale. Las categorías se cambian en **\"Categorías\"**.",
+      "**\"Orden\"**: la posición del pack en la portada y en los listados (de menor a mayor). Es el mismo orden que se arrastra en **\"Portada y destacados\"**.",
+      "**\"Descripción corta\"**: el texto de la tarjeta del pack en los listados. También sirve de descripción para Google si falta el subtítulo.",
+      "**\"Icono\"**: la imagen de las tarjetas. No lo dejes vacío: la web no tiene icono de respaldo y se ve roto.",
+      "**\"Título\"**: no sale en la ficha; solo va a Google y a la pestaña del navegador cuando **\"Título web\"** está vacío.",
+      "**\"Sectores relacionados\"**: en qué páginas de sector sale el pack."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Apartados que solo salen si tienen contenido",
+     "items": [
+      "**\"Problema\"** y **\"Consultoría\"**: sin título, no salen.",
+      "**\"Vídeo o imagen\"**: sin dirección, no sale.",
+      "**\"Beneficios\"** y **\"Preguntas frecuentes\"**: sin puntos elegidos, no salen.",
+      "**\"Soluciones incluidas\"**: salen con su icono y enlazan a su ficha en el ámbito del pack. Si una solución no está dada de alta en ese ámbito, su enlace lleva a la portada.",
+      "**\"Frase de cierre\"**: se guarda, pero hoy la web no la pinta."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Para el icono puedes usar **\"Elegir imagen\"** y **\"Subir nueva\"**, pero hoy la subida de imágenes da error en producción y la tiene que arreglar el equipo técnico. Mientras tanto, elige una imagen que ya esté en la biblioteca o escribe el nombre de un fichero que ya esté en la web."
+    },
+    {
+     "type": "section",
+     "title": "Borrar un pack",
+     "items": [
+      "**\"Eliminar\"** solo lo ve un administrador.",
+      "Pide confirmar **\"Vas a eliminar este pack. Esta acción no se puede deshacer. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.9",
+      "editor.3.2",
+      "editor.3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.7",
+   "categoryId": "editor.3",
+   "title": "Ámbitos: las grandes áreas del catálogo",
+   "subtitle": "Crear un ámbito, cambiar su nombre y decidir el orden en el menú y en la barra de ámbitos.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/ambitos",
+   "estado": "borrador",
+   "palabrasClave": [
+    "ámbitos",
+    "orden",
+    "menú soluciones",
+    "elige tu ámbito",
+    "barra de ámbitos",
+    "más ámbitos",
+    "texto web"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Los ámbitos son las grandes áreas del catálogo. Salen en el menú **\"Soluciones\"** de la web, en **\"Elige tu ámbito\"**, y en la barra de ámbitos de las páginas de soluciones."
+    },
+    {
+     "type": "steps",
+     "title": "Crear o editar un ámbito",
+     "items": [
+      "Abre **\"Ámbitos\"** y pulsa **\"+ Añadir\"** o **\"Editar\"** en uno.",
+      {
+       "text": "Rellena el formulario: **\"Nombre\"**, **\"Texto web\"**, **\"Prefijo\"**, **\"Slug\"** y **\"Orden\"**.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Ámbitos con los campos \"Nombre\", \"Texto web\", \"Prefijo\", \"Slug\" y \"Orden\" y sus textos de ayuda en gris",
+        "src": "capturas/editor-3-7-1.webp"
+       }
+      },
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué es cada campo",
+     "items": [
+      "**\"Nombre\"**: el que sale en el menú, en la barra de ámbitos y en la pestaña del navegador.",
+      "**\"Texto web\"**: no sale en la página; va a Google como descripción del ámbito (salvo que el ámbito tenga una fijada en el código de la web).",
+      "**\"Prefijo\"**: hoy la web no lo muestra.",
+      "**\"Slug\"**: la parte de la dirección del ámbito (soluciones/slug). Cambiarlo cambia la dirección de todas sus fichas.",
+      "**\"Orden\"**: la posición en el menú y en la barra, de menor a mayor. Los ámbitos sin número van al final."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "La barra de ámbitos enseña cinco a la vista; el resto va al botón **\"Más ámbitos (N)\"**. Usa el orden para que los importantes queden delante.",
+      "Un ámbito nuevo sale aunque todavía no tenga soluciones; las soluciones se le añaden en **\"Soluciones-Ámbitos\"** y los packs eligiéndolo en su ficha.",
+      "**\"Eliminar\"** solo lo ve un administrador y avisa: **\"Vas a eliminar este ámbito. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**. No borres un ámbito que tenga soluciones o packs sin hablarlo antes con el equipo técnico."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.1",
+      "editor.3.4",
+      "editor.3.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.8",
+   "categoryId": "editor.3",
+   "title": "Sectores: la página de cada tipo de empresa",
+   "subtitle": "Cabecera del sector, imagen de fondo, packs y clientes que salen en su página.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/sectores",
+   "estado": "borrador",
+   "palabrasClave": [
+    "sectores",
+    "página de sector",
+    "imagen de fondo",
+    "prefijo",
+    "ya confían en nosotros",
+    "productos para",
+    "elige tu sector"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada sector tiene su página en la web (soluciones/ámbito/sector/nombre-del-sector) y sale en **\"Elige tu sector\"** del menú **\"Soluciones\"**. Aquí se escriben su cabecera y se eligen los packs y clientes que muestra."
+    },
+    {
+     "type": "steps",
+     "title": "Crear o editar un sector",
+     "items": [
+      "Abre **\"Sectores\"** y pulsa **\"+ Añadir\"** o **\"Editar\"**.",
+      "Rellena **\"Nombre\"**, **\"Prefijo\"**, **\"Slug\"**, **\"Descripción web\"**, **\"Título web\"** e **\"Imagen de fondo\"**.",
+      "Pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirlo con **\"Editar\"** y, al final, elige los packs en **\"Packs relacionados\"** y los clientes en **\"Clientes relacionados\"**. Pulsa **\"Guardar relaciones\"** en cada recuadro.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Sectores con el campo \"Imagen de fondo\" (botón \"Elegir imagen\") y, debajo, los recuadros \"Packs relacionados\" y \"Clientes relacionados\"",
+        "src": "capturas/editor-3-8-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué se ve de cada campo",
+     "items": [
+      "**\"Título web\"**: el titular grande de la cabecera del sector.",
+      "**\"Descripción web\"**: el texto bajo el titular.",
+      "**\"Imagen de fondo\"**: la foto de la cabecera. Elígela con **\"Elegir imagen\"** o escribe el nombre de un fichero que ya esté en la web.",
+      "**\"Prefijo\"**: completa el título **\"Productos para <prefijo> <título web>\"** (por ejemplo, «los» o «el»). Si falta, la frase queda incompleta.",
+      "**\"Texto web\"**: hoy la web no lo muestra.",
+      "**\"Packs relacionados\"**: los packs que salen en la página del sector.",
+      "**\"Clientes relacionados\"**: salen primero en **\"Ya confían en nosotros\"**; el resto de logos se completa con otros clientes al azar."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "La imagen de fondo se puede subir con **\"Subir nueva\"**, pero hoy la subida de imágenes da error en producción y la tiene que arreglar el equipo técnico. Usa una imagen que ya esté en la biblioteca."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Las soluciones de la página del sector no se eligen aquí: se dan de alta en **\"Soluciones-Ámbitos-Sectores\"**.",
+      "Los sectores no tienen campo de orden.",
+      "**\"Eliminar\"** solo lo ve un administrador y avisa: **\"Vas a eliminar este sector. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.5",
+      "editor.3.6",
+      "editor.3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.9",
+   "categoryId": "editor.3",
+   "title": "Categorías: las pestañas de packs de la portada",
+   "subtitle": "Añadir, renombrar, ordenar o quitar categorías de pack y de informe.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/categorías",
+   "estado": "borrador",
+   "palabrasClave": [
+    "categorías",
+    "categorías de pack",
+    "categorías de informe",
+    "pestañas portada",
+    "orden"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "**\"Categorías\"** reúne dos listas cerradas: **\"Categorías de pack\"**, que son las pestañas de la sección de soluciones de la portada, y **\"Categorías de informe\"**, que usan los informes. Cada pack elige la suya en su ficha."
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Categorías con los dos bloques \"Categorías de pack\" y \"Categorías de informe\": filas con los campos \"Nombre\" y \"Orden\", botón \"Guardar\" y, abajo, el campo \"Nombre de la nueva\" con el botón \"Añadir\"",
+     "src": "capturas/editor-3-9-1.webp"
+    },
+    {
+     "type": "steps",
+     "title": "Añadir una categoría",
+     "items": [
+      "Abre **\"Categorías\"** (grupo **\"Listas y legal\"** del menú).",
+      "En el bloque que toque, escribe en **\"Nombre de la nueva\"**.",
+      "Pulsa **\"Añadir\"**. Verás **\"Añadida.\"** y la categoría al final de la lista."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Renombrar u ordenar",
+     "items": [
+      "Cambia el nombre o el número de **\"Orden\"** en la fila.",
+      "Pulsa **\"Guardar\"** en esa misma fila (solo se activa si has cambiado algo). Verás **\"Guardado.\"**."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "La portada pinta una pestaña **\"Todos\"** y una por cada categoría que tenga al menos un pack. Una categoría sin packs no sale.",
+      "Escribe los nombres con sus mayúsculas y tildes: la web los pinta tal cual.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar «nombre». ¿Continuar?\"**.",
+      "Si algo falla, verás el aviso en rojo, por ejemplo **\"No se pudo conectar con la API.\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.6",
+      "editor.3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.10",
+   "categoryId": "editor.3",
+   "title": "Beneficios: la lista «lo que ganas» de cada ficha",
+   "subtitle": "Escribir un beneficio y elegir en qué fichas de solución y de pack sale.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/beneficios",
+   "estado": "borrador",
+   "palabrasClave": [
+    "beneficios",
+    "lista de beneficios",
+    "ficha de solución",
+    "ficha de pack",
+    "relacionar"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada beneficio es un punto de la lista del apartado **\"Beneficios\"** de las fichas de solución y de pack. Se escribe una vez y se elige en qué fichas sale."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Beneficios\"** (grupo **\"Contenido de las soluciones\"**) y pulsa **\"+ Añadir\"**.",
+      "Escribe el texto en **\"Nombre\"** y pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirlo con **\"Editar\"**. Elige dónde sale en **\"Packs relacionados\"**, **\"Soluciones-Ámbitos asociadas\"** y **\"Soluciones-Ámbitos-Sectores asociadas\"**, y pulsa **\"Guardar relaciones\"** en cada uno.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Beneficios con el campo \"Nombre\" y los recuadros \"Packs relacionados\", \"Soluciones-Ámbitos asociadas\" y \"Soluciones-Ámbitos-Sectores asociadas\"",
+        "src": "capturas/editor-3-10-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En la ficha, el apartado de beneficios entero solo sale si hay al menos un beneficio elegido.",
+      "Cambiar el texto de un beneficio lo cambia en todas las fichas donde sale.",
+      "**\"Eliminar\"** solo lo ve un administrador y avisa: **\"Vas a eliminar este beneficio. Esta acción no se puede deshacer y afectará a los recursos asociados. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.13",
+      "editor.3.12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.11",
+   "categoryId": "editor.3",
+   "title": "Problemas: la lista que hoy no se ve",
+   "subtitle": "Qué guarda esta pantalla y por qué sus puntos no salen todavía en la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/problemas",
+   "estado": "borrador",
+   "palabrasClave": [
+    "problemas",
+    "lista de problemas",
+    "relacionar",
+    "no se ve"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "**\"Problemas\"** guarda puntos que describen lo que le pasa al cliente y los une a soluciones. Funciona como las demás listas, pero hoy la ficha de solución de la web no pinta esta lista."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Problemas\"** y pulsa **\"+ Añadir\"**.",
+      "Escribe el texto en **\"Problema\"** y pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirlo con **\"Editar\"** y elige en **\"Soluciones relacionadas\"**, **\"Soluciones-Ámbitos asociadas\"** y **\"Soluciones-Ámbitos-Sectores asociadas\"**. Pulsa **\"Guardar relaciones\"** en cada uno.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Problemas con el campo \"Problema\", su ayuda \"Hoy la ficha de solución de la web no pinta esta lista.\" y los recuadros de soluciones relacionadas",
+        "src": "capturas/editor-3-11-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "No confundas esta lista con el apartado **\"Problema\"** de la ficha. El título y el texto del problema que sí se ven en la web se escriben en la propia ficha de la solución o del pack."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Los packs no tienen lista de problemas.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar este problema. Esta acción no se puede deshacer. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.4",
+      "editor.3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.12",
+   "categoryId": "editor.3",
+   "title": "Casos de uso: para quién es cada solución",
+   "subtitle": "Escribir un caso de uso y elegir en qué fichas sale.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/casos-de-uso",
+   "estado": "borrador",
+   "palabrasClave": [
+    "casos de uso",
+    "para quién es",
+    "lista",
+    "ficha de solución",
+    "ficha de pack"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada caso de uso es un punto de la lista del apartado **\"Casos de uso\"** de las fichas de solución y de pack. El título y el texto de ese apartado se escriben en la ficha; los puntos, aquí."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Casos de uso\"** y pulsa **\"+ Añadir\"**.",
+      "Escribe el texto en **\"Caso de uso\"** y pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirlo con **\"Editar\"** y elige en **\"Packs relacionados\"**, **\"Soluciones-Ámbitos asociadas\"** y **\"Soluciones-Ámbitos-Sectores asociadas\"**. Pulsa **\"Guardar relaciones\"** en cada uno.",
+       "image": {
+        "alt": "Pantalla Casos de uso en modo listado con la tabla \"ID\", \"Título\" y \"Acciones\", el buscador \"Buscar por ID o título...\" y el botón \"+ Añadir\"",
+        "src": "capturas/editor-3-12-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Los puntos salen como una lista de viñetas bajo el título del apartado.",
+      "Cambiar el texto lo cambia en todas las fichas donde sale.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar este caso de uso. Esta acción no se puede deshacer. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.13",
+      "editor.3.10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.13",
+   "categoryId": "editor.3",
+   "title": "Características: qué incluye cada solución",
+   "subtitle": "Escribir una característica y elegir en qué fichas sale.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/caracteristicas",
+   "estado": "borrador",
+   "palabrasClave": [
+    "características",
+    "qué incluye",
+    "lista",
+    "ficha de solución",
+    "ficha de pack"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada característica es un punto de la lista del apartado **\"Características\"** de las fichas de solución y de pack."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Características\"** y pulsa **\"+ Añadir\"**.",
+      "Escribe el texto en **\"Característica\"** y pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirla con **\"Editar\"** y elige en **\"Packs relacionados\"**, **\"Soluciones-Ámbitos asociadas\"** y **\"Soluciones-Ámbitos-Sectores asociadas\"**. Pulsa **\"Guardar relaciones\"** en cada uno.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de Características con el campo \"Característica\" relleno y el recuadro \"Soluciones-Ámbitos asociadas\" abierto, con opciones que empiezan por números como 12-3",
+        "src": "capturas/editor-3-13-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Los puntos salen como una lista de viñetas bajo el título del apartado.",
+      "Cambiar el texto lo cambia en todas las fichas donde sale.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar esta característica. Esta acción no se puede deshacer. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.12",
+      "editor.3.14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.3.14",
+   "categoryId": "editor.3",
+   "title": "FAQ: las preguntas frecuentes de cada ficha",
+   "subtitle": "Escribir una pregunta con su respuesta y elegir en qué fichas sale.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/faq",
+   "estado": "borrador",
+   "palabrasClave": [
+    "faq",
+    "preguntas frecuentes",
+    "no te quedes con dudas",
+    "pregunta",
+    "respuesta",
+    "google"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Las preguntas frecuentes salen al final de las fichas de solución y de pack, en el apartado «No te quedes con dudas», como un desplegable. También se envían a Google como preguntas y respuestas de la página."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"FAQ\"** y pulsa **\"+ Añadir\"**. En la tabla, la columna **\"Título\"** muestra la pregunta.",
+      "Escribe **\"Pregunta\"** y **\"Respuesta\"** y pulsa **\"Guardar\"**.",
+      {
+       "text": "Vuelve a abrirla con **\"Editar\"** y elige en **\"Packs relacionados\"**, **\"Soluciones-Ámbitos asociadas\"** y **\"Soluciones-Ámbitos-Sectores asociadas\"**. Pulsa **\"Guardar relaciones\"** en cada uno.",
+       "image": {
+        "alt": "Formulario \"Editar registro\" de FAQ con los campos \"Pregunta\" y \"Respuesta\" rellenos y, debajo, los recuadros \"Packs relacionados\", \"Soluciones-Ámbitos asociadas\" y \"Soluciones-Ámbitos-Sectores asociadas\"",
+        "src": "capturas/editor-3-14-1.webp"
+       }
+      }
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Si una ficha no tiene ninguna pregunta elegida, el apartado no sale.",
+      "La respuesta es texto sin formato: no admite negritas ni enlaces.",
+      "Cambiar una pregunta la cambia en todas las fichas donde sale.",
+      "**\"Eliminar\"** solo lo ve un administrador y pide confirmar **\"Vas a eliminar esta FAQ. Esta acción no se puede deshacer. ¿Continuar?\"**."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Escribe preguntas como las haría un cliente y respuestas cortas que se entiendan solas: así también ayudan a que Google muestre la ficha."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.3.2",
+      "editor.3.4",
+      "editor.3.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.1",
+   "categoryId": "editor.4",
+   "title": "Dar de alta una aplicación",
+   "subtitle": "Crear la ficha de una aplicación antes de montar su página.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones",
+   "estado": "borrador",
+   "palabrasClave": [
+    "aplicaciones",
+    "nueva aplicación",
+    "icono",
+    "slug",
+    "orden",
+    "ficha de aplicación",
+    "editar contenido"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada aplicación tiene dos partes: la ficha (nombre, icono, descripción) y su página, que se monta con bloques. La ficha sale en las tarjetas de aplicaciones de la portada, en el menú y en el buscador de la web; la página está en store.normapro.es/aplicaciones/ y su slug."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Productos\"**, pulsa **\"Aplicaciones\"** y luego **\"+ Añadir\"**.",
+      "Escribe el **\"Título\"** (el nombre de la aplicación).",
+      "Escribe el **\"Slug\"**: la última parte de la dirección de su página, en minúsculas y con guiones.",
+      "En **\"Icono\"**, pulsa **\"Elegir imagen\"** y escoge o sube el icono.",
+      "Escribe la **\"Descripción\"**: una frase corta para la tarjeta.",
+      "En **\"Orden\"**, pon un número: las aplicaciones salen de menor a mayor.",
+      "Pulsa **\"Guardar\"**.",
+      "Para montar su página, vuelve a abrirla con **\"Editar\"** y pulsa **\"Editar contenido\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Aplicaciones con el formulario \"Editar registro\" de una aplicación: campos Título, Slug, Icono (con \"Elegir imagen\"), Descripción y Orden, y el botón \"Editar contenido\" sobre \"Guardar\" y \"Cancelar\"",
+     "src": "capturas/editor-4-1-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "warning",
+     "text": "No dejes el **\"Icono\"** vacío: la web no tiene icono de respaldo y la tarjeta se ve rota."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En una aplicación nueva, **\"Editar contenido\"** avisa: **\"Primero crea y guarda la aplicación. Luego podrás editar su contenido.\"**.",
+      "**\"Editar contenido\"** te lleva a otra pantalla sin guardar el formulario: guarda antes lo que hayas cambiado.",
+      "Si cambias el **\"Slug\"** de una aplicación publicada, su dirección cambia y los enlaces antiguos dejan de llevar a ella.",
+      "El botón **\"Eliminar\"** solo lo ven las personas con permiso de administrador. Al eliminar una aplicación se pierde también su página.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.4",
+      "editor.4.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.2",
+   "categoryId": "editor.4",
+   "title": "Dar de alta una consultoría",
+   "subtitle": "Crear la ficha de una consultoría antes de montar su página.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/consultorias",
+   "estado": "borrador",
+   "palabrasClave": [
+    "consultorías",
+    "nueva consultoría",
+    "icono",
+    "slug",
+    "programas de consultoría",
+    "instituto",
+    "editar contenido"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Las consultorías funcionan igual que las aplicaciones: una ficha y una página con bloques. La página está en store.normapro.es/consultorias/ y su slug. Las fichas salen también en el menú **\"Consultoría\"** y en la sección **\"Programas de consultoría\"** de la portada de Instituto."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Productos\"**, pulsa **\"Consultorías\"** y luego **\"+ Añadir\"**.",
+      "Escribe el **\"Título\"**, el **\"Slug\"** y la **\"Descripción\"**.",
+      "En **\"Icono\"**, pulsa **\"Elegir imagen\"** y escoge o sube el icono.",
+      "Pulsa **\"Guardar\"**.",
+      "Para montar su página, vuelve a abrirla con **\"Editar\"** y pulsa **\"Editar contenido\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Consultorías en modo listado, con la tabla de consultorías (ID, Título, Acciones) y el botón \"+ Añadir\"",
+     "src": "capturas/editor-4-2-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "warning",
+     "text": "No cambies el **\"Slug\"** de una consultoría publicada sin avisar al equipo técnico: la página **\"Qué hacemos\"** de Instituto enlaza a algunas consultorías por su slug y esos enlaces dejarían de funcionar."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "No dejes el **\"Icono\"** vacío: la web no tiene icono de respaldo.",
+      "En una consultoría nueva, **\"Editar contenido\"** avisa: **\"Primero crea y guarda la consultoría. Luego podrás editar su contenido.\"**.",
+      "**\"Editar contenido\"** no guarda el formulario: guarda antes lo que hayas cambiado.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.4",
+      "editor.4.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.3",
+   "categoryId": "editor.4",
+   "title": "Publicar una historia de cliente",
+   "subtitle": "Crear la ficha de un caso de éxito y montar su página.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/historias",
+   "estado": "borrador",
+   "palabrasClave": [
+    "historias",
+    "casos de éxito",
+    "historia de cliente",
+    "empresa",
+    "nueva historia",
+    "editar contenido"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Las historias son los casos de éxito con clientes. La ficha sale como tarjeta en store.normapro.es/historias y la historia completa tiene su página, que se monta con bloques igual que las aplicaciones."
+    },
+    {
+     "type": "section",
+     "title": "Antes de empezar",
+     "items": [
+      "La empresa tiene que existir ya en **\"Clientes\"**: se elige de una lista."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Clientes\"**, pulsa **\"Historias\"** y luego **\"+ Añadir\"**.",
+      "En **\"Empresa\"**, elige el cliente de la lista.",
+      "En **\"Nombre de la empresa\"**, escríbelo igual que la empresa elegida arriba.",
+      "Escribe el **\"Slug\"**. Si lo dejas vacío, el enlace de la historia sale del nombre.",
+      "Escribe la **\"Descripción\"**: la frase de la tarjeta.",
+      "En **\"Imagen\"**, pulsa **\"Elegir imagen\"** y escoge o sube la foto de la tarjeta.",
+      "Pulsa **\"Guardar\"**.",
+      "Vuelve a abrirla con **\"Editar\"** y pulsa **\"Editar contenido\"** para escribir la historia."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Historias con el formulario de una historia abierto: \"Empresa\" (lista), \"Nombre de la empresa\" con su ayuda, Slug, Descripción, Imagen y el botón \"Editar contenido\"",
+     "src": "capturas/editor-4-3-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En una historia nueva, **\"Editar contenido\"** avisa: **\"Primero crea y guarda la historia. Luego podrás editar su contenido.\"**.",
+      "**\"Editar contenido\"** no guarda el formulario: guarda antes lo que hayas cambiado.",
+      "El botón **\"Eliminar\"** solo lo ven las personas con permiso de administrador.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.4",
+      "editor.4.5",
+      "editor.4.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.4",
+   "categoryId": "editor.4",
+   "title": "Conocer el editor de contenido",
+   "subtitle": "Las partes de la pantalla donde se monta la página con bloques.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones/:id/contenido",
+   "estado": "borrador",
+   "palabrasClave": [
+    "editor de contenido",
+    "bloques",
+    "landing",
+    "página por bloques",
+    "la página de arriba abajo",
+    "bloque elegido"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "La página de una aplicación, una consultoría o una historia es una lista de bloques, de arriba abajo, en el mismo orden en que salen en la web. El primer bloque suele ser la cabecera. Todo se edita en esta pantalla."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre la aplicación, consultoría o historia con **\"Editar\"** y pulsa **\"Editar contenido\"**.",
+      "Arriba verás **\"Editor de contenido\"**, el número de la ficha (por ejemplo, **\"Aplicación n.º\"**) y el botón **\"Volver a aplicaciones\"** (o **\"Volver a consultorías\"**, **\"Volver a historias\"**).",
+      "A la izquierda está **\"La página, de arriba abajo\"**: la lista numerada de bloques, con su nombre y su primer texto. Arriba se cuenta cuántos bloques hay.",
+      "Pulsa un bloque: queda recuadrado y a la derecha se abre **\"Bloque elegido\"** con sus campos.",
+      "Abajo, **\"Guardar\"** guarda toda la página y **\"Cancelar\"** vuelve sin guardar."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla \"Editor de contenido\" de una aplicación: arriba \"Aplicación n.º\" y \"Volver a aplicaciones\"; a la izquierda \"La página, de arriba abajo\" con los bloques numerados y uno recuadrado; a la derecha \"Bloque elegido · 1 de N\" con sus campos",
+     "src": "capturas/editor-4-4-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Los cambios no se guardan solos. Si sales con **\"Volver a …\"** o **\"Cancelar\"** sin pulsar **\"Guardar\"**, se pierden."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Si la página está vacía verás **\"La página no tiene bloques todavía.\"**.",
+      "Un bloque sin textos sale como **\"Sin texto todavía\"**.",
+      "Si sale **\"No se pudo cargar el registro.\"**, no guardes: vuelve atrás y entra otra vez.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.5",
+      "editor.4.6",
+      "editor.4.7",
+      "editor.4.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.5",
+   "categoryId": "editor.4",
+   "title": "Añadir un bloque a la página",
+   "subtitle": "Elegir un tipo de bloque de la galería y colocarlo.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones/:id/contenido",
+   "estado": "borrador",
+   "palabrasClave": [
+    "añadir bloque",
+    "galería de bloques",
+    "tipo de bloque",
+    "buscar bloque",
+    "nuevo bloque"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Los bloques se eligen en una galería con una imagen de ejemplo de cada tipo. El bloque nuevo se coloca justo debajo del bloque elegido."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En la lista de la izquierda, pulsa el bloque debajo del cual quieres el nuevo.",
+      "Pulsa **\"Añadir bloque\"**, al final de la lista.",
+      "Se abre la ventana **\"Añadir un bloque\"**. Debajo del título te dice dónde irá, por ejemplo **\"Se añade debajo del bloque 2 (…).\"**.",
+      "Busca por nombre en **\"Buscar bloque por nombre\"** o recorre la galería.",
+      "Pulsa la tarjeta del bloque. La ventana se cierra y el bloque nuevo queda elegido.",
+      "Rellena sus campos a la derecha y pulsa **\"Guardar\"** cuando acabes la página."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Ventana \"Añadir un bloque\" abierta sobre el editor de contenido: buscador \"Buscar bloque por nombre\" y galería de tarjetas con imagen de ejemplo y nombre (Cabecera (Hero), Bloque de texto, Vídeo…)",
+     "src": "capturas/editor-4-5-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "La imagen de cada tarjeta es un ejemplo del tipo de bloque, no tu página.",
+      "Si la búsqueda no encuentra nada: **\"No hay bloques que coincidan con la búsqueda.\"**.",
+      "La ✕ de arriba a la derecha, o pulsar fuera de la ventana, la cierra sin añadir nada."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.6",
+      "editor.4.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.6",
+   "categoryId": "editor.4",
+   "title": "Editar los campos de un bloque",
+   "subtitle": "Rellenar textos, listas e imágenes del bloque elegido.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones/:id/contenido",
+   "estado": "borrador",
+   "palabrasClave": [
+    "editar bloque",
+    "campos del bloque",
+    "imagen del bloque",
+    "lista",
+    "una línea por cada texto",
+    "añadir elemento",
+    "datos técnicos",
+    "json"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Al pulsar un bloque, a la derecha sale **\"Bloque elegido\"** con su nombre y sus campos. Lo que escribes se aplica a la página al momento, pero solo llega a la web cuando pulsas **\"Guardar\"**."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Pulsa el bloque en la lista de la izquierda.",
+      "Escribe en los campos de texto. Un asterisco rojo (*) marca los campos que el bloque necesita.",
+      "En los campos con **\"Una línea por cada texto\"**, escribe cada texto en una línea. Se aplican al salir del campo.",
+      "En los campos de imagen, pulsa **\"Elegir imagen\"** para escoger o subir una foto; **\"Quitar\"** la vacía.",
+      "En los bloques con listas (preguntas, pasos, razones…), pulsa **\"+ Añadir elemento\"** (en algunos bloques, **\"Añadir elemento\"**) para añadir uno y **\"Quitar\"** o **\"Eliminar\"** para quitarlo.",
+      "Las casillas de sí o no se marcan en **\"Activo\"**.",
+      "Cuando termines con todos los bloques, pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Panel \"Bloque elegido\" de un bloque \"Cabecera (Hero)\": campos Título, \"Frase principal (claim)\" con el texto \"Una línea por cada texto\" debajo, e \"Imagen de fondo\" con el botón \"Elegir imagen\"",
+     "src": "capturas/editor-4-6-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Si un bloque no tiene lista fija de campos, verás **\"Este bloque no tiene una lista fija de campos: se editan los que ya trae.\"**.",
+      "**\"Datos técnicos (para quien programa)\"** enseña el bloque en código. No lo toques si no sabes lo que haces; **\"Volver a los campos\"** vuelve a la vista normal.",
+      "Si un campo técnico está mal escrito verás **\"JSON inválido. Revisa llaves, comas y comillas.\"** y el cambio no se aplica.",
+      "Un campo de número no se queda vacío: vuelve a 0."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Antes de tocar una página antigua, haz una captura o copia sus textos en un documento. El editor no guarda versiones anteriores."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.4",
+      "editor.4.7",
+      "editor.4.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.7",
+   "categoryId": "editor.4",
+   "title": "Ordenar, duplicar y quitar bloques",
+   "subtitle": "Cambiar el orden de la página, copiar un bloque o quitarlo, y guardar.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones/:id/contenido",
+   "estado": "borrador",
+   "palabrasClave": [
+    "ordenar bloques",
+    "subir bloque",
+    "bajar bloque",
+    "duplicar bloque",
+    "quitar bloque",
+    "borrar bloque",
+    "guardar página"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada bloque de la lista tiene cuatro botones a la derecha. En el bloque elegido se ven siempre; en los demás, al pasar el ratón por encima."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Pulsa la flecha hacia arriba (**\"Subir\"**) o hacia abajo (**\"Bajar\"**) para mover el bloque un puesto.",
+      "Pulsa el botón de copiar (**\"Duplicar\"**) para hacer una copia del bloque justo debajo. Es útil para repetir un bloque cambiando solo los textos.",
+      "Pulsa la papelera (**\"Quitar\"**) para quitarlo. Pide confirmación: **\"Vas a quitar el bloque «…». ¿Continuar?\"**.",
+      "Pulsa **\"Guardar\"** abajo. La página vuelve a la lista de su sección."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Lista \"La página, de arriba abajo\" con un bloque elegido mostrando a su derecha los cuatro botones: flecha arriba, flecha abajo, copiar y papelera",
+     "src": "capturas/editor-4-7-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "El primer bloque no se puede subir más y el último no se puede bajar.",
+      "Si te equivocas, pulsa **\"Cancelar\"** sin guardar: la página queda como estaba la última vez que se guardó.",
+      "Los cambios tardan unos 5 minutos en verse en la web."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.4",
+      "editor.4.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.8",
+   "categoryId": "editor.4",
+   "title": "Tipos de bloque disponibles",
+   "subtitle": "La lista de bloques que se pueden añadir a una página, tal como salen en pantalla.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/aplicaciones/:id/contenido",
+   "estado": "borrador",
+   "palabrasClave": [
+    "tipos de bloque",
+    "cabecera",
+    "hero",
+    "bloque de texto",
+    "vídeo",
+    "faq",
+    "historia cliente",
+    "lista de bloques"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "La galería **\"Añadir un bloque\"** tiene 42 tipos. Son los mismos para aplicaciones, consultorías e historias. Mira la imagen de ejemplo de cada uno antes de elegir."
+    },
+    {
+     "type": "section",
+     "title": "Cabeceras y textos",
+     "items": [
+      "**\"Cabecera (Hero)\"**, **\"Cabecera 2 (Hero 2)\"**",
+      "**\"Bloque de texto\"**, **\"Texto lateral\"**, **\"Texto historia\"**",
+      "**\"Imagen + texto\"**, **\"Imagen lateral derecha\"**, **\"Imagen lateral izquierda\"**",
+      "**\"Presentación\"**, **\"Presentación 2\"**, **\"Resumen\"**, **\"Sección móvil\"**",
+      "**\"Vídeo\"**"
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Listas y argumentos",
+     "items": [
+      "**\"Características incorporadas\"**, **\"Obstáculos y soluciones\"**, **\"Necesidades\"**",
+      "**\"Razones\"**, **\"Aportaciones\"**, **\"Aportaciones 2\"**, **\"Ventajas\"**, **\"Servicios\"**",
+      "**\"Etapas\"**, **\"Múltiples etapas\"**, **\"Pasos\"**, **\"Desgrane\"**",
+      "**\"Claves\"**, **\"Porcentajes\"**, **\"Opciones / selecciones\"**, **\"Estudio\"**",
+      "**\"Lista historia\"**, **\"Lista columnas\"**",
+      "**\"Preguntas\"**, **\"FAQ\"**"
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Clientes, confianza y llamadas a la acción",
+     "items": [
+      "**\"Carrusel de clientes\"**, **\"Mural clientes\"**",
+      "**\"Percepción cliente\"**, **\"Carrusel percepciones\"**, **\"Percepción simple\"**",
+      "**\"Historia cliente\"**, **\"Certificaciones\"**",
+      "**\"Regalo\"**, **\"Descarga informe\"**"
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Ventana \"Añadir un bloque\" con la galería completa visible, desplazada para ver varias filas de tarjetas con su imagen de ejemplo y su nombre",
+     "src": "capturas/editor-4-8-1.webp"
+    },
+    {
+     "type": "tip",
+     "text": "Para ver cómo queda un tipo de bloque con textos reales, abre una página de la web que ya lo use y compárala con sus campos en el editor."
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.5",
+      "editor.4.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.4.9",
+   "categoryId": "editor.4",
+   "title": "Gestionar el catálogo de cursos",
+   "subtitle": "Qué es la pantalla Cursos y qué significa cada campo.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/cursos",
+   "estado": "borrador",
+   "palabrasClave": [
+    "cursos",
+    "academia",
+    "catálogo de cursos",
+    "formación",
+    "formapro",
+    "curso destacado",
+    "estado del curso"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Cursos\"** (**\"Catálogo público de la Academia\"**) se preparan las fichas de los cursos para la web. Es solo el catálogo: la formación se sigue haciendo en FormaPro, y borrar un curso aquí no cambia nada en FormaPro."
+    },
+    {
+     "type": "warning",
+     "text": "Hoy la web todavía no enseña los cursos de esta pantalla: las tarjetas de formación que se ven en la web salen de FormaPro. Lo que guardes aquí queda preparado, pero no se publica."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "En el menú, dentro de **\"Productos\"**, pulsa **\"Cursos\"** y luego **\"+ Añadir\"**.",
+      "Escribe el **\"Título\"**, el mismo que en FormaPro.",
+      "Elige el **\"Estado\"**: **\"Borrador\"**, **\"En revisión\"**, **\"Publicado\"** o **\"Archivado\"**. Solo **\"Publicado\"** está pensado para verse en la web.",
+      "Rellena **\"Slug\"**, **\"Materia\"** (escríbela siempre igual), **\"Resumen\"** (dos o tres líneas) y **\"Portada\"**.",
+      "Rellena **\"A quién se dirige\"**, **\"Qué aprenderás\"** (uno por línea) y **\"Programa\"** (un tema por línea).",
+      "Rellena **\"Docente\"** y **\"Sobre el docente\"** solo si está confirmado; **\"Modalidad\"**, **\"Duración\"**, **\"Evaluación\"** y **\"Certificado\"**.",
+      "En **\"Destacado en la portada\"**, elige **\"Sí\"** o **\"No\"**, y pon los números de **\"Orden en la portada\"** y **\"Orden en el catálogo\"**.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla Cursos con el formulario de un curso abierto: Título, Estado (lista con Borrador, En revisión, Publicado, Archivado), Slug, Materia, Resumen y Portada, cada uno con su texto de ayuda",
+     "src": "capturas/editor-4-9-1.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico. Hoy la subida de ficheros puede fallar en la web publicada por un ajuste del servidor que está pendiente."
+    },
+    {
+     "type": "section",
+     "title": "Consejos de cada campo (salen en pantalla)",
+     "items": [
+      "**\"Duración\"**: vacía si no se sabe; nunca «0 minutos».",
+      "**\"Certificado\"**: solo si están confirmadas sus condiciones. Si es propio, «Certificado propio de INICIE»; no lo llames oficial.",
+      "**\"Destacado en la portada\"**: la portada enseña tres. Si ya hay tres publicados, quita uno antes.",
+      "**\"Revisión normativa\"**: solo cuando se revisa el contenido del curso, no por cambios de diseño.",
+      "**\"Slug\"**: cambiarlo rompe los enlaces que ya haya."
+     ]
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.4.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.1",
+   "categoryId": "editor.5",
+   "title": "Ordenar las soluciones y aplicaciones de la portada",
+   "subtitle": "Elegir en qué orden salen las tarjetas de soluciones y las aplicaciones en la portada de la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/portada",
+   "estado": "borrador",
+   "palabrasClave": [
+    "portada",
+    "home",
+    "orden",
+    "soluciones de la portada",
+    "aplicaciones",
+    "ver todos",
+    "arrastrar",
+    "guardar orden"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Portada y destacados\"** decides en qué orden salen las cosas en la portada de la web. A la izquierda están las secciones, **\"La portada, de arriba abajo\"**; a la derecha, la lista de la sección elegida."
+    },
+    {
+     "type": "image",
+     "alt": "Pantalla \"Portada y destacados\" con la sección \"Soluciones de la portada\" elegida a la izquierda (debajo pone \"N soluciones · se ven 9\") y a la derecha la lista numerada con asas, flechas y el botón \"Guardar orden\" desactivado",
+     "src": "capturas/editor-5-1-1.webp"
+    },
+    {
+     "type": "section",
+     "title": "Qué controla cada sección",
+     "items": [
+      "**\"Soluciones de la portada\"**: las tarjetas que salen bajo la cabecera de la portada. Se ven las 9 primeras; el resto aparece al pulsar «Ver todos» en la web. Cada fila dice **\"Se ve en la portada\"** o **\"Sale al pulsar «Ver todos»\"**.",
+      "**\"Aplicaciones\"**: la sección «Aplicaciones» de la portada, en el orden de la lista.",
+      "**\"Destacados del menú «Soluciones»\"**: se explica en su propia lección."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Cambiar el orden",
+     "items": [
+      "Abre **\"Portada y destacados\"** en el grupo **\"Publicar\"** del menú.",
+      "Elige la sección a la izquierda.",
+      {
+       "text": "Arrastra una fila por el asa (los puntitos de la izquierda) o usa las flechas de subir y bajar.",
+       "image": {
+        "alt": "Lista \"Soluciones de la portada\" con cambios sin guardar: a la izquierda la sección dice \"Sin guardar\" con un punto rosa, el botón \"Guardar orden\" activo y una fila a mitad de arrastre",
+        "src": "capturas/editor-5-1-2.webp"
+       }
+      },
+      "Pulsa **\"Guardar orden\"**. Verás **\"Guardado. La web lo enseña así en unos minutos.\"**."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Cada sección se guarda por separado. Si cambias dos secciones, pulsa **\"Guardar orden\"** en cada una. La que tenga cambios pendientes dice **\"Sin guardar\"**, y el navegador te avisa si intentas cerrar la pestaña."
+    },
+    {
+     "type": "tip",
+     "text": "Aquí solo se ordena. Las soluciones y aplicaciones de la lista no se añaden ni se quitan desde esta pantalla."
+    },
+    {
+     "type": "action",
+     "label": "Abre Portada y destacados",
+     "screen": "Portada y destacados",
+     "ruta": "/portada"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.2",
+      "editor.1.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.2",
+   "categoryId": "editor.5",
+   "title": "Destacados del menú «Soluciones»",
+   "subtitle": "Añadir, quitar y ordenar los packs que salen destacados al abrir «Soluciones» en el menú de la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/portada",
+   "estado": "borrador",
+   "palabrasClave": [
+    "destacados",
+    "menú soluciones",
+    "packs destacados",
+    "añadir pack",
+    "quitar pack",
+    "orden"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cuando alguien abre **«Soluciones»** en el menú de la web, ve unos packs destacados. En esta sección eliges cuáles y en qué orden."
+    },
+    {
+     "type": "steps",
+     "title": "Pasos",
+     "items": [
+      "Abre **\"Portada y destacados\"** y elige **\"Destacados del menú «Soluciones»\"** a la izquierda.",
+      {
+       "text": "Para añadir un pack, elígelo en **\"Elige un pack para añadirlo…\"** y pulsa **\"Añadir\"**. Se pone al final de la lista.",
+       "image": {
+        "alt": "Sección \"Destacados del menú «Soluciones»\" con la lista de packs (cada fila con \"Sale en el menú\", flechas y botón \"Quitar\") y, debajo, el desplegable \"Elige un pack para añadirlo…\" con el botón \"Añadir\"",
+        "src": "capturas/editor-5-2-1.webp"
+       }
+      },
+      "Para quitar uno, pulsa **\"Quitar\"** en su fila.",
+      "Ordénalos arrastrando por el asa o con las flechas.",
+      "Pulsa **\"Guardar orden\"**."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "El menú de la web enseña como mucho los 6 primeros. Pon arriba los que más interesen."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "En el desplegable solo salen los packs que todavía no están destacados.",
+      "Si dejas la lista vacía, la sección dice **\"Vacío: el menú sale sin destacados\"**."
+     ]
+    },
+    {
+     "type": "action",
+     "label": "Abre Portada y destacados",
+     "screen": "Portada y destacados",
+     "ruta": "/portada"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.1",
+      "editor.1.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.3",
+   "categoryId": "editor.5",
+   "title": "Clientes: logos, enlaces y sectores",
+   "subtitle": "Dar de alta un cliente, poner su logo y su web, y relacionarlo con sectores.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/clientes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "clientes",
+    "logo",
+    "logos",
+    "carrusel",
+    "url",
+    "web del cliente",
+    "tipo de logo",
+    "sectores",
+    "sectores relacionados",
+    "permiso web"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Los clientes son los logos que pasan en movimiento en la portada y en otras páginas, y el nombre y el logo que acompañan a cada testimonio. En la web, los logos salen en orden aleatorio cada vez."
+    },
+    {
+     "type": "steps",
+     "title": "Añadir o cambiar un cliente",
+     "items": [
+      "Abre **\"Clientes\"** en el grupo **\"Clientes\"** del menú.",
+      "Pulsa **\"+ Añadir\"** o **\"Editar\"** en su fila.",
+      {
+       "text": "Escribe el **\"Nombre\"** y, en **\"URL\"**, la dirección completa de su web, empezando por https://. Si la dejas vacía, el logo enlaza a la propia página.",
+       "image": {
+        "alt": "Formulario de un cliente con los campos \"Nombre\", \"URL\", \"Logo\" (miniatura, botón \"Elegir imagen\" y campo de texto), \"Permiso web\" y \"Tipo de logo\", y el bloque \"Sectores relacionados\" debajo",
+        "src": "capturas/editor-5-3-1.webp"
+       }
+      },
+      "En **\"Logo\"**, pulsa **\"Elegir imagen\"** y elige o sube el logo.",
+      "En **\"Tipo de logo\"**, elige la forma del logo: **\"square\"** (cuadrado), **\"wide\"** (ancho) o **\"ultrawide\"** (muy ancho). La web ajusta el tamaño según esta opción.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Relacionar el cliente con sectores",
+     "items": [
+      "Guarda primero el cliente. Si es nuevo, el bloque dice **\"Guarda el cliente primero para poder relacionarlo con sectores.\"**: vuelve a abrirlo con **\"Editar\"**.",
+      {
+       "text": "En **\"Sectores relacionados\"**, pulsa **\"Seleccionar sectores\"**, busca y pulsa los sectores. Los elegidos salen debajo como etiquetas; pulsa una para quitarla.",
+       "image": {
+        "alt": "Bloque \"Sectores relacionados\" abierto: buscador \"Buscar por nombre...\", lista de sectores con \"Seleccionar\" o \"Seleccionado\", etiquetas de los elegidos con una × y el botón \"Guardar relaciones\"",
+        "src": "capturas/editor-5-3-2.webp"
+       }
+      },
+      "Pulsa **\"Guardar relaciones\"** antes de salir del formulario."
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "**\"Guardar relaciones\"** y **\"Guardar\"** son independientes. **\"Guardar\"** no guarda los sectores y cierra el formulario: si no has pulsado antes **\"Guardar relaciones\"**, los sectores elegidos se pierden."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "Los clientes relacionados con un sector pueden salir en la cabecera de la página de ese sector.",
+      "Sobre fondo oscuro se usa el mismo logo.",
+      "**\"Permiso web\"**: hoy la web no lo tiene en cuenta. Todos los clientes salen.",
+      "El panel **\"Inicio\"** te avisa de **\"Clientes sin logo\"** y **\"Clientes sin su web\"**.",
+      "Borrar un cliente (solo administrador) afecta a lo que depende de él, y no se puede deshacer."
+     ]
+    },
+    {
+     "type": "action",
+     "label": "Abre Clientes",
+     "screen": "Clientes",
+     "ruta": "/clientes"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.4",
+      "editor.5.9",
+      "editor.1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.4",
+   "categoryId": "editor.5",
+   "title": "Testimonios de clientes",
+   "subtitle": "Añadir o cambiar las opiniones de clientes que salen en la portada y en otras páginas.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/testimonios",
+   "estado": "borrador",
+   "palabrasClave": [
+    "testimonios",
+    "opiniones",
+    "opiniones de nuestros clientes",
+    "cita",
+    "persona",
+    "cargo",
+    "foto"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Un testimonio es la opinión de una persona de un cliente. En la portada salen en **«Opiniones de nuestros clientes»**: una tarjeta con el logo del cliente, la cita, la persona, su cargo y el nombre del cliente."
+    },
+    {
+     "type": "steps",
+     "title": "Añadir o cambiar un testimonio",
+     "items": [
+      "Abre **\"Testimonios\"** en el grupo **\"Clientes\"** del menú. El listado muestra el nombre de la persona.",
+      "Pulsa **\"+ Añadir\"** o **\"Editar\"**.",
+      {
+       "text": "Elige el **\"Cliente\"** en el desplegable.",
+       "image": {
+        "alt": "Formulario de un testimonio con el desplegable \"Cliente\", el cuadro de texto \"Testimonio\", los campos \"Persona\" y \"Cargo de la persona\" y el campo de imagen \"Foto de la persona\"",
+        "src": "capturas/editor-5-4-1.webp"
+       }
+      },
+      "Escribe la cita en **\"Testimonio\"**, el nombre en **\"Persona\"** y el puesto en **\"Cargo de la persona\"**.",
+      "Si quieres, elige una **\"Foto de la persona\"**. Si la dejas vacía, la web la busca por el nombre del cliente, como hasta ahora.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Sección \"Opiniones de nuestros clientes\" de la portada de la web pública, con varias tarjetas grises: logo del cliente, cita en cursiva, persona, cargo y nombre del cliente",
+     "src": "capturas/editor-5-4-2.webp"
+    },
+    {
+     "type": "warning",
+     "text": "Elige siempre un **\"Cliente\"**. La tarjeta saca de él el logo y el nombre; un testimonio sin cliente puede hacer que la sección de opiniones falle."
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "El logo y el nombre del cliente se cambian en **\"Clientes\"**, no aquí.",
+      "En la portada salen hasta 9 testimonios. Su orden lo fija la web; uno nuevo sale detrás de los que ya había.",
+      "En otras páginas, como «Nosotros» o las de ámbito y sector, salen solo 3.",
+      "La foto de la persona no sale en las tarjetas de la portada; la usan algunos bloques de opiniones de las landings."
+     ]
+    },
+    {
+     "type": "action",
+     "label": "Abre Testimonios",
+     "screen": "Testimonios",
+     "ruta": "/testimonios"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.3",
+      "editor.5.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.5",
+   "categoryId": "editor.5",
+   "title": "Contactos que llegan por la web",
+   "subtitle": "Consultar los mensajes y suscripciones que deja la gente en los formularios de la web.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/contactos-web",
+   "estado": "borrador",
+   "palabrasClave": [
+    "contactos",
+    "contactos web",
+    "leads",
+    "formulario",
+    "consulta",
+    "boletín",
+    "newsletter",
+    "descarga de informe",
+    "página de origen"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada vez que alguien rellena un formulario de la web, queda un contacto en **\"Contactos web\"**. Es una pantalla de consulta: aquí no se cambia ni se borra nada."
+    },
+    {
+     "type": "section",
+     "title": "Qué llega aquí",
+     "items": [
+      "Los formularios de contacto de NormaPro y de Instituto.",
+      "Las suscripciones al boletín del pie de la web (solo traen el email).",
+      "Las descargas de informes: en **\"Interés\"** sale el título del informe.",
+      "Las candidaturas de «Trabaja con nosotros» no llegan aquí."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Ver los contactos",
+     "items": [
+      "Abre **\"Contactos web\"** en el grupo **\"Contactos\"** del menú, o pulsa **\"Ver todos\"** en el panel **\"Inicio\"**.",
+      {
+       "text": "La tabla tiene **\"Fecha\"**, **\"Nombre\"**, **\"Email\"**, **\"Empresa\"**, **\"Página de origen\"** y **\"Consulta\"**. Arriba a la derecha ves el total.",
+       "image": {
+        "alt": "Listado \"Contactos web\" con el filtro \"Filtrar por página de origen (p. ej. /contacto)\", el botón \"Filtrar\", el total de contactos y la tabla con varias filas; abajo \"Página 1 de N\" con \"Anterior\" y \"Siguiente\". Tapar nombres y emails reales",
+        "src": "capturas/editor-5-5-1.webp"
+       }
+      },
+      "Pulsa una fila o **\"Ver\"** para abrir el detalle.",
+      "En el detalle verás todos los datos: teléfono, cargo, país, nº de empleados, interés, si acepta comunicaciones comerciales y la consulta completa.",
+      "Pulsa **\"Volver al listado\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Filtrar por página",
+     "items": [
+      "Escribe la página de la web en el filtro, por ejemplo **/contacto**.",
+      "Pulsa **\"Filtrar\"**. Para ver todos otra vez, pulsa **\"Quitar\"**."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Se ven 50 contactos por página. Usa **\"Anterior\"** y **\"Siguiente\"** para moverte."
+    },
+    {
+     "type": "warning",
+     "text": "Son datos personales. No los copies a documentos sueltos ni los reenvíes fuera del equipo que los necesita."
+    },
+    {
+     "type": "action",
+     "label": "Abre Contactos web",
+     "screen": "Contactos web",
+     "ruta": "/contactos-web"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.6",
+   "categoryId": "editor.5",
+   "title": "Cookies de la política de cookies",
+   "subtitle": "Mantener la lista de servicios de la web y las cookies que pone cada uno.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/cookies",
+   "estado": "borrador",
+   "palabrasClave": [
+    "cookies",
+    "política de cookies",
+    "tecnologías",
+    "google analytics",
+    "youtube",
+    "caducidad",
+    "categoría",
+    "legal"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "En **\"Cookies\"** se guarda la tabla de la política de cookies. Cada **tecnología** es un servicio de la web (YouTube, Google Analytics…) con las cookies que pone."
+    },
+    {
+     "type": "warning",
+     "text": "Ahora mismo la página «Política de cookies» de la web no lee esta tabla: usa una lista propia. Lo que cambies aquí se guarda, pero no se ve en la web. Si hay que cambiar la política de cookies publicada, avisa al equipo técnico."
+    },
+    {
+     "type": "steps",
+     "title": "Cambiar una tecnología",
+     "items": [
+      "Abre **\"Cookies\"** en el grupo **\"Listas y legal\"** del menú.",
+      {
+       "text": "Elige la tecnología en la lista de la izquierda. Debajo de cada nombre pone cuántas cookies tiene.",
+       "image": {
+        "alt": "Pantalla \"Cookies\" con la lista de tecnologías a la izquierda y el botón \"Nueva tecnología\"; a la derecha, una tecnología abierta con \"Nombre\", \"Para qué se usa\", \"Enlace de su política\", \"Con quién comparte los datos\", \"Enlace sobre los datos compartidos\" y la lista \"Cookies\"",
+        "src": "capturas/editor-5-6-1.webp"
+       }
+      },
+      "Cambia **\"Nombre\"**, **\"Para qué se usa\"**, **\"Enlace de su política\"**, **\"Con quién comparte los datos\"** o **\"Enlace sobre los datos compartidos\"**.",
+      "En **\"Cookies\"**, cada cookie tiene nombre, caducidad, categoría, para qué sirve y un enlace con más información. **\"Añadir cookie\"** añade una fila; **\"Quitar\"** la quita.",
+      "Pulsa **\"Guardar\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Crear o eliminar una tecnología",
+     "items": [
+      "Pulsa **\"Nueva tecnología\"**, rellena los datos y pulsa **\"Guardar\"**.",
+      "Para eliminarla, ábrela y pulsa **\"Eliminar tecnología\"**. Solo lo ve un administrador y borra también sus cookies."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Categorías de cookie",
+     "items": [
+      "**\"Functional\"**: necesarias para que la web funcione.",
+      "**\"Statistic (anonymous)\"**: estadísticas anónimas.",
+      "**\"Marketing\"**: publicidad y seguimiento.",
+      "**\"Propósito pendiente de investigación\"**: cuando aún no se sabe para qué sirve."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "**\"Quitar\"** una cookie no la borra hasta que pulsas **\"Guardar\"**. Si te equivocas, elige otra tecnología sin guardar y vuelve a abrir esta."
+    },
+    {
+     "type": "action",
+     "label": "Abre Cookies",
+     "screen": "Cookies",
+     "ruta": "/cookies"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.1.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.7",
+   "categoryId": "editor.5",
+   "title": "Subir imágenes y PDF a la biblioteca",
+   "subtitle": "Subir fotos y documentos una vez para usarlos en cualquier ficha.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/imágenes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "imágenes",
+    "biblioteca",
+    "subir",
+    "fotos",
+    "pdf",
+    "arrastrar",
+    "webp",
+    "jpg",
+    "png"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "**\"Imágenes y PDF\"** es la biblioteca del editor. Lo que subes aquí se puede elegir luego desde cualquier campo de imagen: se sube una vez y se usa donde haga falta."
+    },
+    {
+     "type": "warning",
+     "text": "Ahora mismo la subida de ficheros a la web real puede fallar. Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico."
+    },
+    {
+     "type": "steps",
+     "title": "Subir ficheros",
+     "items": [
+      "Abre **\"Imágenes y PDF\"** en el grupo **\"Publicar\"** del menú.",
+      {
+       "text": "Arrastra las fotos o los PDF a la zona de puntos, o pulsa **\"Subir\"** y elígelos. Puedes subir varios a la vez.",
+       "image": {
+        "alt": "Pantalla \"Imágenes y PDF\" con la zona de arrastrar \"Arrastra aquí las fotos o los PDF. JPG, PNG, WebP o PDF. Las fotos grandes se reducen solas.\" y el botón \"Subir\"; debajo, el buscador, los filtros \"Todo\", \"Imágenes\", \"PDF\" y \"Sin descripción\", y la cuadrícula de miniaturas",
+        "src": "capturas/editor-5-7-1.webp"
+       }
+      },
+      "Al terminar verás **\"Subido. Escribe la descripción para quien no ve la imagen.\"** y el último fichero queda abierto a la derecha.",
+      "Escribe su descripción (lo explica la lección siguiente)."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué debes saber",
+     "items": [
+      "Se admiten JPG, PNG, WebP y PDF.",
+      "Las fotos de más de 1920 píxeles de ancho se reducen solas antes de subirlas. Si así pesan menos, se guardan en WebP.",
+      "En la biblioteca no hay botón para borrar ficheros."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Buscar un fichero",
+     "items": [
+      "Escribe en **\"Buscar por nombre o descripción\"**.",
+      "Usa los filtros **\"Todo\"**, **\"Imágenes\"**, **\"PDF\"** o **\"Sin descripción\"**.",
+      "Si no hay nada, verás **\"No hay nada con ese filtro.\"**."
+     ]
+    },
+    {
+     "type": "action",
+     "label": "Abre Imágenes y PDF",
+     "screen": "Imágenes y PDF",
+     "ruta": "/imágenes"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.8",
+      "editor.5.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.8",
+   "categoryId": "editor.5",
+   "title": "Describir una imagen y copiar su dirección",
+   "subtitle": "Escribir el texto alternativo de cada fichero y copiar su dirección para usarla en otro sitio.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/imágenes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "descripción",
+    "texto alternativo",
+    "alt",
+    "accesibilidad",
+    "sin descripción",
+    "copiar dirección",
+    "abrir"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Cada fichero de la biblioteca necesita una descripción para quien no ve la imagen: la leen los lectores de pantalla. Los ficheros que no la tienen llevan la etiqueta **\"Sin descripción\"**."
+    },
+    {
+     "type": "steps",
+     "title": "Escribir la descripción",
+     "items": [
+      "Pulsa **\"Sin descripción\"** en los filtros para ver los que faltan.",
+      {
+       "text": "Pulsa una miniatura. Se abre a la derecha con la foto en grande.",
+       "image": {
+        "alt": "Biblioteca con una imagen elegida: a la derecha el panel con la foto, el cuadro \"Descripción para quien no ve la foto *\" vacío y en rosa, el botón \"Guardar descripción\", los datos \"Nombre\", \"Tamaño\" y \"Subido\", y los botones \"Copiar dirección\" y \"Abrir\"",
+        "src": "capturas/editor-5-8-1.webp"
+       }
+      },
+      "Escribe en **\"Descripción para quien no ve la foto\"** qué se ve, por ejemplo «Los tres directivos, en la jornada de Jaén».",
+      "Pulsa **\"Guardar descripción\"**. Verás **\"Descripción guardada.\"**."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Copiar la dirección",
+     "items": [
+      "Con el fichero abierto, pulsa **\"Copiar dirección\"**. Verás **\"Dirección copiada.\"**.",
+      "Pégala donde la necesites, por ejemplo en un enlace a un PDF.",
+      "**\"Abrir\"** enseña el fichero en otra pestaña."
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Describe lo que se ve y quién sale, en una frase. No empieces por «Imagen de…» ni repitas el nombre del fichero."
+    },
+    {
+     "type": "action",
+     "label": "Abre Imágenes y PDF",
+     "screen": "Imágenes y PDF",
+     "ruta": "/imágenes"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.7",
+      "editor.5.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editor.5.9",
+   "categoryId": "editor.5",
+   "title": "Los campos de imagen de las fichas",
+   "subtitle": "Elegir, subir o quitar la imagen de un campo (logo, foto…) dentro de cualquier ficha.",
+   "producto": "editor",
+   "rol": "editor",
+   "ruta": "/clientes",
+   "estado": "borrador",
+   "palabrasClave": [
+    "campo de imagen",
+    "elegir imagen",
+    "subir nueva",
+    "quitar imagen",
+    "logo",
+    "foto",
+    "biblioteca"
+   ],
+   "blocks": [
+    {
+     "type": "intro",
+     "text": "Muchas fichas tienen campos de imagen, como el **\"Logo\"** de un cliente o la **\"Foto de la persona\"** de un testimonio. Todos funcionan igual: eliges una imagen de la biblioteca o subes una nueva."
+    },
+    {
+     "type": "warning",
+     "text": "Ahora mismo la subida de ficheros a la web real puede fallar. Si al subir una imagen o un PDF sale un error, no insistas: avisa al equipo técnico."
+    },
+    {
+     "type": "steps",
+     "title": "Elegir una imagen",
+     "items": [
+      "Abre la ficha con **\"Editar\"** o **\"+ Añadir\"**.",
+      "En el campo de imagen, pulsa **\"Elegir imagen\"**. Se abre la biblioteca dentro de la ficha.",
+      {
+       "text": "Busca en **\"Buscar por nombre o descripción\"** y pulsa la imagen. La biblioteca se cierra y ves la miniatura junto al botón.",
+       "image": {
+        "alt": "Campo \"Logo\" de un cliente con la biblioteca abierta dentro de la ficha: buscador \"Buscar por nombre o descripción\", botón \"Subir nueva\" y cuadrícula de imágenes, una de ellas marcada en azul; arriba el botón \"Cerrar la biblioteca\"",
+        "src": "capturas/editor-5-9-1.webp"
+       }
+      },
+      "Pulsa **\"Guardar\"** en la ficha. Hasta entonces la imagen no cambia en la web."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Subir una imagen nueva desde la ficha",
+     "items": [
+      "Con la biblioteca abierta, pulsa **\"Subir nueva\"** y elige el fichero (JPG, PNG o WebP).",
+      "Cuando termina, queda elegida en el campo.",
+      "Pulsa **\"Guardar\"** en la ficha.",
+      "Después, ve a **\"Imágenes y PDF\"** y escríbele la descripción: al subirla desde la ficha se queda **\"Sin descripción\"**."
+     ]
+    },
+    {
+     "type": "section",
+     "title": "Qué más debes saber",
+     "items": [
+      "**\"Quitar\"** vacía el campo. Pulsa **\"Guardar\"** para que se aplique.",
+      "El campo de texto de debajo, **\"O escribe el nombre de un fichero que ya está en la web\"**, sirve para imágenes antiguas que ya están en la web. Úsalo solo si sabes el nombre exacto.",
+      "Si la biblioteca no carga, verás **\"No se pudo cargar la biblioteca.\"**. Recarga la página."
+     ]
+    },
+    {
+     "type": "image",
+     "alt": "Campo \"Logo\" ya relleno: miniatura del logo elegido, botón \"Elegir imagen\", botón \"Quitar\" y debajo el campo de texto con la dirección de la imagen",
+     "src": "capturas/editor-5-9-2.webp"
+    },
+    {
+     "type": "related",
+     "ids": [
+      "editor.5.7",
+      "editor.5.8",
+      "editor.5.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

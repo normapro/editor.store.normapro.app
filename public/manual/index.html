@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual del editor web</title>
+<meta name="claude:search" content="Manual de uso del editor de la web de NormaPro, organizado en categorías y lecciones con pasos, avisos y capturas de pantalla. Se busca por palabras y se navega lección a lección, con enlaces a cada pantalla del editor. Parecido a un centro de ayuda o una base de conocimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#010D3D,#eef1f8);--soft:light-dark(#F8F8FA,#0d1838);--line:light-dark(#E2E4EC,#22305a);--mute:light-dark(#666D8A,#a7aec6);--link:light-dark(#0B7FA6,#6fd0ef);--azul:#00B2E3;--turq:#64D8CC;--malva:#CCA1DD;--rosa:#EF8AAB}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:var(--link)}
+img{max-width:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:12px max(16px,3vw)}
+header img{height:28px;width:auto}
+:root[data-theme=dark] header img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header img{filter:brightness(0) invert(1)}}
+header .t{font-weight:800;font-size:17px;white-space:nowrap}
+header input{margin-left:auto;width:min(340px,45vw);font:16px Mulish,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:20px;background:var(--soft);color:var(--ink)}
+header input:focus{outline:2px solid var(--azul);outline-offset:1px}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav{border-right:1px solid var(--line);padding:20px 16px 60px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+nav h4{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--mute)}
+nav a{display:block;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a.on{background:light-dark(#EAEAF2,#1b2a55);font-weight:700}
+main{padding:28px max(16px,4vw) 80px;max-width:900px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;margin:8px 0 12px}
+h2{font-size:22px;font-weight:800;margin:36px 0 10px}
+h3{font-size:18px;font-weight:800;margin:28px 0 8px}
+.sub{color:var(--mute);font-size:18px;margin:0 0 20px}
+.lead{font-size:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{text-decoration:none}
+figure{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);box-shadow:0 4px 16px rgba(1,13,61,.06)}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--mute);padding:8px 14px}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+aside{margin:18px 0;padding:12px 16px;border-radius:10px;border-left:5px solid var(--turq);background:var(--soft)}
+aside.warn{border-left-color:var(--rosa)}
+aside b.k{display:block;font-weight:800;margin-bottom:2px}
+.go{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:11px 18px;border-radius:10px;background:#010D3D;color:#fff;font-weight:800;text-decoration:none}
+:root[data-theme=dark] .go{background:#00B2E3;color:#010D3D}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
+.cat{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg);box-shadow:0 4px 16px rgba(1,13,61,.06)}
+.cat h3{margin:0 0 4px}
+.cat p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.cat ul{margin:0;padding-left:18px;font-size:15px}
+.hero{background:linear-gradient(120deg,var(--turq),var(--azul) 45%,var(--malva) 80%,var(--rosa));color:#010D3D;border-radius:14px;padding:28px;margin-bottom:8px}
+.hero h1{margin-top:0}
+.hero p{margin:0;font-size:18px;max-width:60ch}
+.rel a{display:block;margin:4px 0}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{text-decoration:none;font-weight:700}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(1,13,61,.88);display:none;place-items:center;padding:16px}
+#zoom.on{display:grid}
+#zoom img{max-height:92vh;border-radius:8px;background:#fff}
+.hit{padding:10px 0;border-bottom:1px solid var(--line)}
+.hit a{font-weight:800;text-decoration:none}
+.hit p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.menu{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}nav.open{display:block}.menu{display:inline-block;font:700 15px Mulish,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}header .t{display:none}}
+@media(prefers-reduced-motion:no-preference){figure img{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="NormaPro">
+  <span class="t">Manual del editor web</span>
+  <button class="menu" id="menu" type="button">Lecciones</button>
+  <input id="q" type="search" placeholder="Buscar en el manual" aria-label="Buscar en el manual">
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"><p>Cargando el manual…</p></main>
+</div>
+<div id="zoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+<script>
+{
+const EDITOR = location.protocol.startsWith("http") ? location.origin : "https://editor.store.normapro.es";
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/&quot;(.+?)&quot;/g, "«$1»");
+const hashDe = (id) => id.replace(/\./g, "-");
+let datos = { categorias: [], lecciones: [] };
+let porId = {};
+
+const img = (b) => `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy"><figcaption>${md(b.alt)}</figcaption></figure>`;
+const item = (i) => typeof i === "string" ? `<li>${md(i)}</li>` : `<li>${md(i.text)}${i.image ? img(i.image) : ""}</li>`;
+const bloque = (b) => {
+  switch (b.type) {
+    case "intro": return `<p class="lead">${md(b.text)}</p>`;
+    case "image": return img(b);
+    case "section": return `${b.title ? `<h3>${md(b.title)}</h3>` : ""}<ul>${(b.items || []).map(item).join("")}</ul>`;
+    case "steps": return `<h3>${md(b.title || "Pasos")}</h3><ol>${(b.items || []).map(item).join("")}</ol>`;
+    case "tip": return `<aside><b class="k">Consejo</b>${md(b.text)}</aside>`;
+    case "warning": return `<aside class="warn"><b class="k">Importante</b>${md(b.text)}</aside>`;
+    case "action": return b.ruta ? `<a class="go" href="${esc(EDITOR + encodeURI(b.ruta))}" target="_blank" rel="noopener">${esc(b.label || "Abrir en el editor")} →</a>` : "";
+    case "related": {
+      const ls = (b.ids || []).map((i) => porId[i]).filter(Boolean);
+      return ls.length ? `<h3>Lecciones relacionadas</h3><div class="rel">${ls.map((l) => `<a href="#${hashDe(l.id)}">${esc(l.title)}</a>`).join("")}</div>` : "";
+    }
+    default: return b.text ? `<p>${md(b.text)}</p>` : "";
+  }
+};
+
+function menu(actual) {
+  $("#nav").innerHTML = `<a href="#inicio" class="${actual ? "" : "on"}">Inicio</a>` + datos.categorias.map((c) =>
+    `<h4>${esc(c.title)}</h4>` + datos.lecciones.filter((l) => l.categoryId === c.id).map((l) =>
+      `<a href="#${hashDe(l.id)}" class="${actual === l.id ? "on" : ""}">${esc(l.title)}</a>`).join("")).join("");
+}
+
+function inicio() {
+  menu(null);
+  $("#main").innerHTML = `<div class="hero"><h1>Manual del editor web</h1><p>Qué hace cada pantalla del editor, qué cambia en la web pública y cómo hacer cada tarea, paso a paso.</p></div>
+  <p>El editor es el panel interno desde el que se cambia lo que publican <b>store.normapro.es</b> e <b>inicie.normapro.es</b>: noticias, soluciones, packs, aplicaciones, clientes y el resto de contenidos. Empieza por «Empezar» si es la primera vez. Las capturas se han hecho en un entorno de pruebas.</p>
+  <a class="go" href="${EDITOR}/dashboard" target="_blank" rel="noopener">Abrir el editor →</a>
+  <div class="cats">${datos.categorias.map((c) => `<div class="cat"><h3>${esc(c.title)}</h3><p>${esc(c.subtitle)}</p><ul>${datos.lecciones.filter((l) => l.categoryId === c.id).map((l) => `<li><a href="#${hashDe(l.id)}">${esc(l.title)}</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+}
+
+function leccion(l) {
+  menu(l.id);
+  const cat = datos.categorias.find((c) => c.id === l.categoryId);
+  const lista = datos.lecciones;
+  const i = lista.indexOf(l);
+  const ant = lista[i - 1], sig = lista[i + 1];
+  const accion = l.ruta && !l.blocks.some((b) => b.type === "action") ? bloque({ type: "action", ruta: l.ruta, label: "Abrir esta pantalla en el editor" }) : "";
+  $("#main").innerHTML = `<div class="crumb"><a href="#inicio">Manual</a> · ${esc(cat ? cat.title : "")}</div>
+  <h1>${esc(l.title)}</h1><p class="sub">${md(l.subtitle)}</p>${accion}${l.blocks.map(bloque).join("")}
+  <div class="pager"><span>${ant ? `<a href="#${hashDe(ant.id)}">← ${esc(ant.title)}</a>` : ""}</span><span>${sig ? `<a href="#${hashDe(sig.id)}">${esc(sig.title)} →</a>` : ""}</span></div>`;
+}
+
+function buscar(q) {
+  const t = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const n = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const hits = datos.lecciones.filter((l) => n([l.title, l.subtitle, ...(l.palabrasClave || []), JSON.stringify(l.blocks)].join(" ")).includes(t));
+  menu(null);
+  $("#main").innerHTML = `<h1>Resultados</h1><p class="sub">${hits.length} lecciones contienen «${esc(q)}».</p>` +
+    hits.map((l) => `<div class="hit"><a href="#${hashDe(l.id)}">${esc(l.title)}</a><p>${md(l.subtitle)}</p></div>`).join("");
+}
+
+function ir() {
+  const h = location.hash.slice(1);
+  const l = datos.lecciones.find((x) => hashDe(x.id) === h);
+  l ? leccion(l) : inicio();
+  $("#nav").classList.remove("open");
+  window.scrollTo(0, 0);
+}
+
+$("#q").addEventListener("input", (e) => { const v = e.target.value.trim(); v.length > 1 ? buscar(v) : ir(); });
+$("#menu").addEventListener("click", () => $("#nav").classList.toggle("open"));
+$("#main").addEventListener("click", (e) => { if (e.target.matches("figure img")) { $("#zoom img").src = e.target.src; $("#zoom img").alt = e.target.alt; $("#zoom").classList.add("on"); } });
+$("#zoom").addEventListener("click", () => $("#zoom").classList.remove("on"));
+addEventListener("keydown", (e) => { if (e.key === "Escape") $("#zoom").classList.remove("on"); });
+addEventListener("hashchange", ir);
+addEventListener("claude:export", (e) => e.detail.setRows("#main", datos.lecciones.map((l) => ({ Lección: l.title, Categoría: (datos.categorias.find((c) => c.id === l.categoryId) || {}).title || "", Resumen: l.subtitle }))));
+
+fetch("lecciones.json").then((r) => r.json()).then((j) => {
+  datos = j; porId = Object.fromEntries(j.lecciones.map((l) => [l.id, l]));
+  // Desde el editor llegan ?q= (lo que se quiere consultar) o ?ruta= (la pantalla abierta).
+  const p = new URLSearchParams(location.search);
+  const ruta = p.get("ruta"), q = p.get("q");
+  if (ruta && !location.hash) {
+    const l = j.lecciones.find((x) => x.ruta === ruta) || j.lecciones.find((x) => x.ruta && x.ruta !== "/" && ruta.startsWith(x.ruta));
+    if (l) history.replaceState(null, "", "#" + hashDe(l.id));
+  }
+  if (q && !location.hash) { $("#q").value = q; buscar(q); } else ir();
+})
+  .catch(() => { $("#main").innerHTML = "<p>No se pudo cargar el manual. Recarga la página.</p>"; });
+}
+</script>
+</body>
+</html>
